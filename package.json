@@ -1,0 +1,43 @@
+{
+  "name": "fenjan",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "postinstall": "node scripts/build-engines.ts",
+    "dev": "vite",
+    "test": "node --test scripts/errors.test.ts",
+    "check:lessons": "node scripts/check-lessons.ts",
+    "build": "tsc --noEmit && npm run check:lessons && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@bjorn3/browser_wasi_shim": "^0.4.2",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-cpp": "^6.0.3",
+    "@codemirror/lang-php": "^6.0.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@lezer/common": "^1.5.7",
+    "@lezer/highlight": "^1.2.5",
+    "@php-wasm/universal": "3.1.54",
+    "@php-wasm/web-8-4": "3.1.54",
+    "browsercc": "0.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@php-wasm/node-8-4": "3.1.54",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

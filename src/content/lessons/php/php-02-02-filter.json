@@ -1,0 +1,150 @@
+{
+  "id": "php-02-02-filter",
+  "track": "php",
+  "title": "filter: قبل از نمایش عوضش کن",
+  "minutes": 5,
+  "reward": {
+    "item": "dripper",
+    "name": "قهوه‌ساز فیلتری"
+  },
+  "frame": {
+    "before": "<?php",
+    "after": "echo apply_filters(\"the_title\", \"Menu\");",
+    "with": "wordpress"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "filter مثل فیلتر قهوه‌ست: یه چیز می‌ره تو، عوض‌شده میاد بیرون. وردپرس مثلاً عنوان صفحه رو بهت می‌ده. تو عوضش می‌کنی و با return پسش می‌دی.",
+      "code": "function esm_cafe($title) {\n    return $title . \" | Fenjan\";\n}\nadd_filter(\"the_title\", \"esm_cafe\");",
+      "output": "Menu | Fenjan",
+      "try": "Fenjan رو با اسم کافه‌ی خودت عوض کن و اجرا کن.",
+      "scene": [
+        {
+          "line": 4,
+          "boxes": [
+            {
+              "name": "the_title",
+              "value": "esm_cafe",
+              "icon": "text"
+            }
+          ],
+          "say": "esm_cafe رو گذاشتم سر راه عنوان‌ها."
+        },
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "$title",
+              "value": "Menu",
+              "icon": "text"
+            }
+          ],
+          "say": "وردپرس عنوان Menu رو داد دستم. رفت توی $title."
+        },
+        {
+          "line": 2,
+          "print": "Menu | Fenjan",
+          "boxes": [
+            {
+              "name": "$title",
+              "value": "Menu | Fenjan",
+              "icon": "text"
+            }
+          ],
+          "say": "اسم کافه رو چسبوندم و پسش دادم. وردپرس همین رو نشون داد."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "عنوان صفحه Menu ـه. چی نشون داده می‌شه؟",
+      "code": "function setare($title) {\n    return \"* \" . $title;\n}\nadd_filter(\"the_title\", \"setare\");",
+      "options": [
+        {
+          "text": "Menu",
+          "why": "filter عنوان رو قبل از نمایش عوض کرده."
+        },
+        {
+          "text": "* Menu",
+          "correct": true,
+          "why": "آفرین! ستاره اول چسبید، بعد عنوان."
+        },
+        {
+          "text": "Menu *",
+          "why": "ترتیب رو نگاه کن: اول ستاره‌ست، بعد $title."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "عنوان عوض‌شده رو باید به وردپرس پس بدی. با چی؟",
+      "code": "function khosh($title) {\n    ___ $title . \"!\";\n}\nadd_filter(\"the_title\", \"khosh\");",
+      "choices": [
+        "function",
+        "return",
+        "add_filter"
+      ],
+      "answer": [
+        "return"
+      ],
+      "output": "Menu!",
+      "why": "توی filter همیشه return داریم. اگه پس ندی، عنوان غیب می‌شه!"
+    },
+    {
+      "type": "order",
+      "question": "این filter قیمت رو می‌چسبونه به عنوان. خط‌هاش رو مرتب کن.",
+      "lines": [
+        "add_filter(\"the_title\", \"gheymat\");\n\nfunction gheymat($title) {",
+        "    $title = $title . \" - 80000\";",
+        "    return $title;\n}"
+      ],
+      "output": "Menu - 80000",
+      "why": "اول بگیر، بعد عوض کن، آخر سر پس بده."
+    },
+    {
+      "type": "fix",
+      "question": "همه‌ی عنوان‌های سایت غیب شدن! این معروف‌ترین اشتباه وردپرسه.",
+      "code": "function khosh($title) {\n    $title . \"!\";\n}\nadd_filter(\"the_title\", \"khosh\");",
+      "solution": "function khosh($title) {\n    return $title . \"!\";\n}\nadd_filter(\"the_title\", \"khosh\");",
+      "hints": [
+        "عنوان رو عوض کردی، ولی پسش دادی؟",
+        "اول خط ۲ یه return بذار."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Menu!"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "حراجه! یه filter بنویس که آخر عنوان (Sale) بچسبونه تا بشه Menu (Sale)",
+      "starter": "// از اینجا بنویس\n",
+      "solution": "function haraj($title) {\n    return $title . \" (Sale)\";\n}\nadd_filter(\"the_title\", \"haraj\");",
+      "hints": [
+        "تابعت باید $title رو بگیره: function haraj($title) { ... }",
+        "داخلش: return $title . \" (Sale)\";",
+        "آخرش: add_filter(\"the_title\", \"haraj\");"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Menu (Sale)"
+        },
+        {
+          "type": "source",
+          "matches": "add_filter\\s*\\(\\s*[\"']the_title",
+          "message": "با add_filter به the_title وصلش کن."
+        },
+        {
+          "type": "source",
+          "matches": "return[^;]*\\$",
+          "message": "به‌جای نوشتن دستی Menu، از خود $title استفاده کن تا برای همه‌ی عنوان‌ها کار کنه."
+        }
+      ]
+    }
+  ],
+  "recap": "action یه کار انجام می‌ده. filter یه چیز می‌گیره، عوض می‌کنه و با return پس می‌ده."
+}

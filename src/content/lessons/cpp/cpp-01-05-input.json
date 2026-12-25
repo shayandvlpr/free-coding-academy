@@ -1,0 +1,144 @@
+{
+  "id": "cpp-01-05-input",
+  "track": "cpp",
+  "title": "ورودی: به مشتری گوش کن",
+  "minutes": 4,
+  "reward": {
+    "item": "bell",
+    "name": "زنگ پیشخوان"
+  },
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "تا الان عددها رو خودت می‌نوشتی. ولی مشتری باید بگه چند تا می‌خواد! cin گوش می‌کنه و جواب رو می‌ریزه توی ظرف. جهت فلش رو ببین: cin >> cups یعنی «بریز توی cups».",
+      "code": "int cups;\ncin >> cups;\ncout << cups * 80000;",
+      "stdin": "3",
+      "output": "240000",
+      "try": "حرف مشتری رو از 3 بکن 5 و دوباره اجرا کن. کد همونه، جواب فرق می‌کنه!",
+      "scene": [
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "cups",
+              "value": "؟",
+              "icon": "count"
+            }
+          ],
+          "say": "یه ظرف خالی گذاشتم و منتظر موندم."
+        },
+        {
+          "line": 2,
+          "ask": "3",
+          "boxes": [
+            {
+              "name": "cups",
+              "value": "3",
+              "icon": "count"
+            }
+          ],
+          "say": "مشتری گفت 3. ریختمش توی cups."
+        },
+        {
+          "line": 3,
+          "print": "240000",
+          "boxes": [
+            {
+              "name": "cups",
+              "value": "3",
+              "icon": "count"
+            }
+          ],
+          "say": "3 تا قهوه‌ی 80000 تومنی. حساب شد!"
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "مشتری می‌گه 4. چی چاپ می‌شه؟",
+      "code": "int cups;\ncin >> cups;\ncout << cups + 1;",
+      "stdin": "4",
+      "options": [
+        {
+          "text": "4",
+          "why": "نزدیک بود! خط آخر یکی بهش اضافه می‌کنه."
+        },
+        {
+          "text": "5",
+          "correct": true,
+          "why": "آفرین! 4 رفت توی cups و موقع چاپ یکی اضافه شد."
+        },
+        {
+          "text": "41",
+          "why": "cups عدده، پس + جمع می‌کنه و کنار هم نمی‌چسبونه."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "حرف مشتری باید بریزه توی cups. فلش درست کدومه؟",
+      "code": "int cups;\ncin ___ cups;\ncout << cups * 2;",
+      "stdin": "3",
+      "choices": [
+        "<<",
+        ">>",
+        "="
+      ],
+      "answer": [
+        ">>"
+      ],
+      "output": "6",
+      "why": "cin >> یعنی از بیرون بریز توی ظرف. cout << یعنی از برنامه بفرست بیرون."
+    },
+    {
+      "type": "fix",
+      "question": "گارسون حرف مشتری رو نمی‌شنوه! جهت یه چیزی برعکسه.",
+      "code": "int cups;\ncout << \"Chand ta?\" << endl;\ncin << cups;\ncout << cups * 80000;",
+      "stdin": "2",
+      "solution": "int cups;\ncout << \"Chand ta?\" << endl;\ncin >> cups;\ncout << cups * 80000;",
+      "hints": [
+        "خط سوم رو با خط دوم مقایسه کن. cin و cout فلششون یکیه؟",
+        "cin همیشه با >> میاد."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Chand ta?\n160000"
+        },
+        {
+          "type": "output",
+          "stdin": "5",
+          "equals": "Chand ta?\n400000"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "هر چای 50000 تومنه. تعداد رو از مشتری بگیر و مبلغ رو چاپ کن.",
+      "starter": "int tea = 50000;\nint count;\n\n// از اینجا بنویس\n",
+      "stdin": "4",
+      "solution": "int tea = 50000;\nint count;\n\ncin >> count;\ncout << tea * count;",
+      "hints": [
+        "اول با cin تعداد رو بریز توی count.",
+        "cin >> count;",
+        "بعد tea * count رو چاپ کن."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "200000"
+        },
+        {
+          "type": "output",
+          "stdin": "7",
+          "equals": "350000"
+        }
+      ]
+    }
+  ],
+  "recap": "cin >> گوش می‌کنه و می‌ریزه توی ظرف. cout << نشون می‌ده."
+}

@@ -1,0 +1,119 @@
+{
+  "id": "php-01-01-echo",
+  "track": "php",
+  "title": "echo: سلام PHP!",
+  "minutes": 3,
+  "reward": {
+    "item": "tablet",
+    "name": "تبلت سفارش آنلاین"
+  },
+  "frame": {
+    "before": "<?php",
+    "after": ""
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "PHP زبونیه که پشت وردپرس و خیلی از سایت‌هاست. echo یعنی «اینو نشون بده». متن بین دو تا \" و آخر هر دستور یه ; می‌ذاری. \\n هم یعنی «برو خط بعد».",
+      "code": "echo \"Salam!\\n\";\necho \"Man PHP hastam\";",
+      "output": "Salam!\nMan PHP hastam",
+      "try": "یه خط echo دیگه اضافه کن و اسم خودت رو چاپ کن.",
+      "scene": [
+        {
+          "line": 1,
+          "print": "Salam!\n",
+          "say": "سلام رو چاپ کردم و رفتم خط بعد."
+        },
+        {
+          "line": 2,
+          "print": "Man PHP hastam",
+          "say": "خودم رو هم معرفی کردم. از آشناییت خوشحالم!"
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این کد چی چاپ می‌کنه؟",
+      "code": "echo \"2 + 3\";",
+      "options": [
+        {
+          "text": "5",
+          "why": "اگه \" نبود، جواب همین بود. ولی اینجا متنه."
+        },
+        {
+          "text": "2 + 3",
+          "correct": true,
+          "why": "آفرین! هر چی بین دو تا \" باشه متنه و همون‌جوری چاپ می‌شه."
+        },
+        {
+          "text": "23",
+          "why": "چیزی به هم نمی‌چسبه، متن دقیقاً همون‌جوری میاد."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "سفارش آماده‌ست! کدوم کارت توی PHP یعنی «نشون بده»؟",
+      "code": "___ \"Sefaresh amade ast\";",
+      "choices": [
+        "cout",
+        "say",
+        "echo"
+      ],
+      "answer": [
+        "echo"
+      ],
+      "output": "Sefaresh amade ast"
+    },
+    {
+      "type": "order",
+      "question": "مراحل قهوه درست کردن قاطی شده. مرتبش کن.",
+      "lines": [
+        "echo \"1. Asiab kon\\n\";",
+        "echo \"2. Dam kon\\n\";",
+        "echo \"3. Bokhor!\\n\";"
+      ],
+      "output": "1. Asiab kon\n2. Dam kon\n3. Bokhor!",
+      "why": "PHP هم مثل دستور آشپزی، از بالا به پایین می‌ره جلو."
+    },
+    {
+      "type": "fix",
+      "question": "سایت کافه بالا نمیاد! یه علامت کوچیک جا افتاده.",
+      "code": "echo \"Cafe baz ast\\n\"\necho \"Befarmaid\";",
+      "solution": "echo \"Cafe baz ast\\n\";\necho \"Befarmaid\";",
+      "hints": [
+        "PHP خط بعد از اشتباه رو نشون می‌ده. پس خط قبلیش رو ببین.",
+        "آخر خط اول یه ; بذار."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Cafe baz ast\nBefarmaid"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "خط اول بنویس Jam: و خط دوم جمع 50000 + 80000 رو چاپ کن. جمع رو بده خود PHP حساب کنه.",
+      "starter": "// از اینجا بنویس\n",
+      "solution": "echo \"Jam:\\n\";\necho 50000 + 80000;",
+      "hints": [
+        "دو تا echo لازم داری.",
+        "عدد رو بین \" نذار، وگرنه حساب نمی‌شه.",
+        "خط دوم: echo 50000 + 80000;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Jam:\n130000"
+        },
+        {
+          "type": "source",
+          "matches": "50000\\s*\\+\\s*80000|80000\\s*\\+\\s*50000",
+          "message": "جواب درسته، ولی بذار PHP جمع بزنه: 50000 + 80000"
+        }
+      ]
+    }
+  ],
+  "recap": "echo یعنی «نشون بده». بین \" متنه، بدون \" حساب می‌شه."
+}

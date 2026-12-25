@@ -1,0 +1,129 @@
+[
+  {
+    "id": "cpp",
+    "short": "مبانی",
+    "name": "مبانی برنامه‌نویسی",
+    "about": "فکر کردن مثل یه برنامه‌نویس، با ++C. مثل دانشگاه، ولی شیرین!",
+    "chapters": [
+      {
+        "title": "شروع",
+        "project": "فاکتور قهوه",
+        "lessons": [
+          "cpp-01-01-print",
+          "cpp-01-02-variable",
+          "cpp-01-03-types",
+          "cpp-01-04-math",
+          "cpp-01-05-input",
+          "cpp-01-06-errors"
+        ]
+      },
+      {
+        "title": "تصمیم",
+        "project": "تخفیف مشتری",
+        "lessons": []
+      },
+      {
+        "title": "تکرار",
+        "project": "کارت وفاداری",
+        "lessons": []
+      },
+      {
+        "title": "لیست",
+        "project": "منوی کافه",
+        "lessons": []
+      },
+      {
+        "title": "تابع",
+        "project": "ماشین‌حساب صندوق",
+        "lessons": []
+      }
+    ]
+  },
+  {
+    "id": "php",
+    "short": "و وردپرس",
+    "name": "PHP و وردپرس",
+    "about": "پشت صحنه‌ی سایت‌ها، با تمرکز روی وردپرس",
+    "chapters": [
+      {
+        "title": "سلام PHP",
+        "project": "کارت وفاداری",
+        "lessons": [
+          "php-01-01-echo",
+          "php-01-02-variable",
+          "php-01-03-dot",
+          "php-01-04-if",
+          "php-01-05-loop"
+        ]
+      },
+      {
+        "title": "هوک‌های وردپرس",
+        "project": "شورت‌کد منوی امروز",
+        "lessons": [
+          "php-02-01-hook",
+          "php-02-02-filter",
+          "php-02-03-order",
+          "php-02-04-shortcode"
+        ]
+      },
+      {
+        "title": "آرایه",
+        "project": "سبد خرید",
+        "lessons": []
+      },
+      {
+        "title": "تابع",
+        "project": "توابع آماده‌ی پرکاربرد",
+        "lessons": []
+      },
+      {
+        "title": "PHP و وب",
+        "project": "فرم سفارش",
+        "lessons": []
+      },
+      {
+        "title": "دیتابیس",
+        "project": "ثبت سفارش",
+        "lessons": []
+      },
+      {
+        "title": "شیءگرایی",
+        "project": "کلاس سفارش",
+        "lessons": []
+      },
+      {
+        "title": "افزونه‌ی وردپرس",
+        "project": "افزونه‌ی سفارش قهوه، از صفر",
+        "lessons": []
+      }
+    ]
+  },
+  {
+    "id": "js",
+    "short": "فرانت",
+    "name": "فرانت با React",
+    "about": "چیزی که مشتری می‌بینه و لمس می‌کنه",
+    "chapters": [
+      {
+        "title": "JavaScript",
+        "project": "دکمه‌ی سفارش",
+        "lessons": []
+      },
+      {
+        "title": "React",
+        "project": "منوی زنده با سبد خرید",
+        "lessons": []
+      },
+      {
+        "title": "وصل شدن به API",
+        "project": "منو از سرور",
+        "lessons": []
+      },
+      {
+        "title": "نقشه‌ی فریم‌ورک‌ها",
+        "project": "Vue، Next.js، Svelte، Angular",
+        "lessons": []
+      }
+    ]
+  }
+]

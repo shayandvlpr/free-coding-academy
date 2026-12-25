@@ -1,0 +1,170 @@
+{
+  "id": "cpp-01-04-math",
+  "track": "cpp",
+  "title": "حساب: صندوق خودش جمع می‌زنه",
+  "minutes": 4,
+  "reward": {
+    "item": "register",
+    "name": "صندوق"
+  },
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "جمع + و منها - که معلومه. ضرب رو با * و تقسیم رو با / می‌نویسی. مثل مدرسه، اول ضرب و تقسیم حساب می‌شه، بعد جمع و منها.",
+      "code": "int coffee = 80000;\nint tip = 10000;\nint total = coffee * 2 + tip;\ncout << total;",
+      "output": "170000",
+      "try": "2 رو بکن 3. حالا صورت‌حساب چند شد؟",
+      "scene": [
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "coffee",
+              "value": "80000",
+              "icon": "coffee"
+            }
+          ],
+          "say": "قیمت یه قهوه."
+        },
+        {
+          "line": 2,
+          "boxes": [
+            {
+              "name": "coffee",
+              "value": "80000",
+              "icon": "coffee"
+            },
+            {
+              "name": "tip",
+              "value": "10000",
+              "icon": "money"
+            }
+          ],
+          "say": "اینم انعام."
+        },
+        {
+          "line": 3,
+          "boxes": [
+            {
+              "name": "coffee",
+              "value": "80000",
+              "icon": "coffee"
+            },
+            {
+              "name": "tip",
+              "value": "10000",
+              "icon": "money"
+            },
+            {
+              "name": "total",
+              "value": "170000",
+              "icon": "bill"
+            }
+          ],
+          "say": "اول 80000 × 2، بعد انعام رو اضافه کردم. نتیجه رفت توی total."
+        },
+        {
+          "line": 4,
+          "print": "170000",
+          "boxes": [
+            {
+              "name": "coffee",
+              "value": "80000",
+              "icon": "coffee"
+            },
+            {
+              "name": "tip",
+              "value": "10000",
+              "icon": "money"
+            },
+            {
+              "name": "total",
+              "value": "170000",
+              "icon": "bill"
+            }
+          ],
+          "say": "بفرما، صورت‌حساب آماده‌ست."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "7 تا کیک داریم و 2 تا میز. به هر میز چند تا می‌رسه؟",
+      "code": "int cakes = 7;\nint tables = 2;\ncout << cakes / tables;",
+      "options": [
+        {
+          "text": "3.5",
+          "why": "توی int اعشار جا نمی‌شه. اگه double بودن، این درست بود."
+        },
+        {
+          "text": "3",
+          "correct": true,
+          "why": "آفرین! تقسیم دو تا int، اعشار رو دور می‌ریزه. یه کیک هم برای خودت می‌مونه."
+        },
+        {
+          "text": "4",
+          "why": "گرد نمی‌کنه، فقط اعشار رو می‌ندازه دور."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "question": "صندوقدار خط‌ها رو قاطی کرده. مرتبشون کن تا پول 3 تا چای حساب بشه.",
+      "lines": [
+        "int tea = 50000;",
+        "int total = tea * 3;",
+        "cout << total;"
+      ],
+      "output": "150000",
+      "why": "اول باید ظرف رو بسازی، بعد ازش استفاده کنی."
+    },
+    {
+      "type": "fix",
+      "question": "دو نفر می‌خوان پول قهوه و کیک رو نصف کنن. باید نفری 100000 بشه، ولی صندوق یه چیز دیگه می‌گه!",
+      "code": "int coffee = 80000;\nint cake = 120000;\ncout << coffee + cake / 2;",
+      "solution": "int coffee = 80000;\nint cake = 120000;\ncout << (coffee + cake) / 2;",
+      "hints": [
+        "الان اول کدوم حساب می‌شه؟ تقسیم! پس فقط کیک نصف شده.",
+        "جمع رو بذار توی پرانتز تا اول حساب بشه: (coffee + cake)"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "100000"
+        },
+        {
+          "type": "source",
+          "matches": "coffee[^;]*cake|cake[^;]*coffee",
+          "message": "جواب درسته، ولی بذار کامپیوتر حسابش کنه."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "مشتری 3 تا چای خورده و 500000 تومن داده. بقیه‌ی پولش رو توی change بذار و چاپ کن.",
+      "starter": "int tea = 50000;\nint paid = 500000;\n\n// از اینجا بنویس\n",
+      "solution": "int tea = 50000;\nint paid = 500000;\n\nint change = paid - tea * 3;\ncout << change;",
+      "hints": [
+        "پول 3 تا چای می‌شه tea * 3",
+        "بقیه‌ی پول یعنی paid منهای پول چای‌ها.",
+        "int change = paid - tea * 3; و بعد چاپش کن."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "350000"
+        },
+        {
+          "type": "source",
+          "matches": "change\\s*=[^;]*paid",
+          "message": "جواب درسته، ولی بذار کامپیوتر حساب کنه: paid - tea * 3"
+        }
+      ]
+    }
+  ],
+  "recap": "+ - * / مثل ماشین‌حساب. اول ضرب و تقسیم، و پرانتز از همه جلوتره."
+}

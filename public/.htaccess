@@ -1,0 +1,28 @@
+# فایل‌های موتور فقط به شکل فشرده (.br) روی هاست هستند
+AddType application/wasm .wasm
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.br -f
+RewriteRule ^(.+)\.(wasm|bin)$ $1.$2.br [L]
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\.wasm\.br$">
+ForceType application/wasm
+Header set Content-Encoding br
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.bin\.br$">
+ForceType application/octet-stream
+Header set Content-Encoding br
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.(js|css|woff2)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+Header set X-Content-Type-Options "nosniff"
+</IfModule>
+Options -Indexes

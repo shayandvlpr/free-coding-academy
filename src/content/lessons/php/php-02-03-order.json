@@ -1,0 +1,172 @@
+{
+  "id": "php-02-03-order",
+  "track": "php",
+  "title": "نوبت: کدوم هوک کِی میاد؟",
+  "minutes": 4,
+  "reward": {
+    "item": "clock",
+    "name": "ساعت دیواری"
+  },
+  "frame": {
+    "before": "<?php",
+    "after": "do_action(\"init\");\ndo_action(\"wp_head\");\necho apply_filters(\"the_content\", \" Matn \");\ndo_action(\"wp_footer\");",
+    "with": "wordpress"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "وردپرس هر صفحه رو به یه ترتیب ثابت می‌سازه. اول init، بعد wp_head بالای صفحه، بعد the_content متن، آخر wp_footer. مهم نیست تو کدوم رو اول نوشتی، هر کدوم سر نوبت خودش میاد.",
+      "code": "function payin() {\n    echo \"Payin\";\n}\nfunction bala() {\n    echo \"Bala\";\n}\nadd_action(\"wp_footer\", \"payin\");\nadd_action(\"wp_head\", \"bala\");",
+      "output": "Bala Matn Payin",
+      "try": "wp_footer رو بکن init و ببین Payin کجا می‌ره.",
+      "scene": [
+        {
+          "line": 7,
+          "boxes": [
+            {
+              "name": "wp_footer",
+              "value": "payin",
+              "icon": "text"
+            }
+          ],
+          "say": "payin رو به ته صفحه آویزون کردم."
+        },
+        {
+          "line": 8,
+          "boxes": [
+            {
+              "name": "wp_head",
+              "value": "bala",
+              "icon": "text"
+            },
+            {
+              "name": "wp_footer",
+              "value": "payin",
+              "icon": "text"
+            }
+          ],
+          "say": "bala رو به بالای صفحه."
+        },
+        {
+          "line": 5,
+          "print": "Bala",
+          "boxes": [
+            {
+              "name": "wp_head",
+              "value": "bala",
+              "icon": "text"
+            },
+            {
+              "name": "wp_footer",
+              "value": "payin",
+              "icon": "text"
+            }
+          ],
+          "say": "وردپرس شروع کرد. اول نوبت wp_head شد."
+        },
+        {
+          "line": 5,
+          "print": " Matn ",
+          "boxes": [
+            {
+              "name": "wp_head",
+              "value": "bala",
+              "icon": "text"
+            },
+            {
+              "name": "wp_footer",
+              "value": "payin",
+              "icon": "text"
+            }
+          ],
+          "say": "بعد متن خود صفحه رو گذاشت."
+        },
+        {
+          "line": 2,
+          "print": "Payin",
+          "boxes": [
+            {
+              "name": "wp_head",
+              "value": "bala",
+              "icon": "text"
+            },
+            {
+              "name": "wp_footer",
+              "value": "payin",
+              "icon": "text"
+            }
+          ],
+          "say": "آخر سر هم نوبت wp_footer شد."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این کد چی چاپ می‌کنه؟",
+      "code": "function yek() {\n    echo \"1\";\n}\nfunction do_() {\n    echo \"2\";\n}\nadd_action(\"wp_footer\", \"yek\");\nadd_action(\"init\", \"do_\");",
+      "options": [
+        {
+          "text": "1 Matn 2",
+          "why": "yek به ته صفحه وصله، پس آخر میاد."
+        },
+        {
+          "text": "2 Matn 1",
+          "correct": true,
+          "why": "آفرین! init همیشه از همه زودتره."
+        },
+        {
+          "text": "12 Matn",
+          "why": "هر کدوم سر نوبت قلاب خودش میاد، نه همه با هم."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "کد آمار بازدید باید بره بالای صفحه. به کدوم قلاب؟",
+      "code": "function amar() {\n    echo \"Amar\";\n}\nadd_action(\"___\", \"amar\");",
+      "choices": [
+        "wp_footer",
+        "the_content",
+        "wp_head"
+      ],
+      "answer": [
+        "wp_head"
+      ],
+      "output": "Amar Matn"
+    },
+    {
+      "type": "fix",
+      "question": "خوش‌آمدگویی باید قبل از متن بیاد، ولی رفته ته صفحه!",
+      "code": "function khosh_amad() {\n    echo \"Khosh oomadi\";\n}\nadd_action(\"wp_footer\", \"khosh_amad\");",
+      "solution": "function khosh_amad() {\n    echo \"Khosh oomadi\";\n}\nadd_action(\"wp_head\", \"khosh_amad\");",
+      "hints": [
+        "کدوم قلاب مال بالای صفحه‌ست؟",
+        "wp_footer رو بکن wp_head"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Khosh oomadi Matn"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "دو تا تابع بنویس: یکی Menu رو بالای صفحه چاپ کنه، یکی Tel رو پایین صفحه.",
+      "starter": "// از اینجا بنویس\n",
+      "solution": "function bala() {\n    echo \"Menu\";\n}\nfunction payin() {\n    echo \"Tel\";\n}\nadd_action(\"wp_head\", \"bala\");\nadd_action(\"wp_footer\", \"payin\");",
+      "hints": [
+        "دو تا function لازم داری و دو تا add_action.",
+        "بالا یعنی wp_head، پایین یعنی wp_footer.",
+        "add_action(\"wp_head\", \"bala\"); و add_action(\"wp_footer\", \"payin\");"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Menu Matn Tel"
+        }
+      ]
+    }
+  ],
+  "recap": "init، بعد wp_head، بعد the_content، آخر wp_footer. همیشه همین ترتیب."
+}

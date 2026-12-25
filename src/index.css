@@ -1,0 +1,122 @@
+@import 'tailwindcss';
+
+@font-face { font-family: Vazirmatn; src: url('./fonts/vazirmatn.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('./fonts/jetbrains-mono.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
+
+@custom-variant dark (&:where([data-dark], [data-dark] *));
+
+:root {
+  --bg: #eceefa; --surface: #ffffff; --raised: #f5f6fd; --ink: #1c1e42; --muted: #5a5e88; --line: #d5d9ef;
+  --crema: #ffa24a; --crema-edge: #d9771d; --crema-ink: #2b1500; --crema-text: #a34f00;
+  --ok: #0f7a50; --ok-soft: #d6f5e6; --bad: #b9264a; --bad-soft: #ffe1e8;
+  --cpp: #2f6fe8; --php: #7450e0; --js: #9a6a00;
+  --wall: #dfe3f8; --wall-2: #cfd5f2; --wood: #c98b57; --wood-2: #a96d3d; --sky: #a9d4ff; --floor: #b9c0e4;
+  --glow: 0;
+}
+:root[data-dark] {
+  --bg: #13142c; --surface: #1d1f42; --raised: #272a55; --ink: #f1f2ff; --muted: #a9add8; --line: #353969;
+  --crema-text: #ffb770;
+  --ok: #5fe0a5; --ok-soft: #173d3a; --bad: #ff8fa6; --bad-soft: #47203c;
+  --cpp: #7fb0ff; --php: #b8a1ff; --js: #ffd25e;
+  --wall: #262a5b; --wall-2: #1f224c; --wood: #8f5c38; --wood-2: #6f4427; --sky: #10122e; --floor: #181a3a;
+  --glow: 1;
+}
+
+@theme inline {
+  --font-sans: Vazirmatn, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', Vazirmatn, ui-monospace, monospace;
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-raised: var(--raised);
+  --color-ink: var(--ink); --color-muted: var(--muted); --color-line: var(--line);
+  --color-crema: var(--crema); --color-crema-text: var(--crema-text);
+  --color-ok: var(--ok); --color-ok-soft: var(--ok-soft); --color-bad: var(--bad); --color-bad-soft: var(--bad-soft);
+  --color-cpp: var(--cpp); --color-php: var(--php); --color-js: var(--js);
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; background: var(--bg); }
+  body { font-family: var(--font-sans); color: var(--ink); line-height: 1.8; min-height: 100dvh; overflow-x: clip; }
+  button, a { -webkit-touch-callout: none; user-select: none; touch-action: manipulation; cursor: pointer; }
+  :focus { outline: none; }
+  :focus-visible { outline: 3px solid var(--crema); outline-offset: 3px; }
+  ::selection { background: color-mix(in srgb, var(--crema) 40%, transparent); }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.45; }
+}
+
+/* دکمه‌ی کیبورد: امضای بصری سایت */
+.key {
+  --k: var(--surface); --ke: var(--line); --kt: var(--ink);
+  background: var(--k); color: var(--kt); border-radius: 16px;
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .28), 0 5px 0 var(--ke), 0 12px 18px -10px rgb(15 16 50 / .45);
+  transition: transform .12s ease-out, box-shadow .12s ease-out, background-color .2s, opacity .2s;
+}
+.key:hover:not(:disabled) { filter: brightness(1.04); }
+.key:active:not(:disabled), .key[data-down='true'] {
+  transform: translateY(4px);
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .2), 0 1px 0 var(--ke), 0 3px 6px -4px rgb(15 16 50 / .4);
+}
+.key:disabled { opacity: .55; cursor: default; }
+.key-crema { --k: var(--crema); --ke: var(--crema-edge); --kt: var(--crema-ink); }
+.key-ok { --k: #35c98a; --ke: #1c8f5f; --kt: #04291a; }
+.key-bad { --k: #ff7f98; --ke: #cc4a66; --kt: #3b0412; }
+.key-screen { --k: #2a2d5c; --ke: #121430; --kt: #f1f2ff; }
+
+.glass { background: color-mix(in srgb, var(--surface) 78%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); }
+
+/* صفحه‌ی کد: در هر دو حالت تیره، مثل یک مانیتور */
+.screen { background: #191b3b; color: #e9eaff; border-radius: 20px; direction: ltr; text-align: left; overflow: hidden; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .07); }
+.code { font-family: var(--font-mono); font-size: 15px; line-height: 1.75; direction: ltr; text-align: left; font-variant-ligatures: none; }
+.code-chip { font-family: var(--font-mono); font-size: .88em; direction: ltr; unicode-bidi: isolate; background: color-mix(in srgb, var(--crema) 17%, transparent); border-radius: 7px; padding: .08em .4em; white-space: nowrap; font-variant-ligatures: none; }
+.tok-keyword { color: #c5a5ff; } .tok-string { color: #8fe3a8; } .tok-number { color: #ffb86b; }
+.tok-variable { color: #e9eaff; } .tok-function { color: #7fc4ff; } .tok-comment { color: #9095c4; } .tok-operator { color: #ff9db3; }
+
+.cm-editor { background: transparent; font-size: 16px; }
+.cm-editor.cm-focused { outline: none; }
+.cm-editor .cm-scroller { font-family: var(--font-mono); line-height: 1.75; font-variant-ligatures: none; overflow-x: auto; }
+.cm-editor .cm-content { caret-color: var(--crema); padding: 8px 0; min-height: 60px; }
+.cm-editor .cm-cursor { border-left: 2.5px solid var(--crema); }
+.cm-editor .cm-line { padding: 0 16px 0 8px; }
+.cm-editor .cm-gutters { background: transparent; border: 0; color: #7d82b5; font-size: 13px; }
+.cm-editor .cm-lineNumbers .cm-gutterElement { min-width: 30px; padding: 0 4px 0 10px; line-height: 28px; }
+.cm-editor .cm-selectionBackground, .cm-editor.cm-focused .cm-selectionBackground { background: #454a92 !important; }
+.cm-line.line-active { background: rgb(255 162 74 / .2); box-shadow: inset 3px 0 0 var(--crema); }
+.cm-line.line-error { background: rgb(255 93 125 / .22); box-shadow: inset 3px 0 0 #ff6f8c; }
+
+.scroll-slim { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+/* رسید صندوق */
+.receipt { background: #fffdf6; color: #26284d; font-family: var(--font-mono); direction: ltr; text-align: left; font-size: 15px; line-height: 1.7;
+  --z: 7px; padding: 12px 16px calc(12px + var(--z));
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%; }
+
+@keyframes drop { 0% { transform: translateY(-34px) scale(.7); opacity: 0; } 65% { transform: translateY(3px) scale(1.06); opacity: 1; } 100% { transform: none; } }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.07); opacity: 1; } 100% { transform: none; } }
+@keyframes rise { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes feed { from { clip-path: inset(0 0 100% 0); transform: translateY(-14px); } to { clip-path: inset(0 0 -20px 0); transform: none; } }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes steam { 0% { opacity: 0; transform: translateY(5px); } 45% { opacity: .85; } 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+@keyframes fall { from { transform: translateY(-15vh) rotate(0); } to { transform: translateY(110vh) rotate(var(--spin)); } }
+@keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.a-drop { animation: drop .5s cubic-bezier(.3, 1.3, .5, 1) both; }
+.a-pop { animation: pop .4s cubic-bezier(.3, 1.3, .5, 1) both; }
+.a-rise { animation: rise .35s ease-out both; }
+.a-feed { animation: feed .45s ease-out both; }
+.a-shake { animation: shake .4s ease-in-out; }
+.a-hop { animation: hop 1.7s ease-in-out infinite; }
+.a-steam > * { animation: steam 2.6s ease-in-out infinite; transform-box: fill-box; }
+.a-steam > *:nth-child(2) { animation-delay: .9s; }
+.a-blink { animation: blink 4.5s infinite; transform-box: fill-box; transform-origin: center; }
+.a-sway { animation: sway 4s ease-in-out infinite; transform-box: fill-box; transform-origin: top; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  .a-steam > * { opacity: .6; }
+}
+
+/* وسیله‌ی بعدی کافه: فقط خط‌چین */
+.cafe-ghost { opacity: .75; }
+.cafe-ghost :is(path, rect, circle, text) { fill: transparent !important; stroke: var(--crema-text) !important; stroke-width: 1.6 !important; stroke-dasharray: 4 4; opacity: 1 !important; filter: none !important; }
+.cafe-ghost text { stroke: none !important; fill: var(--crema-text) !important; opacity: .55 !important; }
+:root { color-scheme: light; } :root[data-dark] { color-scheme: dark; }
+.screen, .screen * { scrollbar-width: thin; scrollbar-color: #4a4f8f transparent; }

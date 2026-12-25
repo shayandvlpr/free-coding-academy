@@ -1,0 +1,177 @@
+{
+  "id": "php-01-02-variable",
+  "track": "php",
+  "title": "$: برچسب روی ظرف‌ها",
+  "minutes": 4,
+  "reward": {
+    "item": "pastry",
+    "name": "ویترین شیرینی"
+  },
+  "frame": {
+    "before": "<?php",
+    "after": ""
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "متغیر یعنی یه اسم روی یه مقدار. توی PHP اول اسمش یه $ می‌ذاری، مثل برچسب قیمت. نوعش رو هم نمی‌نویسی. نه int، نه string، خودش می‌فهمه!",
+      "code": "$name = \"Latte\";\n$price = 80000;\necho $name;\necho \"\\n\";\necho $price * 2;",
+      "output": "Latte\n160000",
+      "try": "قیمت رو عوض کن و دوباره اجرا کن.",
+      "scene": [
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "$name",
+              "value": "Latte",
+              "icon": "text"
+            }
+          ],
+          "say": "Latte متنه. خودم فهمیدم، لازم نبود بگی string."
+        },
+        {
+          "line": 2,
+          "boxes": [
+            {
+              "name": "$name",
+              "value": "Latte",
+              "icon": "text"
+            },
+            {
+              "name": "$price",
+              "value": "80000",
+              "icon": "money"
+            }
+          ],
+          "say": "80000 هم عدده. اینم فهمیدم."
+        },
+        {
+          "line": 3,
+          "print": "Latte",
+          "boxes": [
+            {
+              "name": "$name",
+              "value": "Latte",
+              "icon": "text"
+            },
+            {
+              "name": "$price",
+              "value": "80000",
+              "icon": "money"
+            }
+          ],
+          "say": "اسمش رو چاپ کردم."
+        },
+        {
+          "line": 4,
+          "print": "\n",
+          "boxes": [
+            {
+              "name": "$name",
+              "value": "Latte",
+              "icon": "text"
+            },
+            {
+              "name": "$price",
+              "value": "80000",
+              "icon": "money"
+            }
+          ],
+          "say": "رفتم خط بعد."
+        },
+        {
+          "line": 5,
+          "print": "160000",
+          "boxes": [
+            {
+              "name": "$name",
+              "value": "Latte",
+              "icon": "text"
+            },
+            {
+              "name": "$price",
+              "value": "80000",
+              "icon": "money"
+            }
+          ],
+          "say": "قیمت دو تاش رو حساب کردم."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "چای 10000 تومن گرون شد. چی چاپ می‌شه؟",
+      "code": "$tea = 50000;\n$tea = $tea + 10000;\necho $tea;",
+      "options": [
+        {
+          "text": "50000",
+          "why": "این قبل از گرونی بود. خط دوم مقدارش رو عوض کرد."
+        },
+        {
+          "text": "10000",
+          "why": "مقدار قبلی دور ریخته نشد، 10000 بهش اضافه شد."
+        },
+        {
+          "text": "60000",
+          "correct": true,
+          "why": "آفرین! اول سمت راست حساب می‌شه، بعد نتیجه برمی‌گرده توی همون ظرف."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "یه متغیر برای قیمت کیک بساز.",
+      "code": "___ = 120000;\necho $cake;",
+      "choices": [
+        "cake",
+        "$cake",
+        "int cake"
+      ],
+      "answer": [
+        "$cake"
+      ],
+      "output": "120000",
+      "why": "اسم متغیر توی PHP همیشه با $ شروع می‌شه."
+    },
+    {
+      "type": "fix",
+      "question": "قیمت قهوه چاپ نمی‌شه. اسم‌ها رو با دقت بخون.",
+      "code": "$coffee = 80000;\necho $cofee;",
+      "solution": "$coffee = 80000;\necho $coffee;",
+      "hints": [
+        "اسم توی خط ۱ و خط ۲ یکیه؟",
+        "$cofee یه f کم داره."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "80000"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "قیمت چای (50000) رو توی $tea بذار. قیمت 3 تاش رو توی $total حساب کن و چاپش کن.",
+      "starter": "// از اینجا بنویس\n",
+      "solution": "$tea = 50000;\n$total = $tea * 3;\necho $total;",
+      "hints": [
+        "خط اول: $tea = 50000;",
+        "$total می‌شه $tea * 3",
+        "آخرش echo $total;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "150000"
+        },
+        {
+          "type": "source",
+          "matches": "\\$total\\s*=[^;]*\\$tea",
+          "message": "جواب درسته، ولی از خود $tea استفاده کن: $tea * 3"
+        }
+      ]
+    }
+  ],
+  "recap": "توی PHP اسم متغیر با $ شروع می‌شه و نوعش رو خودش می‌فهمه."
+}

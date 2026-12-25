@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>فنجان | هر روز یه فنجون کد</title>
+    <meta name="description" content="یاد گرفتن برنامه‌نویسی از صفر، فارسی و رایگان، با درس‌های ۴ دقیقه‌ای و یک کافه که خودت می‌سازیش." />
+    <meta name="theme-color" content="#eceefa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#13142c" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <script>
+      // قبل از اولین رنگ‌آمیزی، تا صفحه چشمک نزند
+      var t; try { t = JSON.parse(localStorage.getItem('fenjan') || '{}').theme; } catch (e) {}
+      if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.setAttribute('data-dark', '');
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

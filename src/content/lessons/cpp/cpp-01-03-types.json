@@ -1,0 +1,223 @@
+{
+  "id": "cpp-01-03-types",
+  "track": "cpp",
+  "title": "عدد یا متن؟ هر چیزی ظرف خودش",
+  "minutes": 4,
+  "reward": {
+    "item": "shelf",
+    "name": "قفسه‌ی ظرف‌ها"
+  },
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "قهوه رو توی فنجون می‌ریزی، کیک رو توی بشقاب. داده هم ظرف خودش رو داره. int برای عدد کامل مثل 2، double برای عدد اعشاری مثل 0.3 و string برای متن.",
+      "code": "string drink = \"Latte\";\nint count = 2;\ndouble liter = 0.3;\ncout << drink << endl;\ncout << count << endl;\ncout << liter;",
+      "output": "Latte\n2\n0.3",
+      "try": "0.3 رو بکن 0.5 و Latte رو بکن Moka. بعد اجرا کن.",
+      "scene": [
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "drink",
+              "value": "Latte",
+              "icon": "text"
+            }
+          ],
+          "say": "Latte متنه، پس می‌ره توی ظرف string."
+        },
+        {
+          "line": 2,
+          "boxes": [
+            {
+              "name": "drink",
+              "value": "Latte",
+              "icon": "text"
+            },
+            {
+              "name": "count",
+              "value": "2",
+              "icon": "count"
+            }
+          ],
+          "say": "2 تا نوشیدنی. عدد کامله، پس int."
+        },
+        {
+          "line": 3,
+          "boxes": [
+            {
+              "name": "drink",
+              "value": "Latte",
+              "icon": "text"
+            },
+            {
+              "name": "count",
+              "value": "2",
+              "icon": "count"
+            },
+            {
+              "name": "liter",
+              "value": "0.3",
+              "icon": "coffee"
+            }
+          ],
+          "say": "0.3 لیتر اعشار داره، پس double."
+        },
+        {
+          "line": 4,
+          "print": "Latte\n",
+          "boxes": [
+            {
+              "name": "drink",
+              "value": "Latte",
+              "icon": "text"
+            },
+            {
+              "name": "count",
+              "value": "2",
+              "icon": "count"
+            },
+            {
+              "name": "liter",
+              "value": "0.3",
+              "icon": "coffee"
+            }
+          ],
+          "say": "حالا یکی‌یکی نشونشون می‌دم."
+        },
+        {
+          "line": 5,
+          "print": "2\n",
+          "boxes": [
+            {
+              "name": "drink",
+              "value": "Latte",
+              "icon": "text"
+            },
+            {
+              "name": "count",
+              "value": "2",
+              "icon": "count"
+            },
+            {
+              "name": "liter",
+              "value": "0.3",
+              "icon": "coffee"
+            }
+          ],
+          "say": "اینم تعداد."
+        },
+        {
+          "line": 6,
+          "print": "0.3",
+          "boxes": [
+            {
+              "name": "drink",
+              "value": "Latte",
+              "icon": "text"
+            },
+            {
+              "name": "count",
+              "value": "2",
+              "icon": "count"
+            },
+            {
+              "name": "liter",
+              "value": "0.3",
+              "icon": "coffee"
+            }
+          ],
+          "say": "و اینم اندازه‌ی لیوان. تموم!"
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "2.9 رو ریختیم توی ظرف int. چی چاپ می‌شه؟",
+      "code": "int cups = 2.9;\ncout << cups;",
+      "options": [
+        {
+          "text": "2.9",
+          "why": "int جای اعشار نداره. برای این باید double باشه."
+        },
+        {
+          "text": "3",
+          "why": "گرد نمی‌کنه، اعشار رو کلاً می‌ندازه دور."
+        },
+        {
+          "text": "2",
+          "correct": true,
+          "why": "آفرین! int فقط عدد کامل نگه می‌داره و اعشار می‌ریزه بیرون."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "اسم مشتری Sara ـه. چه ظرفی لازم داره؟",
+      "code": "___ customer = \"Sara\";\ncout << customer;",
+      "choices": [
+        "int",
+        "double",
+        "string"
+      ],
+      "answer": [
+        "string"
+      ],
+      "output": "Sara",
+      "why": "اسم متنه و متن می‌ره توی string."
+    },
+    {
+      "type": "fix",
+      "question": "اسم مشتری توی ظرف اشتباهی ریخته شده. ظرفش رو عوض کن.",
+      "code": "int customer = \"Ali\";\ncout << customer;",
+      "solution": "string customer = \"Ali\";\ncout << customer;",
+      "hints": [
+        "Ali عدده یا متن؟",
+        "به‌جای int بنویس string"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Ali"
+        },
+        {
+          "type": "source",
+          "matches": "string\\s+customer",
+          "message": "اسم رو توی یه متغیر string به اسم customer نگه دار."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "سفارش رو ثبت کن: اسم مشتری (Nika) توی name و تعداد فنجون (3) توی cups. بعد هر کدوم رو توی یه خط چاپ کن.",
+      "starter": "// از اینجا بنویس\n",
+      "solution": "string name = \"Nika\";\nint cups = 3;\ncout << name << endl;\ncout << cups;",
+      "hints": [
+        "name متنه، cups عدد کامل. هر کدوم چه ظرفی می‌خواد؟",
+        "دو خط اول: string name = \"Nika\"; و int cups = 3;",
+        "برای رفتن به خط بعد endl بذار."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Nika\n3"
+        },
+        {
+          "type": "source",
+          "matches": "string\\s+name\\s*=",
+          "message": "اسم رو توی یه string به اسم name بذار."
+        },
+        {
+          "type": "source",
+          "matches": "int\\s+cups\\s*=",
+          "message": "تعداد رو توی یه int به اسم cups بذار."
+        }
+      ]
+    }
+  ],
+  "recap": "int عدد کامل، double عدد اعشاری، string متن. هر چیزی ظرف خودش!"
+}

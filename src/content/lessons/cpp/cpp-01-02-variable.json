@@ -1,0 +1,133 @@
+{
+  "id": "cpp-01-02-variable",
+  "track": "cpp",
+  "title": "متغیر: یه اسم روی یه مقدار",
+  "minutes": 4,
+  "reward": {
+    "item": "board",
+    "name": "تخته‌ی منو"
+  },
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "قیمت قهوه رو توی ۱۰ تا فاکتور نوشتی. فردا گرون می‌شه. ۱۰ جا رو عوض می‌کنی؟ نه! یه بار بهش اسم می‌دی و همه‌جا اسمش رو می‌نویسی. به این اسم می‌گن متغیر.",
+      "code": "int coffee = 80000;\ncout << coffee << endl;\ncout << coffee * 2;",
+      "output": "80000\n160000",
+      "try": "80000 رو بکن 90000 و دوباره اجرا کن. دو تا عدد با هم عوض می‌شن!",
+      "scene": [
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "coffee",
+              "value": "80000",
+              "icon": "coffee"
+            }
+          ],
+          "say": "یه ظرف ساختم، اسمش رو گذاشتم coffee و 80000 رو ریختم توش."
+        },
+        {
+          "line": 2,
+          "print": "80000\n",
+          "boxes": [
+            {
+              "name": "coffee",
+              "value": "80000",
+              "icon": "coffee"
+            }
+          ],
+          "say": "توی ظرف coffee رو نگاه کردم و چاپش کردم."
+        },
+        {
+          "line": 3,
+          "print": "160000",
+          "boxes": [
+            {
+              "name": "coffee",
+              "value": "80000",
+              "icon": "coffee"
+            }
+          ],
+          "say": "دو برابرش رو چاپ کردم. خود ظرف دست نخورد."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این کد چی چاپ می‌کنه؟",
+      "code": "int tea = 50000;\ntea = 60000;\ncout << tea;",
+      "options": [
+        {
+          "text": "50000",
+          "why": "این مقدار قبلی بود. خط دوم عوضش کرد."
+        },
+        {
+          "text": "60000",
+          "correct": true,
+          "why": "آفرین! متغیر همیشه آخرین مقدارش رو نگه می‌داره."
+        },
+        {
+          "text": "110000",
+          "why": "علامت = جمع نمی‌کنه، مقدار جدید رو جای قبلی می‌ذاره."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "قیمت کیک ۱۲۰ هزار تومنه. جای خالی رو پر کن.",
+      "code": "int ___ = 120000;\ncout << cake;",
+      "choices": [
+        "cake",
+        "coffee",
+        "120000"
+      ],
+      "answer": [
+        "cake"
+      ],
+      "output": "120000"
+    },
+    {
+      "type": "fix",
+      "question": "صندوق خراب شده! یه چیز کوچیک جا افتاده.",
+      "code": "int tea = 50000\ncout << tea;",
+      "solution": "int tea = 50000;\ncout << tea;",
+      "hints": [
+        "آخر خط اول رو نگاه کن.",
+        "هر دستور با ; تموم می‌شه."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "50000"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "مشتری یه قهوه (80000) و یه کیک (120000) خریده. جمعش رو توی total بذار و چاپ کن.",
+      "starter": "int coffee = 80000;\nint cake = 120000;\n\n// از اینجا بنویس\n",
+      "solution": "int coffee = 80000;\nint cake = 120000;\n\nint total = coffee + cake;\ncout << total;",
+      "hints": [
+        "یه متغیر جدید به اسم total بساز.",
+        "مقدارش می‌شه coffee + cake",
+        "آخرش با cout چاپش کن."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "200000"
+        },
+        {
+          "type": "source",
+          "matches": "total\\s*=.*coffee.*cake|total\\s*=.*cake.*coffee",
+          "message": "جواب درسته، ولی بذار کامپیوتر جمع بزنه: coffee + cake"
+        }
+      ]
+    }
+  ],
+  "recap": "متغیر یعنی یه اسم روی یه مقدار. یه جا عوضش کنی، همه‌جا عوض می‌شه."
+}

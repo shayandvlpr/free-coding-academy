@@ -1,0 +1,127 @@
+{
+  "id": "php-02-01-hook",
+  "track": "php",
+  "title": "هوک: قلاب‌های وردپرس",
+  "minutes": 5,
+  "reward": {
+    "item": "hooks",
+    "name": "رخت‌آویز قلاب‌دار"
+  },
+  "frame": {
+    "before": "<?php",
+    "after": "do_action(\"wp_footer\");",
+    "with": "wordpress"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "وردپرس وقتی صفحه رو می‌سازه، وسط راه داد می‌زنه: «رسیدم به ته صفحه!» به این جاها می‌گن هوک، یعنی قلاب. تو کارت رو به قلاب آویزون می‌کنی و وردپرس سر وقتش انجامش می‌ده.",
+      "code": "function salam() {\n    echo \"Cafe baz ast!\";\n}\nadd_action(\"wp_footer\", \"salam\");",
+      "output": "Cafe baz ast!",
+      "try": "متن داخل echo رو عوض کن و دوباره اجرا کن.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "function یعنی یه کار ساختم و اسمش رو گذاشتم salam. هنوز انجامش ندادم!"
+        },
+        {
+          "line": 4,
+          "boxes": [
+            {
+              "name": "wp_footer",
+              "value": "salam",
+              "icon": "text"
+            }
+          ],
+          "say": "salam رو آویزون کردم به قلاب wp_footer. هنوز هیچی چاپ نشده."
+        },
+        {
+          "line": 2,
+          "print": "Cafe baz ast!",
+          "boxes": [
+            {
+              "name": "wp_footer",
+              "value": "salam",
+              "icon": "text"
+            }
+          ],
+          "say": "وردپرس رسید ته صفحه و هر چی به قلاب بود رو صدا زد. حالا salam اجرا شد!"
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "دو تا کار به یه قلاب آویزونه. چی چاپ می‌شه؟",
+      "code": "function salam() {\n    echo \"Salam\";\n}\nfunction menu() {\n    echo \"Menu\";\n}\nadd_action(\"wp_footer\", \"menu\");\nadd_action(\"wp_footer\", \"salam\");",
+      "options": [
+        {
+          "text": "SalamMenu",
+          "why": "ترتیب ساختن مهم نیست. ترتیب آویزون کردن مهمه."
+        },
+        {
+          "text": "Menu",
+          "why": "یه قلاب می‌تونه چند تا کار نگه داره. همه اجرا می‌شن."
+        },
+        {
+          "text": "MenuSalam",
+          "correct": true,
+          "why": "آفرین! هر کدوم زودتر آویزون بشه، زودتر اجرا می‌شه."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "کدوم کارت یعنی «این کار رو آویزون کن به قلاب»؟",
+      "code": "function salam() {\n    echo \"Salam!\";\n}\n___(\"wp_footer\", \"salam\");",
+      "choices": [
+        "do_action",
+        "add_action",
+        "echo"
+      ],
+      "answer": [
+        "add_action"
+      ],
+      "output": "Salam!",
+      "why": "add_action آویزون می‌کنه. do_action رو خود وردپرس صدا می‌زنه."
+    },
+    {
+      "type": "fix",
+      "question": "سایت خطای وحشتناک می‌ده! ولی مشکل فقط یه حرفه.",
+      "code": "function tamas() {\n    echo \"Tel: 021\";\n}\nadd_action(\"wp_footer\", \"tammas\");",
+      "solution": "function tamas() {\n    echo \"Tel: 021\";\n}\nadd_action(\"wp_footer\", \"tamas\");",
+      "hints": [
+        "اسم تابع توی خط ۱ و خط ۴ یکیه؟",
+        "tammas باید بشه tamas."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Tel: 021"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "یه تابع به اسم saat بساز که چاپ کنه Baz ta 23 و وصلش کن به wp_footer",
+      "starter": "// از اینجا بنویس\n",
+      "solution": "function saat() {\n    echo \"Baz ta 23\";\n}\nadd_action(\"wp_footer\", \"saat\");",
+      "hints": [
+        "اول تابع: function saat() { ... }",
+        "داخلش echo \"Baz ta 23\"; بذار.",
+        "آخرش add_action(\"wp_footer\", \"saat\");"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Baz ta 23"
+        },
+        {
+          "type": "source",
+          "matches": "add_action\\s*\\(\\s*[\"']wp_footer",
+          "message": "جواب درسته، ولی با add_action به قلاب wp_footer وصلش کن."
+        }
+      ]
+    }
+  ],
+  "recap": "هوک یعنی قلاب. add_action کار تو رو آویزون می‌کنه و وردپرس سر وقتش اجراش می‌کنه."
+}

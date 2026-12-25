@@ -1,0 +1,170 @@
+{
+  "id": "php-01-04-if",
+  "track": "php",
+  "title": "if: اگه این شد، اون کار",
+  "minutes": 4,
+  "reward": {
+    "item": "garland",
+    "name": "ریسه‌ی چراغ"
+  },
+  "frame": {
+    "before": "<?php",
+    "after": ""
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "«اگه بارون اومد، چتر بردار.» مغزت هر روز if اجرا می‌کنه! شرط رو توی پرانتز می‌نویسی. درست بود، کار داخل { } اول انجام می‌شه. نبود، کار داخل else.",
+      "code": "$total = 250000;\nif ($total > 200000) {\n    echo \"Kooki mehmoon ma!\";\n} else {\n    echo \"Mamnoon!\";\n}",
+      "output": "Kooki mehmoon ma!",
+      "try": "250000 رو بکن 100000 و ببین چی می‌گه.",
+      "scene": [
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "$total",
+              "value": "250000",
+              "icon": "bill"
+            }
+          ],
+          "say": "مشتری 250000 تومن خرید کرده."
+        },
+        {
+          "line": 2,
+          "boxes": [
+            {
+              "name": "$total",
+              "value": "250000",
+              "icon": "bill"
+            }
+          ],
+          "say": "250000 از 200000 بیشتره؟ آره!"
+        },
+        {
+          "line": 3,
+          "print": "Kooki mehmoon ma!",
+          "boxes": [
+            {
+              "name": "$total",
+              "value": "250000",
+              "icon": "bill"
+            },
+            {
+              "name": "jayeze",
+              "value": "Kooki",
+              "icon": "cookie"
+            }
+          ],
+          "say": "پس می‌رم داخل { } اول. کوکی مجانی!"
+        },
+        {
+          "line": 6,
+          "boxes": [
+            {
+              "name": "$total",
+              "value": "250000",
+              "icon": "bill"
+            },
+            {
+              "name": "jayeze",
+              "value": "Kooki",
+              "icon": "cookie"
+            }
+          ],
+          "say": "else رو کلاً رد کردم، چون شرط درست بود."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "خرید دقیقاً 200000 تومنه. چی چاپ می‌شه؟",
+      "code": "$total = 200000;\nif ($total > 200000) {\n    echo \"Takhfif\";\n} else {\n    echo \"Adi\";\n}",
+      "options": [
+        {
+          "text": "Takhfif",
+          "why": "200000 از 200000 بزرگ‌تر نیست، مساویه!"
+        },
+        {
+          "text": "Adi",
+          "correct": true,
+          "why": "آفرین! مساوی، بزرگ‌تر نیست. برای «بیشتر یا مساوی» باید >= بذاری."
+        },
+        {
+          "text": "TakhfifAdi",
+          "why": "همیشه فقط یکی‌شون اجرا می‌شه: یا if یا else."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "کارت مشتری 10 تا مهر داره. اگه «مساوی» 10 بود، یه قهوه مهمون ماست.",
+      "code": "$mohr = 10;\nif ($mohr ___ 10) {\n    echo \"Mehmoon ma!\";\n}",
+      "choices": [
+        "<",
+        "==",
+        ">"
+      ],
+      "answer": [
+        "=="
+      ],
+      "output": "Mehmoon ma!",
+      "why": "== یعنی «مساویه؟». یه = تنها یعنی «بریز توش»."
+    },
+    {
+      "type": "order",
+      "question": "کیک تموم شده! خط‌ها رو مرتب کن تا به مشتری خبر بده.",
+      "lines": [
+        "$cake = 0;",
+        "if ($cake == 0) {",
+        "    echo \"Cake tamoom shod\";\n}"
+      ],
+      "output": "Cake tamoom shod",
+      "why": "اول مقدار، بعد سؤال، بعد کار داخل { }."
+    },
+    {
+      "type": "fix",
+      "question": "تخفیف کار نمی‌کنه. یه چیزی باز مونده!",
+      "code": "$total = 250000;\nif ($total > 200000) {\n    echo \"Takhfif dari!\";",
+      "solution": "$total = 250000;\nif ($total > 200000) {\n    echo \"Takhfif dari!\";\n}",
+      "hints": [
+        "هر { یه جفت می‌خواد.",
+        "آخر کد، توی یه خط جدید } بذار."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Takhfif dari!"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "اگه $cups بیشتر یا مساوی 5 بود چاپ کن Mehmoon ma، وگرنه Mamnoon",
+      "starter": "$cups = 5;\n\n// از اینجا بنویس\n",
+      "solution": "$cups = 5;\n\nif ($cups >= 5) {\n    echo \"Mehmoon ma\";\n} else {\n    echo \"Mamnoon\";\n}",
+      "hints": [
+        "بیشتر یا مساوی رو >= می‌نویسن.",
+        "if ($cups >= 5) { ... } else { ... }",
+        "داخل اولی echo \"Mehmoon ma\"; و داخل دومی echo \"Mamnoon\";"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Mehmoon ma"
+        },
+        {
+          "type": "source",
+          "matches": "if\\s*\\([^)]*(>=\\s*5|>\\s*4|5\\s*<=)",
+          "message": "شرط رو با if بنویس: if ($cups >= 5)"
+        },
+        {
+          "type": "source",
+          "matches": "else[\\s\\S]*Mamnoon",
+          "message": "نصفش مونده! با else بگو وگرنه Mamnoon چاپ بشه."
+        }
+      ]
+    }
+  ],
+  "recap": "if می‌پرسه، جواب آره بود اولی اجرا می‌شه، نه بود else."
+}

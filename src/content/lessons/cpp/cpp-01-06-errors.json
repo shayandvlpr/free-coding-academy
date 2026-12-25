@@ -1,0 +1,125 @@
+{
+  "id": "cpp-01-06-errors",
+  "track": "cpp",
+  "title": "خطا: دوست غرغروی تو",
+  "minutes": 5,
+  "reward": {
+    "item": "lamps",
+    "name": "چراغ‌های گرم"
+  },
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "broken": true,
+      "text": "همه کد خراب می‌نویسن، حتی حرفه‌ای‌ها، هر روز! خطا دعوا نیست، آدرسه. می‌گه کدوم خط و چرا. این کد یه غلط تایپی داره، اجراش کن و ببین چی می‌گه.",
+      "code": "int coffee = 80000;\ncout << cofee;",
+      "output": "main.cpp:6:9: error: use of undeclared identifier 'cofee'; did you mean 'coffee'?",
+      "try": "cofee رو درست کن (coffee) و دوباره اجرا کن.",
+      "scene": [
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "coffee",
+              "value": "80000",
+              "icon": "coffee"
+            }
+          ],
+          "say": "ظرف coffee رو ساختم. تا اینجا همه‌چی خوبه."
+        },
+        {
+          "line": 2,
+          "error": true,
+          "boxes": [
+            {
+              "name": "coffee",
+              "value": "80000",
+              "icon": "coffee"
+            }
+          ],
+          "say": "cofee؟ همچین ظرفی نداریم! فقط coffee داریم."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "broken": true,
+      "question": "این کد خطا می‌ده. کدوم خط خرابه؟",
+      "code": "int tea = 50000;\nint cake = 120000\ncout << tea + cake;",
+      "options": [
+        {
+          "text": "خط ۱",
+          "why": "این خط سالمه، ; هم داره."
+        },
+        {
+          "text": "خط ۲",
+          "correct": true,
+          "why": "آفرین! آخرش ; نداره. چشمت داره حرفه‌ای می‌شه."
+        },
+        {
+          "text": "خط ۳",
+          "why": "این خط سالمه. خط بالاییش رو ببین."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "یه چیزی جا مونده. کدوم کارت این خط رو تموم می‌کنه؟",
+      "code": "int cake = 120000___\ncout << cake;",
+      "choices": [
+        ".",
+        ";",
+        ","
+      ],
+      "answer": [
+        ";"
+      ],
+      "output": "120000"
+    },
+    {
+      "type": "fix",
+      "question": "دو تا اشتباه قایم شده! یکی رو درست کن، اجرا کن، بعد برو سراغ بعدی.",
+      "code": "int coffee = 80000;\nint cake = 120000\ncout << cofee + cake;",
+      "solution": "int coffee = 80000;\nint cake = 120000;\ncout << coffee + cake;",
+      "hints": [
+        "آخر خط ۲ رو نگاه کن.",
+        "توی خط ۳ یه اسم اشتباه تایپ شده.",
+        "cofee باید بشه coffee."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "200000"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "پروژه‌ی فصل: فاکتور قهوه! تعداد قهوه رو از مشتری بگیر. خط اول تعداد رو چاپ کن و خط دوم مبلغ کل رو با انعام.",
+      "starter": "int coffee = 80000;\nint tip = 10000;\nint cups;\n\n// از اینجا بنویس\n",
+      "stdin": "2",
+      "solution": "int coffee = 80000;\nint tip = 10000;\nint cups;\n\ncin >> cups;\ncout << cups << endl;\ncout << coffee * cups + tip;",
+      "hints": [
+        "سه خط لازم داری: گرفتن، چاپ تعداد، چاپ مبلغ.",
+        "مبلغ می‌شه coffee * cups + tip",
+        "cin >> cups; بعد cout << cups << endl; بعد هم مبلغ."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "2\n170000"
+        },
+        {
+          "type": "output",
+          "stdin": "3",
+          "equals": "3\n250000"
+        }
+      ]
+    }
+  ],
+  "recap": "خطا آدرسه، نه دعوا. اول شماره‌ی خط، بعد متنش. یکی‌یکی درست کن."
+}

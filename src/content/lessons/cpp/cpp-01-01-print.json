@@ -1,0 +1,114 @@
+{
+  "id": "cpp-01-01-print",
+  "track": "cpp",
+  "title": "چاپ: کامپیوتر رو به حرف بیار",
+  "minutes": 3,
+  "reward": {
+    "item": "sign",
+    "name": "تابلوی نئون"
+  },
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "کامپیوتر مثل یه گارسون تازه‌کاره: فقط کاری رو می‌کنه که بهش بگی. cout یعنی «اینو نشون بده» و endl یعنی «برو خط بعد». متن رو بین دو تا \" می‌ذاری و آخر هر دستور ; می‌زنی.",
+      "code": "cout << \"Salam!\" << endl;\ncout << \"Khosh oomadi\";",
+      "output": "Salam!\nKhosh oomadi",
+      "try": "به‌جای Salam اسم خودت رو بنویس و دوباره اجرا کن.",
+      "scene": [
+        {
+          "line": 1,
+          "print": "Salam!\n",
+          "say": "اول Salam رو چاپ کردم و رفتم خط بعد."
+        },
+        {
+          "line": 2,
+          "print": "Khosh oomadi",
+          "say": "بعد هم خوش‌آمد گفتم. همین! تو الان برنامه نوشتی."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این کد چی چاپ می‌کنه؟",
+      "code": "cout << \"Chai\";\ncout << \"Cake\";",
+      "options": [
+        {
+          "text": "Chai\nCake",
+          "why": "برای رفتن به خط بعد endl لازمه، که اینجا نداریم."
+        },
+        {
+          "text": "ChaiCake",
+          "correct": true,
+          "why": "آفرین! endl نداریم، پس به هم می‌چسبن."
+        },
+        {
+          "text": "Chai Cake",
+          "why": "کامپیوتر از خودش فاصله نمی‌ذاره. فقط همونی که گفتی."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "می‌خوایم روی در کافه بنویسیم «باز است». کدوم کارت یعنی «نشون بده»؟",
+      "code": "___ << \"Cafe baz ast\";",
+      "choices": [
+        "say",
+        "cout",
+        "chap"
+      ],
+      "answer": [
+        "cout"
+      ],
+      "output": "Cafe baz ast"
+    },
+    {
+      "type": "order",
+      "question": "منو به‌هم ریخته! از ۱ تا ۳ مرتبش کن.",
+      "lines": [
+        "cout << \"1. Qahve\" << endl;",
+        "cout << \"2. Chai\" << endl;",
+        "cout << \"3. Cake\" << endl;"
+      ],
+      "output": "1. Qahve\n2. Chai\n3. Cake",
+      "why": "کامپیوتر خط‌ها رو از بالا به پایین اجرا می‌کنه."
+    },
+    {
+      "type": "fix",
+      "question": "تابلو روشن نمی‌شه! یه چیز کوچیک جا افتاده.",
+      "code": "cout << \"Khosh oomadi;",
+      "solution": "cout << \"Khosh oomadi\";",
+      "hints": [
+        "متن باید بین دو تا علامت باشه. شمردی‌شون؟",
+        "بعد از oomadi یه \" بذار."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Khosh oomadi"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "تابلوی کافه‌ی خودت رو بنویس: خط اول Cafe Fenjan و خط دوم Open",
+      "starter": "// از اینجا بنویس\n",
+      "solution": "cout << \"Cafe Fenjan\" << endl;\ncout << \"Open\";",
+      "hints": [
+        "برای هر خط یه cout بنویس.",
+        "آخر خط اول endl بذار تا بره خط بعد.",
+        "خط اول می‌شه: cout << \"Cafe Fenjan\" << endl;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Cafe Fenjan\nOpen"
+        }
+      ]
+    }
+  ],
+  "recap": "cout یعنی «نشون بده». متن بین دو تا \" و آخر هر دستور یه ;"
+}

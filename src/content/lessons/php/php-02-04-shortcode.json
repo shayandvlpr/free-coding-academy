@@ -1,0 +1,118 @@
+{
+  "id": "php-02-04-shortcode",
+  "track": "php",
+  "title": "شورت‌کد: کلمه‌ی جادویی",
+  "minutes": 4,
+  "reward": {
+    "item": "radio",
+    "name": "رادیوی قدیمی"
+  },
+  "frame": {
+    "before": "<?php",
+    "after": "echo do_shortcode(\"Emrooz: [menu]\");",
+    "with": "wordpress"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "شورت‌کد یه کلمه‌ی جادویی توی کروشه‌ست، مثل [menu]. توی نوشته‌ی سایت فقط همین رو می‌نویسی. وردپرس جاش چیزی رو می‌ذاره که تابع تو return کرده.",
+      "code": "function menu_emrooz() {\n    return \"Latte 90000\";\n}\nadd_shortcode(\"menu\", \"menu_emrooz\");",
+      "output": "Emrooz: Latte 90000",
+      "try": "منوی امروز رو عوض کن. هر جای سایت [menu] باشه، عوض می‌شه!",
+      "scene": [
+        {
+          "line": 4,
+          "boxes": [
+            {
+              "name": "[menu]",
+              "value": "menu_emrooz",
+              "icon": "text"
+            }
+          ],
+          "say": "به وردپرس گفتم: هر جا [menu] دیدی، menu_emrooz رو صدا بزن."
+        },
+        {
+          "line": 2,
+          "print": "Emrooz: Latte 90000",
+          "boxes": [
+            {
+              "name": "[menu]",
+              "value": "Latte 90000",
+              "icon": "coffee"
+            }
+          ],
+          "say": "توی نوشته [menu] رو دید و جاش Latte 90000 گذاشت."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "توی نوشته [menu] داریم. حالا چی نشون داده می‌شه؟",
+      "code": "function menu_emrooz() {\n    return \"Chai\";\n}\nadd_shortcode(\"list\", \"menu_emrooz\");",
+      "options": [
+        {
+          "text": "Emrooz: Chai",
+          "why": "اسمی که ثبت شده list ـه، نه menu."
+        },
+        {
+          "text": "Emrooz: [menu]",
+          "correct": true,
+          "why": "آفرین! [menu] ثبت نشده، پس همون‌جوری می‌مونه."
+        },
+        {
+          "text": "Chai",
+          "why": "وردپرس متن نوشته رو پاک نمی‌کنه."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "question": "شورت‌کد قاطی شده. مرتبش کن.",
+      "lines": [
+        "add_shortcode(\"menu\", \"neveshte\");\n\nfunction neveshte() {",
+        "    $drink = \"Chai\";",
+        "    return $drink;\n}"
+      ],
+      "output": "Emrooz: Chai"
+    },
+    {
+      "type": "fix",
+      "question": "منو جای اشتباهی چاپ می‌شه! باید بشه Emrooz: Chai",
+      "code": "function menu_emrooz() {\n    echo \"Chai\";\n}\nadd_shortcode(\"menu\", \"menu_emrooz\");",
+      "solution": "function menu_emrooz() {\n    return \"Chai\";\n}\nadd_shortcode(\"menu\", \"menu_emrooz\");",
+      "hints": [
+        "echo همون لحظه چاپ می‌کنه. شورت‌کد باید «پس بده».",
+        "به‌جای echo بنویس return"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Emrooz: Chai"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "پروژه‌ی فصل: شورت‌کد [menu] رو خودت بساز که Kooki 30000 نشون بده.",
+      "starter": "// از اینجا بنویس\n",
+      "solution": "function kooki() {\n    return \"Kooki 30000\";\n}\nadd_shortcode(\"menu\", \"kooki\");",
+      "hints": [
+        "یه تابع بساز که \"Kooki 30000\" رو return کنه.",
+        "بعد با add_shortcode وصلش کن به menu",
+        "add_shortcode(\"menu\", \"اسم تابعت\");"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Emrooz: Kooki 30000"
+        },
+        {
+          "type": "source",
+          "matches": "add_shortcode\\s*\\(\\s*[\"']menu",
+          "message": "با add_shortcode به اسم menu ثبتش کن."
+        }
+      ]
+    }
+  ],
+  "recap": "شورت‌کد = [کلمه] توی نوشته + add_shortcode + تابعی که return می‌کنه."
+}

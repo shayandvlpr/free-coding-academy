@@ -1,0 +1,25 @@
+/* همه‌چیز زیر ‎.fenjan‎ تا به بقیه‌ی پیشخوان دست نزند */
+.fenjan { max-width: 720px; margin-inline: auto; color: #1c1e42; font-size: 15px; line-height: 1.8; }
+.fenjan * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+.fenjan .fj-hero, .fenjan .fj-card { background: #fff; border-radius: 26px; padding: 22px 24px; margin: 0 0 18px; box-shadow: 0 14px 34px -26px rgb(15 16 50 / .6); }
+.fenjan .fj-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; background: #1c1e42; color: #f1f2ff; }
+.fenjan .fj-hero div { flex: 1; min-width: 200px; }
+.fenjan .fj-hero h2 { margin: 0; font-size: 26px; font-weight: 800; color: #ffb770; line-height: 1.4; }
+.fenjan .fj-hero p { margin: 0; font-size: 15px; }
+.fenjan h3 { margin: 0 0 8px; font-size: 18px; color: inherit; }
+.fenjan .fj-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; border-top: 1px solid #e3e6f5; cursor: pointer; }
+.fenjan small { display: block; font-size: 13px; color: #5a5e88; }
+.fenjan .fj-field { display: block; padding: 12px 0; border-top: 1px solid #e3e6f5; }
+.fenjan .fj-field span { font-weight: 700; }
+.fenjan .fj-field input { width: 100%; min-height: 48px; margin-top: 6px; padding: 0 16px; font-size: 16px; border: 2px solid transparent; border-radius: 14px; background: #eceefa; box-shadow: none; color: inherit; }
+.fenjan .fj-field input[dir="ltr"] { text-align: left; }
+.fenjan .fj-field input:focus { border-color: #ffa24a; outline: none; box-shadow: none; }
+.fenjan input[type="checkbox"] { appearance: none; flex: none; width: 56px; height: 32px; margin: 0; border: 0; border-radius: 99px; background: #cbd0ea; box-shadow: none; position: relative; transition: background .2s; cursor: pointer; }
+.fenjan input[type="checkbox"]::before { content: ""; position: absolute; inset-block-start: 4px; inset-inline-start: 4px; width: 24px; height: 24px; margin: 0; float: none; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgb(15 16 50 / .3); transform: none; transition: transform .2s; }
+.fenjan input[type="checkbox"]:checked { background: #35c98a; }
+.fenjan input[type="checkbox"]:checked::before { content: ""; transform: translateX(-24px); }
+.fenjan .fj-key { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border: 0; border-radius: 16px; font: inherit; font-size: 17px; font-weight: 800; text-decoration: none; cursor: pointer; transition: transform .12s, box-shadow .12s; }
+.fenjan .fj-main { background: #ffa24a; color: #2b1500; box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .3), 0 5px 0 #d9771d; }
+.fenjan .fj-key:active { transform: translateY(4px); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .2), 0 1px 0 #d9771d; }
+.fenjan :focus-visible { outline: 3px solid #ffa24a; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .fenjan * { transition: none !important; } }

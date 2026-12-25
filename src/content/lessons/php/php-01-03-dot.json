@@ -1,0 +1,153 @@
+{
+  "id": "php-01-03-dot",
+  "track": "php",
+  "title": "نقطه: چسب متن‌ها",
+  "minutes": 4,
+  "reward": {
+    "item": "plant",
+    "name": "گلدون"
+  },
+  "frame": {
+    "before": "<?php",
+    "after": ""
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "می‌خوای روی فاکتور بنویسی Latte: 80000. یعنی متن و عدد کنار هم. توی PHP نقطه (.) نقش چسب رو داره. هر چی رو بخوای به بغلیش می‌چسبونه.",
+      "code": "$drink = \"Latte\";\n$price = 80000;\necho $drink . \": \" . $price;",
+      "output": "Latte: 80000",
+      "try": "آخرش . \" toman\" رو هم بچسبون و اجرا کن.",
+      "scene": [
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "$drink",
+              "value": "Latte",
+              "icon": "coffee"
+            }
+          ],
+          "say": "اسم نوشیدنی."
+        },
+        {
+          "line": 2,
+          "boxes": [
+            {
+              "name": "$drink",
+              "value": "Latte",
+              "icon": "coffee"
+            },
+            {
+              "name": "$price",
+              "value": "80000",
+              "icon": "money"
+            }
+          ],
+          "say": "قیمتش."
+        },
+        {
+          "line": 3,
+          "print": "Latte: 80000",
+          "boxes": [
+            {
+              "name": "$drink",
+              "value": "Latte",
+              "icon": "coffee"
+            },
+            {
+              "name": "$price",
+              "value": "80000",
+              "icon": "money"
+            }
+          ],
+          "say": "سه تا تیکه رو با دو تا نقطه به هم چسبوندم."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این کد چی چاپ می‌کنه؟",
+      "code": "$cups = 2;\necho $cups . \"3\";",
+      "options": [
+        {
+          "text": "5",
+          "why": "برای جمع باید + باشه. نقطه می‌چسبونه."
+        },
+        {
+          "text": "23",
+          "correct": true,
+          "why": "آفرین! نقطه جمع نمی‌زنه، می‌چسبونه."
+        },
+        {
+          "text": "2 3",
+          "why": "نقطه از خودش فاصله نمی‌ذاره. اگه فاصله بخوای باید \" \" بچسبونی."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "به مشتری با اسم خودش سلام کن. کدوم کارت چسبه؟",
+      "code": "$name = \"Sara\";\necho \"Salam \" ___ $name;",
+      "choices": [
+        "+",
+        ".",
+        "<<"
+      ],
+      "answer": [
+        "."
+      ],
+      "output": "Salam Sara"
+    },
+    {
+      "type": "order",
+      "question": "فاکتور قاطی شده. مرتبش کن.",
+      "lines": [
+        "$cups = 2;",
+        "$total = $cups * 80000;",
+        "echo \"Jam: \" . $total;"
+      ],
+      "output": "Jam: 160000",
+      "why": "اول تعداد، بعد حساب، آخر سر چاپ."
+    },
+    {
+      "type": "fix",
+      "question": "فاکتور چاپ نمی‌شه! انگار یکی به‌جای چسب، چیز دیگه‌ای برداشته.",
+      "code": "$total = 160000;\necho \"Jam: \" + $total;",
+      "solution": "$total = 160000;\necho \"Jam: \" . $total;",
+      "hints": [
+        "+ برای جمع عددهاست. چسب متن چی بود؟",
+        "به‌جای + یه نقطه بذار."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Jam: 160000"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "با متغیرهای آماده این رو چاپ کن: Nika: 3 qahve",
+      "starter": "$name = \"Nika\";\n$cups = 3;\n\n// از اینجا بنویس\n",
+      "solution": "$name = \"Nika\";\n$cups = 3;\n\necho $name . \": \" . $cups . \" qahve\";",
+      "hints": [
+        "چهار تا تیکه داری: اسم، \": \"، تعداد، \" qahve\"",
+        "بین هر دو تیکه یه نقطه بذار.",
+        "echo $name . \": \" . $cups . \" qahve\";"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Nika: 3 qahve"
+        },
+        {
+          "type": "source",
+          "matches": "echo[^;]*\\$name[^;]*\\$cups",
+          "message": "جواب درسته، ولی از $name و $cups استفاده کن تا برای هر مشتری کار کنه."
+        }
+      ]
+    }
+  ],
+  "recap": "نقطه می‌چسبونه، + جمع می‌زنه."
+}
