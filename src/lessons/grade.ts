@@ -28,7 +28,7 @@ export function fillBlanks(code: string, answers: string[]): string {
 }
 
 /** ترتیب درست است؟ خط‌های داخل یک گروه free می‌توانند جابه‌جا شوند. */
-export function isRightOrder(step: StepOf<'order'>, order: number[]): boolean {
+export function isRightOrder(step: Pick<StepOf<'order'>, 'lines' | 'free'>, order: number[]): boolean {
   const group = (line: number) => step.free?.findIndex((lines) => lines.includes(line)) ?? -1;
   return order.every((line, i) => line === i || step.lines[line] === step.lines[i] || (group(line) >= 0 && group(line) === group(i)));
 }

@@ -35,13 +35,13 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
   const [index, setIndex] = useState(() => Math.min(getProgress().lessons[lesson.id]?.step ?? 0, total - 1));
   const [earned] = useState(() => !getProgress().lessons[lesson.id]?.done);
   const finished = index >= total;
-  const language = languageOfLesson(lesson);
+  const language = lesson.track === 'ai' ? null : languageOfLesson(lesson); // این دوره کد ندارد، پس موتور هم نمی‌خواهد
   const box = useKeyboardSafeHeight();
 
   useEffect(() => update({ last: lesson.id }), [lesson.id]);
   useEffect(() => {
     // قدم اول فقط حجم را می‌گوید؛ از قدم دوم دانلود در پس‌زمینه شروع می‌شود.
-    if (!finished && index > 0 && !shouldWait()) startEngine(language).catch(() => {});
+    if (language && !finished && index > 0 && !shouldWait()) startEngine(language).catch(() => {});
   }, [index, language, finished]);
 
   function next() {
@@ -61,7 +61,7 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
         <span className="text-sm font-bold text-muted">{fa(Math.min(index + 1, total))}/{fa(total)}</span>
       </header>
       {finished ? <Finish lesson={lesson} earned={earned} /> : <>
-        <EngineChip language={language} />
+        {language && <EngineChip language={language} />}
         <StepView key={index} step={lesson.steps[index]} lesson={lesson} index={index} onNext={next} />
       </>}
     </div>

@@ -5,6 +5,7 @@ import type { Lesson } from './lessons/schema.ts';
 import { getProgress, useProgress } from './lib/progress.ts';
 import { connect, useRemote } from './lib/remote.ts';
 import { useTheme } from './lib/theme.ts';
+import { Fit } from './pages/Fit.tsx';
 import { Home } from './pages/Home.tsx';
 import { Join } from './pages/Join.tsx';
 import { Landing } from './pages/Landing.tsx';
@@ -48,6 +49,7 @@ export function App() {
   const [, page, id] = path.split('/');
   const started = progress.last !== null || !!remote.me;
   if (page === 'lesson' && LESSONS[id]) return <Gate key={id} id={id} remote={remote} />;
+  if (page === 'fit') return <Fit />;
   if (page === 'join' && !remote.me) return <Join />;
   if (page === 'settings') return <Settings remote={remote} />;
   if (page === 'licenses') return <Licenses />;

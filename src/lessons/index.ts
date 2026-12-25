@@ -4,14 +4,14 @@ import type { Lesson } from './schema.ts';
 
 export type LessonInfo = Pick<Lesson, 'id' | 'track' | 'title' | 'minutes' | 'reward'>;
 export type Stage = { title: string; project: string; goal: string; lessons: string[] };
-export type Track = { id: Lesson['track']; course: 'basics' | 'web'; short: string; name: string; about: string; chapters: Stage[] };
+export type Track = { id: Lesson['track']; course: 'basics' | 'web' | 'ai'; short: string; name: string; about: string; chapters: Stage[] };
 
 export const TRACKS = trackList as Track[];
 export const LESSONS: Record<string, LessonInfo> = list;
 
 // درستی فایل‌ها را check:lessons موقع build بررسی کرده است.
-const files = import.meta.glob<Lesson>('../content/lessons/**/*.json', { import: 'default' });
-export const loadLesson = (id: string) => files[`../content/lessons/${LESSONS[id].track}/${id}.json`]();
+const files = import.meta.glob<Omit<Lesson, 'frame'> & Partial<Pick<Lesson, 'frame'>>>('../content/lessons/**/*.json', { import: 'default' });
+export const loadLesson = async (id: string): Promise<Lesson> => ({ frame: { before: '', after: '' }, ...await files[`../content/lessons/${LESSONS[id].track}/${id}.json`]() });
 
 export const lessonsOf = (track: Track) => track.chapters.flatMap((chapter) => chapter.lessons);
 

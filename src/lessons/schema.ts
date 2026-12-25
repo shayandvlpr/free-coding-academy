@@ -11,6 +11,7 @@ const check = z.discriminatedUnion('type', [
 
 /** صحنه‌ی متحرک قدم learn: هر فریم یک خط از کد را اجرا می‌کند. */
 const icon = z.enum(['coffee', 'tea', 'cake', 'cookie', 'money', 'person', 'text', 'count', 'bill']);
+const mark = z.enum(['ok', 'bad']);
 
 /** تصویر داستانی هر مفهوم؛ در src/components/Story.tsx کشیده می‌شود. */
 const show = z.discriminatedUnion('kind', [
@@ -40,6 +41,14 @@ const show = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('memory'), cells: z.array(z.strictObject({ name: text, value: text, address: text.optional() })).min(2).max(4), arrow: z.tuple([z.number().int(), z.number().int()]).optional(), at: z.number().int().optional() }),
   /** تابع و filter: دستگاه */
   z.strictObject({ kind: z.literal('machine'), name: text, input: text.optional(), output: text.optional(), at: z.enum(['idle', 'in', 'work', 'out']) }),
+  /** هوش مصنوعی مثل شاگرد کافه: برگه‌ی سفارش می‌گیرد و چیزی می‌آورد */
+  z.strictObject({ kind: z.literal('order'), ticket: text, made: icon.optional(), mark: mark.optional() }),
+  /** گفتگو با هوش مصنوعی */
+  z.strictObject({ kind: z.literal('chat'), messages: z.array(z.strictObject({ from: z.enum(['me', 'ai']), text, mark: mark.optional() })).min(1).max(3) }),
+  /** کارت پروژه: چند خانه که یکی‌یکی پر می‌شوند */
+  z.strictObject({ kind: z.literal('brief'), rows: z.array(z.tuple([text, z.string()])).min(2).max(4), at: z.number().int().optional() }),
+  /** بزرگ شدن قدم‌به‌قدم؛ تا خانه‌ی at ساخته شده */
+  z.strictObject({ kind: z.literal('grow'), items: z.array(text).min(2).max(4), at: z.number().int() }),
   /** هوک‌های وردپرس: ایستگاه‌های ساخته شدن صفحه */
   z.strictObject({ kind: z.literal('hooks'), stations: z.array(text).min(1).max(4), hung: z.record(text, text), at: z.number().int().optional() }),
 ]);
@@ -54,7 +63,25 @@ const frame = z.strictObject({
   show: show.optional(),
 });
 
+const options = z.array(z.strictObject({ text, why: text, correct: z.literal(true).optional() })).min(2).max(4)
+  .refine((o) => o.filter((x) => x.correct).length === 1, 'دقیقاً یک گزینه‌ی درست لازم است');
+
 const step = z.discriminatedUnion('type', [
+  /* ---------- قدم‌های بدون کد ---------- */
+  /** داستان تصویری */
+  z.strictObject({ type: z.literal('tell'), text: shortText, scene: z.array(z.strictObject({ say: text, show })).min(2).max(7), after: text }),
+  /** سؤال چندگزینه‌ای. chat چیزی است که باید درباره‌اش نظر داد */
+  z.strictObject({ type: z.literal('choose'), question: text, chat: text.optional(), options }),
+  /** هر کارت مال کدام سبد است؟ */
+  z.strictObject({ type: z.literal('sort'), question: text, buckets: z.tuple([text, text]), items: z.array(z.strictObject({ text, to: z.union([z.literal(0), z.literal(1)]), why: text })).min(4).max(7) }),
+  /** مرتب کردن جمله‌ها */
+  z.strictObject({ type: z.literal('arrange'), question: text, lines: z.array(text).min(3).max(5), why: text }),
+  /** ساختن یک متن واقعی برای پروژه‌ی خود کاربر. {key} در template جای هر تکه است و در همین دستگاه می‌ماند */
+  z.strictObject({
+    type: z.literal('build'), question: text, template: text, note: text,
+    parts: z.array(z.strictObject({ key: z.string().regex(/^[a-z]+$/), label: text, ideas: z.array(text).min(2).max(4) })).min(2).max(5),
+  }),
+  /* ---------- قدم‌های کد ---------- */
   z.strictObject({
     type: z.literal('learn'), text: shortText, code: text, output: z.string(), try: text,
     scene: z.array(frame).min(1), stdin: z.string().optional(),
@@ -63,8 +90,7 @@ const step = z.discriminatedUnion('type', [
   }),
   z.strictObject({
     type: z.literal('predict'), question: text, code: text, stdin: z.string().optional(),
-    options: z.array(z.strictObject({ text, why: text, correct: z.literal(true).optional() })).min(2).max(4)
-      .refine((o) => o.filter((x) => x.correct).length === 1, 'دقیقاً یک گزینه‌ی درست لازم است'),
+    options,
     broken: z.boolean().optional(),
   }),
   z.strictObject({
@@ -87,14 +113,14 @@ const step = z.discriminatedUnion('type', [
 ]);
 
 export const lessonSchema = z.strictObject({
-  id: z.string().regex(/^(cpp|php|js)-\d\d-\d\d-[a-z-]+$/),
-  track: z.enum(['cpp', 'php', 'js']),
+  id: z.string().regex(/^(cpp|php|js|ai)-\d\d-\d\d-[a-z-]+$/),
+  track: z.enum(['cpp', 'php', 'js', 'ai']),
   title: text,
   minutes: z.number().min(2).max(5),
   /** وسیله‌ای که بعد از این درس به کافه اضافه می‌شود. مُهر کارت را همه‌ی درس‌ها دارند. */
   reward: z.strictObject({ item: text, name: text }).optional(),
   /** wordpress: توابع هوک و شورت‌کد وردپرس از قبل آماده باشند */
-  frame: z.strictObject({ before: z.string(), after: z.string(), with: z.literal('wordpress').optional() }),
+  frame: z.strictObject({ before: z.string(), after: z.string(), with: z.literal('wordpress').optional() }).default({ before: '', after: '' }),
   steps: z.array(step).min(4).max(6),
   recap: text,
 });
@@ -106,3 +132,10 @@ export type Check = z.infer<typeof check>;
 export type SceneFrame = z.infer<typeof frame>;
 export type Show = z.infer<typeof show>;
 export type SceneIcon = z.infer<typeof icon>;
+
+/** تست «به کدوم حوزه می‌خوری؟»: src/content/fit.json */
+export const fitSchema = z.strictObject({
+  fields: z.array(z.strictObject({ id: text, name: text, nick: text, about: text, day: text, sign: text, start: text, then: text })),
+  questions: z.array(z.strictObject({ question: text, options: z.array(z.strictObject({ text, icon: text, field: text })).length(3) })),
+});
+export type Fit = z.infer<typeof fitSchema>;

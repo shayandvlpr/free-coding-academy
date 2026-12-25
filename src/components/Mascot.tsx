@@ -16,17 +16,17 @@ const MOUTH: Record<Mood, ReactNode> = {
 };
 
 /** فنجون: راهنمای بازی */
-export function Mascot({ mood = 'happy', className = 'size-20' }: { mood?: Mood; className?: string }) {
+export function Mascot({ mood = 'happy', className = 'size-20', empty }: { mood?: Mood; className?: string; empty?: boolean }) {
   return (
     <svg viewBox="0 0 100 100" className={`shrink-0 ${className}`} aria-hidden="true">
-      <g className="a-steam" fill="none" stroke="var(--muted)" strokeWidth="3.500" strokeLinecap="round">
+      {!empty && <g className="a-steam" fill="none" stroke="var(--muted)" strokeWidth="3.500" strokeLinecap="round">
         <path d="M36 24c-5-6 5-8 0-15" /><path d="M52 24c-5-6 5-8 0-15" />
-      </g>
+      </g>}
       <ellipse cx="45" cy="91" rx="30" ry="5" fill="rgb(10 12 40 / .16)" />
       <path d="M72 44h6a11 11 0 0 1 0 22h-9" fill="none" stroke="#e88a30" strokeWidth="7" />
       <path d="M14 34h60v26a27 27 0 0 1-27 27h-6a27 27 0 0 1-27-27z" fill="#ffa24a" />
       <path d="M14 34h60v26a27 27 0 0 1-27 27h-3c14-4 20-16 20-30V34z" fill="#e88a30" opacity=".55" />
-      <ellipse cx="44" cy="34" rx="30" ry="6.500" fill="#ffc98f" /><ellipse cx="44" cy="34.500" rx="25" ry="4.300" fill="#6b3a1b" />
+      <ellipse cx="44" cy="34" rx="30" ry="6.500" fill="#ffc98f" /><ellipse cx="44" cy="34.500" rx="25" ry="4.300" fill={empty ? '#fff3e2' : '#6b3a1b'} />
       <g fill="#2b1500">{EYES[mood]}</g>
       <g fill="none" stroke="#2b1500" strokeWidth="3.200" strokeLinecap="round" strokeLinejoin="round">{MOUTH[mood]}</g>
       <g fill="#ff7f66" opacity=".55"><circle cx="26" cy="59" r="4" /><circle cx="62" cy="59" r="4" /></g>

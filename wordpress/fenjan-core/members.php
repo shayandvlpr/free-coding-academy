@@ -69,7 +69,7 @@ function fenjan_gate_on() {
 function fenjan_clean_progress( $raw ) {
 	$raw     = is_array( $raw ) ? $raw : array();
 	$is_id   = function ( $id ) {
-		return is_string( $id ) && preg_match( '/^(cpp|php|js)-\d\d-\d\d-[a-z-]{1,40}$/', $id );
+		return is_string( $id ) && preg_match( '/^(cpp|php|js|ai)-\d\d-\d\d-[a-z-]{1,40}$/', $id );
 	};
 	$lessons = array();
 	foreach ( array_slice( is_array( $raw['lessons'] ?? null ) ? $raw['lessons'] : array(), 0, 400, true ) as $id => $lesson ) {

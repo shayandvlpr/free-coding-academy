@@ -1,20 +1,23 @@
 import { useEffect, useState } from 'react';
 import { Cafe, inYard, owns } from '../components/Cafe.tsx';
+import { FitIcon } from '../components/FitIcon.tsx';
 import { Footer } from '../components/Footer.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { Key } from '../components/Key.tsx';
 import { isFull, StampCard } from '../components/StampCard.tsx';
 import { SITE } from '../config.ts';
+import fitContent from '../content/fit.json';
 import { loadLesson, nextLesson, stageOf, TRACKS, type Track } from '../lessons/index.ts';
 import { getProgress, update, useProgress } from '../lib/progress.ts';
 import type { Remote } from '../lib/remote.ts';
 import { fa } from '../lib/text.tsx';
 
 /** جوهر مهر هر مسیر */
-export const INK: Record<Track['id'], string> = { cpp: '#2f6fe8', php: '#7450e0', js: '#9a6a00' };
+export const INK: Record<Track['id'], string> = { cpp: '#2f6fe8', php: '#7450e0', js: '#9a6a00', ai: '#0f8a6a' };
 export const COURSES = [
   { id: 'basics', name: 'مبانی', about: 'با ++C' },
-  { id: 'web', name: 'طراحی سایت', about: 'PHP، وردپرس، React' },
+  { id: 'web', name: 'طراحی سایت', about: 'PHP و React' },
+  { id: 'ai', name: 'هوش مصنوعی', about: 'بدون کد' },
 ] as const;
 const DAY = 86_400_000;
 
@@ -42,6 +45,7 @@ export function Home({ remote }: { remote: Remote }) {
   const ready = track.chapters.filter((c) => c.lessons.length).length;
   const move = (step: number) => setPicked({ track: track.id, index: index + step, from: step });
 
+  const fit = fitContent.fields.find((f) => f.id === progress.fit[0])?.name;
   const [yard, setYard] = useState(inYard(next?.reward?.item));
   const has = owns(done);
   const inCourse = tracks.filter((t) => t.course === track.course);
@@ -52,7 +56,7 @@ export function Home({ remote }: { remote: Remote }) {
       : next ? 'یه درس دیگه، یه مهر دیگه!' : 'همه‌ی درس‌های آماده رو تموم کردی. درس‌های تازه تو راهن!';
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-40 pt-[max(.75rem,env(safe-area-inset-top))] lg:grid lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-10 lg:pb-12">
+    <div className="mx-auto max-w-5xl overflow-x-clip px-4 pb-40 pt-[max(.75rem,env(safe-area-inset-top))] lg:grid lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-10 lg:pb-12">
       <div className="lg:sticky lg:top-6">
         <header className="flex items-center justify-between py-2">
           <h1><a href="#/welcome" className="flex items-center gap-2 text-2xl font-black"><img src="./icon.svg" alt="" width="40" height="40" className="size-10" />{SITE.name}</a></h1>
@@ -81,14 +85,14 @@ export function Home({ remote }: { remote: Remote }) {
       </div>
 
       <section className="mt-6 lg:mt-2">
-        <div className="grid grid-cols-2 gap-3" role="tablist" aria-label="دوره‌ها">
+        <div className="grid grid-cols-3 gap-2.5" role="tablist" aria-label="دوره‌ها">
           {COURSES.map((course) => {
             const first = tracks.find((t) => t.course === course.id);
             if (!first) return null;
             const on = track.course === course.id;
             return (
-              <Key key={course.id} role="tab" aria-selected={on} data-down={on} tone={on ? 'screen' : 'plain'} className="min-h-16 flex-col !gap-0" onClick={() => setTrackId(here && here.track.course === course.id ? here.track.id : first.id)}>
-                <span className="text-lg font-extrabold leading-tight">{course.name}</span>
+              <Key key={course.id} role="tab" aria-selected={on} data-down={on} tone={on ? 'screen' : 'plain'} className="min-h-16 flex-col !gap-0.5 !px-1" onClick={() => setTrackId(here && here.track.course === course.id ? here.track.id : first.id)}>
+                <span className="text-[15px] font-extrabold leading-tight sm:text-lg">{course.name}</span>
                 <span className="text-[13px] font-bold leading-tight opacity-80">{course.about}</span>
               </Key>
             );
@@ -113,6 +117,11 @@ export function Home({ remote }: { remote: Remote }) {
           <a href={`#/map/${track.id}`} className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-surface px-4 font-bold transition active:scale-95"><Icon name="cards" className="size-5" />همه‌ی کارت‌ها</a>
           <button type="button" aria-label="مرحله‌ی بعد" disabled={index >= ready || index >= track.chapters.length - 1} onClick={() => move(1)} className="grid size-12 shrink-0 place-items-center rounded-2xl bg-surface transition active:scale-95 disabled:opacity-35"><Icon name="forward" /></button>
         </nav>
+        <a href="#/fit" className="mt-5 flex items-center gap-4 rounded-[28px] bg-surface p-4 transition active:scale-[.98]">
+          <FitIcon name="puzzle" className="size-14" />
+          <span className="min-w-0 flex-1"><b className="block text-lg font-extrabold leading-snug">{fit ? `تو به «${fit}» می‌خوری` : 'به کدوم حوزه می‌خوری؟'}</b><span className="text-[15px] text-muted">{fit ? 'دیدن نتیجه یا تست دوباره' : 'ده تا سؤال ساده، دو دقیقه'}</span></span>
+          <Icon name="forward" className="size-5 text-muted" />
+        </a>
         <Footer remote={remote} />
       </section>
     </div>

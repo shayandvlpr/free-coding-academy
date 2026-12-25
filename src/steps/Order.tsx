@@ -17,7 +17,7 @@ const move = (list: number[], from: number, to: number) => {
   return next;
 };
 
-export function Order({ step, lesson, index, onNext }: StepProps<StepOf<'order'>>) {
+export function Order({ step, lesson, index, onNext }: StepProps<StepOf<'order' | 'arrange'>>) {
   const count = step.lines.length;
   const [order, setOrder] = useState(() => step.lines.map((_, i) => (i + count - 1) % count));
   // هنگام کشیدن، جای عنصرها در DOM عوض نمی‌شود (وگرنه لمس قطع می‌شود)؛ فقط order در CSS عوض می‌شود.
@@ -27,6 +27,7 @@ export function Order({ step, lesson, index, onNext }: StepProps<StepOf<'order'>
   const [feedback, setFeedback] = useState<Feedback>(null);
   const list = useRef<HTMLDivElement>(null);
   const done = !!feedback?.ok;
+  const plain = step.type === 'arrange'; // جمله‌ی فارسی، نه کد
 
   function change(next: number[]) { setOrder(next); setFeedback(null); if (dragging === null) setDomOrder(next); }
 
@@ -62,28 +63,28 @@ export function Order({ step, lesson, index, onNext }: StepProps<StepOf<'order'>
     <StepLayout feedback={feedback}
       bar={done ? <Key big tone="ok" className="flex-1" onClick={onNext}>ادامه</Key> : <Key big tone="crema" className="flex-1" onClick={check}>بررسی کن</Key>}>
       <Question>{step.question}</Question>
-      <p className="-mt-2 text-sm text-muted">بکش، یا روی یه خط بزن و بعد روی جایی که باید بره.</p>
-      <div ref={list} dir="ltr" className="grid gap-3">
+      <p className="-mt-2 text-sm text-muted">بکش، یا روی یکی بزن و بعد روی جایی که باید بره.</p>
+      <div ref={list} dir={plain ? 'rtl' : 'ltr'} className="grid gap-3">
         {domOrder.map((line) => [line, order.indexOf(line)]).map(([line, at]) => (
-          <div key={line} style={{ order: at }} className={`key key-screen flex items-stretch ${dragging === line ? 'z-10 scale-[1.03] ring-3 ring-crema' : ''} ${selected === at ? 'ring-3 ring-crema' : ''} ${done ? 'ring-2 ring-[#35c98a]' : ''}`}>
-            <span className="grid w-12 shrink-0 cursor-grab touch-none place-items-center text-[#9a9fd2] active:cursor-grabbing"
+          <div key={line} style={{ order: at }} className={`key ${plain ? '' : 'key-screen'} flex items-stretch ${dragging === line ? 'z-10 scale-[1.03] ring-3 ring-crema' : ''} ${selected === at ? 'ring-3 ring-crema' : ''} ${done ? 'ring-2 ring-[#35c98a]' : ''}`}>
+            <span className="grid w-12 shrink-0 cursor-grab touch-none place-items-center opacity-60 active:cursor-grabbing"
               onPointerDown={(e) => { if (!done) { e.currentTarget.setPointerCapture(e.pointerId); setDragging(line); setSelected(null); } }}
               onPointerMove={(e) => drag(e, line)} onPointerUp={drop} onPointerCancel={drop}>
               <Icon name="grip" />
             </span>
             <button type="button" disabled={done} aria-pressed={selected === at} aria-label={`خط ${fa(at + 1)}: ${step.lines[line]}`}
-              className="code scroll-slim min-h-14 min-w-0 flex-1 overflow-x-auto whitespace-pre rounded-2xl py-2 pe-4"
+              className={`min-h-14 min-w-0 flex-1 rounded-2xl py-2 pe-4 ${plain ? 'text-start text-[17px] font-bold leading-relaxed' : 'code scroll-slim overflow-x-auto whitespace-pre'}`}
               onClick={() => { play('tap'); click(at); }}
               onKeyDown={(e) => {
                 const to = at + (e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0);
                 if (to !== at && to >= 0 && to < count && !done) { e.preventDefault(); change(move(order, at, to)); }
               }}>
-              <CodeText language={languageOfLesson(lesson)} code={step.lines[line]} />
+              {plain ? step.lines[line] : <CodeText language={languageOfLesson(lesson)} code={step.lines[line]} />}
             </button>
           </div>
         ))}
       </div>
-      {done && <Receipt text={step.output} />}
+      {done && step.type === 'order' && <Receipt text={step.output} />}
     </StepLayout>
   );
 }

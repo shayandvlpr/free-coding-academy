@@ -1,120 +1,25 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { FIRST_LESSON } from '../App.tsx';
+import { Robot } from '../components/AiStory.tsx';
+import { FirstOrder } from '../components/FirstOrder.tsx';
+import { FitIcon } from '../components/FitIcon.tsx';
 import { Footer } from '../components/Footer.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { JoinForm } from '../components/JoinForm.tsx';
 import { Key } from '../components/Key.tsx';
-import { Chips } from '../components/Stage.tsx';
+import { Mascot } from '../components/Mascot.tsx';
 import { Story } from '../components/Story.tsx';
 import { SITE } from '../config.ts';
-import { lessonsOf, loadLesson, TRACKS } from '../lessons/index.ts';
-import type { SceneFrame, Show } from '../lessons/schema.ts';
 import type { Remote } from '../lib/remote.ts';
 import { fa } from '../lib/text.tsx';
-import { FIRST_LESSON } from '../App.tsx';
+import { visibleTracks } from './Home.tsx';
 
-const start = () => { location.hash = `#/lesson/${FIRST_LESSON}`; };
-const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/** حلقه‌ی واقعی بالای صفحه: عدد را عوض کن، همان تعداد فنجان شسته می‌شود. */
-function Playground() {
-  const [total, setTotal] = useState(3);
-  const [tick, setTick] = useState(0);
-  // هر دور سه ایستگاه دارد: سؤال، کار، یکی جلو. آخرش یک سؤال با جواب «نه» و پایان.
-  const last = total * 3 + 1;
-  useEffect(() => {
-    if (tick >= last) return;
-    if (calm()) { setTick(last); return; }
-    const timer = setTimeout(() => setTick(tick + 1), tick === 0 ? 900 : 620);
-    return () => clearTimeout(timer);
-  }, [tick, last]);
-  const change = (value: number) => { setTotal(value); setTick(0); };
-
-  const round = Math.floor(tick / 3), part = tick % 3, out = round >= total;
-  const show: Show = {
-    kind: 'loop', check: `i <= ${total}`, step: 'i++', total,
-    at: tick >= last ? 'end' : part === 0 || out ? 'check' : part === 1 ? 'work' : 'step',
-    done: out ? total : round + (part > 0 ? 1 : 0), ...(part === 0 || out ? { answer: !out } : {}),
-  };
-  const line = show.at === 'work' ? 2 : tick >= last ? 3 : 1;
-  const lit = (n: number) => (n === line ? 'bg-[rgb(255_162_74/.2)] shadow-[inset_3px_0_0_var(--crema)]' : '');
-
-  return (
-    <div className="overflow-hidden rounded-[30px] bg-surface shadow-[0_30px_60px_-34px_rgb(15_16_50/.8)]">
-      <Story show={show} />
-      <div className="screen !rounded-none pb-4 pt-3">
-        <pre className="code !text-[14px] !leading-9 sm:!text-[16px]">
-          <span className={`flex items-center px-4 ${lit(1)}`}><span className="tok-keyword">for</span> (<span className="tok-keyword">int</span> i = <span className="tok-number">1</span>; i &lt;= <b className="mx-1 inline-grid h-7 min-w-7 place-items-center rounded-lg bg-crema px-1.5 text-[#2b1500]">{total}</b>; i++) {'{'}</span>
-          <span className={`block px-4 ${lit(2)}`}>    <span className="tok-function">beshoor</span>(<span className="tok-string">"fenjan"</span>);</span>
-          <span className={`block px-4 ${lit(3)}`}>{'}'}</span>
-        </pre>
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4">
-        <p className="font-bold">چند تا فنجون بشورم؟</p>
-        <div className="flex gap-2" role="group" aria-label="تعداد فنجون">
-          {[1, 2, 3, 4, 5].map((n) => <Key key={n} tone={n === total ? 'crema' : 'plain'} data-down={n === total} aria-pressed={n === total} className="!min-h-11 min-w-11 !px-0 font-mono text-lg" onClick={() => change(n)}>{fa(n)}</Key>)}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-const SCENES = [
-  ['if', 'cpp-02-01-if', 'تصمیم'], ['while', 'cpp-03-02-while', 'تکرار'], ['vector', 'cpp-04-04-push', 'لیست'], ['function', 'cpp-05-02-return', 'تابع'],
-  ['sort', 'cpp-09-04-bubble', 'مرتب کردن'], ['recursion', 'cpp-09-06-recursion', 'بازگشتی'],
-] as const;
-
-/** صحنه‌های واقعی درس‌ها، خودشان پخش می‌شوند. */
-function Theatre() {
-  const [picked, setPicked] = useState(0);
-  const [scene, setScene] = useState<SceneFrame[]>([]);
-  const [at, setAt] = useState(0);
-  useEffect(() => {
-    let alive = true;
-    loadLesson(SCENES[picked][1]).then((lesson) => {
-      const step = lesson.steps[0];
-      if (alive && step.type === 'learn') { setScene(step.scene); setAt(0); }
-    }).catch(() => {});
-    return () => { alive = false; };
-  }, [picked]);
-  useEffect(() => {
-    if (!scene.length || calm()) return;
-    const timer = setTimeout(() => setAt((at + 1) % scene.length), at === scene.length - 1 ? 3600 : 2300);
-    return () => clearTimeout(timer);
-  }, [scene, at]);
-  const frame = scene[at];
-  return (
-    <div className="grid gap-4 lg:grid-cols-[220px_1fr] lg:items-start">
-      <div className="grid grid-cols-3 gap-2 lg:grid-cols-1" role="tablist" aria-label="مفهوم‌ها">
-        {SCENES.map(([code, id, name], i) => (
-          <Key key={id} role="tab" aria-selected={i === picked} tone={i === picked ? 'screen' : 'plain'} data-down={i === picked} className="min-h-14 flex-col !gap-0 !px-1 lg:flex-row lg:justify-between lg:!px-4" onClick={() => setPicked(i)}>
-            <span className="font-extrabold leading-tight">{name}</span><span dir="ltr" className="font-mono text-xs opacity-75">{code}</span>
-          </Key>
-        ))}
-      </div>
-      <div className="min-h-[20rem] overflow-hidden rounded-[30px] bg-surface pb-2">
-        {frame?.show && <>
-          <div className="mx-auto max-w-lg"><Story show={frame.show} /><Chips frame={frame} /></div>
-          <p key={at} className="a-rise mx-4 mb-3 min-h-14 rounded-2xl bg-raised px-4 py-3 text-center text-lg font-bold">{frame.say}</p>
-        </>}
-      </div>
-    </div>
-  );
-}
-
-const MOVES: [string, string, string][] = [
-  ['ببین', 'یه صحنه از کافه، خط‌به‌خط با کد.', 'cout << "Salam";'],
-  ['حدس بزن', 'قبل از اجرا بگو چی چاپ می‌شه.', '2 + 3 = ?'],
-  ['کامل کن', 'جای خالی رو با زدن روی کارت پر کن.', 'if (cake ▢ 0)'],
-  ['درست کن', 'صندوق خرابه! اشتباهش رو پیدا کن.', 'int tea = 50'],
-  ['بنویس', 'حالا خودت بنویس. گیر کردی، راهنما هست.', 'int total = …'],
-];
-
+/** سؤال‌های کسی که هیچی نمی‌داند. کلمه‌ی فنی فقط اگر همان‌جا معنی شود. */
 const FAQ: [string, string][] = [
-  ['من هیچی بلد نیستم. می‌تونم؟', 'آره، دقیقاً برای تو ساخته شده. از «چاپ کردن یه سلام» شروع می‌کنیم و هر درس فقط یه چیز جدید داره.'],
-  ['باید چیزی نصب کنم؟', `نه. کدت داخل همین مرورگر اجرا می‌شه. فقط بار اول که کد خودت رو اجرا کنی، موتور ++C (حدود ${fa(__CPP_MB__)} مگابایت) یه بار دانلود می‌شه، پس با وای‌فای بهتره.`],
-  ['چرا اول ++C؟', 'چون فکر برنامه‌نویسی رو درست یادت می‌ده، همون‌طور که توی دانشگاه شروع می‌کنن. بعدش هر زبان دیگه‌ای راحت‌تره.'],
-  ['حتماً باید از اول برم؟', 'نه. هیچ مرحله‌ای قفل نیست. اگه مبانی رو بلدی، مستقیم برو سراغ طراحی سایت.'],
-  ['پولیه؟', 'نه، رایگانه و کدش هم بازه.'],
+  ['من واقعاً هیچی بلد نیستم. می‌تونم؟', 'آره. از «یه سلام بنویس روی صفحه» شروع می‌کنیم و هر درس فقط یه چیز جدید داره. اگه گیر کنی راهنما داری، و جواب رو هم می‌تونی ببینی.'],
+  ['کامپیوتر لازم دارم؟', 'نه، با گوشی هم می‌شه. چیزی هم نصب نمی‌کنی، همه‌چیز همین‌جا توی مرورگره.'],
+  ['پولیه؟', 'نه، رایگانه.'],
+  ['اینترنتم زیاد مصرف می‌شه؟', `فقط توی درس‌های برنامه‌نویسی، بار اول که کد خودت رو اجرا کنی حدود ${fa(__CPP_MB__)} مگابایت دانلود می‌شه. با وای‌فای بهتره. درس‌های هوش مصنوعی این رو لازم ندارن.`],
 ];
 
 const Section = ({ title, about, children }: { title: string; about?: string; children: ReactNode }) => (
@@ -125,65 +30,67 @@ const Section = ({ title, about, children }: { title: string; about?: string; ch
   </section>
 );
 
-export function Landing({ remote, started }: { remote: Remote; started: boolean }) {
-  const [basics, php, react] = TRACKS;
-  const canJoin = !!remote.members && !remote.me;
-  const go = started ? () => { location.hash = '#/'; } : start;
-  const label = started ? 'برو به کافه‌ت' : 'شروع کن، رایگانه';
+function Door({ href, picture, title, about, action }: { href: string; picture: ReactNode; title: string; about: string; action: string }) {
   return (
-    <main className="overflow-x-clip pb-[env(safe-area-inset-bottom)]">
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-4 pb-2 pt-[max(1rem,env(safe-area-inset-top))]">
+    <a href={href} className="group flex items-center gap-4 rounded-[28px] bg-surface p-4 shadow-[0_5px_0_var(--line)] transition active:translate-y-1 active:shadow-none lg:flex-col lg:items-stretch lg:p-6">
+      <span className="grid size-24 shrink-0 place-items-center rounded-3xl bg-bg lg:h-40 lg:w-full">{picture}</span>
+      <span className="min-w-0 flex-1">
+        <b className="block text-xl font-black leading-snug lg:text-2xl">{title}</b>
+        <span className="mt-1 block leading-relaxed text-muted lg:min-h-20 lg:text-lg">{about}</span>
+        <span className="mt-2 inline-flex items-center gap-1 font-extrabold text-crema-text">{action}<Icon name="forward" className="size-5 transition group-hover:-translate-x-1" /></span>
+      </span>
+    </a>
+  );
+}
+
+const How = ({ picture, title, about }: { picture: ReactNode; title: string; about: string }) => (
+  <li className="overflow-hidden rounded-[28px] bg-surface">
+    <div className="grid h-44 place-items-center overflow-hidden bg-raised px-4">{picture}</div>
+    <div className="px-5 pb-5 pt-4"><h3 className="text-xl font-extrabold">{title}</h3><p className="leading-relaxed text-muted">{about}</p></div>
+  </li>
+);
+
+/** برای کسی که هیچی نمی‌داند: اول یک بازی چندثانیه‌ای، بعد فقط یک سؤال: از کجا شروع کنم؟ */
+export function Landing({ remote, started }: { remote: Remote; started: boolean }) {
+  const open = visibleTracks(remote).map((t) => t.id);
+  const canJoin = !!remote.members && !remote.me;
+  const go = () => { location.hash = started ? '#/' : `#/lesson/${FIRST_LESSON}`; };
+  const cta = <Key big tone="crema" className="w-full !min-h-16 text-xl" onClick={go}><Icon name="play" />{started ? 'برو به کافه‌ت' : 'شروع درس اول'}</Key>;
+  return (
+    <main className="overflow-x-clip pb-28 lg:pb-[env(safe-area-inset-bottom)]">
+      <header className="mx-auto flex max-w-5xl items-center justify-between px-4 pb-1 pt-[max(.75rem,env(safe-area-inset-top))]">
         <span className="flex items-center gap-2 text-2xl font-black"><img src="./icon.svg" alt="" width="40" height="40" className="size-10" />{SITE.name}</span>
         {canJoin && <a href="#/join" className="inline-flex min-h-11 items-center rounded-2xl bg-surface px-4 font-bold transition active:scale-95">ورود</a>}
       </header>
 
-      <section className="mx-auto grid max-w-5xl gap-8 px-4 pt-6 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-12 lg:pt-14">
+      <section className="mx-auto grid max-w-5xl gap-5 px-4 pt-3 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-14 lg:pt-12">
         <div>
-          <h1 className="text-[2.6rem] font-black !leading-[1.3] sm:text-6xl">کد بنویس،<br />کافه بچرخون.</h1>
-          <p className="mt-4 max-w-md text-xl leading-relaxed text-muted">برنامه‌نویسی از صفر، به فارسی ساده. هر درس حدود ۴ دقیقه‌ست و همین‌جا توی مرورگر انجام می‌شه.</p>
-          <Key big tone="crema" className="mt-6 w-full !min-h-16 text-xl sm:w-auto sm:px-12" onClick={go}><Icon name="play" />{label}</Key>
-          {!started && <p className="mt-4 text-muted">درس اول همین الان بازه، بدون عضویت.</p>}
+          <h1 className="text-[2rem] font-black !leading-[1.4] sm:text-5xl lg:text-[3.4rem]">برنامه‌نویسی رو از صفرِ صفر یاد بگیر</h1>
+          <p className="mt-2 max-w-md text-lg leading-relaxed text-muted lg:mt-4 lg:text-xl">رایگان، فارسی، با گوشی. هر درس حدود ۴ دقیقه.</p>
+          <div className="mt-7 hidden max-w-xs lg:block">{cta}</div>
         </div>
-        <Playground />
+        <FirstOrder />
       </section>
 
-      <Section title="چیزهای سخت، به زبون کافه" about="هر مفهوم یه صحنه‌ست که جلوی چشمت اتفاق می‌افته. این‌ها از خود درس‌هاست."><Theatre /></Section>
-
-      <Section title="هر درس، پنج حرکت" about="هیچ‌وقت با صفحه‌ی خالی تنها نمی‌مونی. از نگاه کردن شروع می‌شه و به نوشتن می‌رسه.">
-        <ol className="grid list-none gap-3 sm:grid-cols-5">
-          {MOVES.map(([name, about, code], i) => (
-            <li key={name} className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-1 rounded-3xl bg-surface p-4 sm:flex sm:flex-col sm:items-stretch">
-              <span className="row-span-2 grid size-12 place-items-center rounded-2xl bg-raised text-xl font-black text-crema-text">{fa(i + 1)}</span>
-              <h3 className="text-xl font-extrabold">{name}</h3>
-              <p className="leading-relaxed text-muted sm:flex-1">{about}</p>
-              <code dir="ltr" className="screen col-span-2 mt-2 block overflow-hidden whitespace-nowrap !rounded-xl px-3 py-2 font-mono text-[13px]">{code}</code>
-            </li>
-          ))}
-        </ol>
+      <Section title="کدومش حرف دل توئه؟" about="یکی رو بزن، بقیه‌ش با ما.">
+        <div className="grid gap-4 lg:grid-cols-3">
+          <Door href={`#/lesson/${FIRST_LESSON}`} picture={<Mascot mood="wow" className="size-20 lg:size-32" />} title="می‌خوام برنامه‌نویسی یاد بگیرم" about="از اولِ اول، با داستان یه کافه. آخرش صندوق کافه رو خودت می‌سازی." action="درس اول" />
+          {open.includes('ai') && <Door href="#/lesson/ai-01-01-what" picture={<Robot mark="ok" className="size-20 lg:size-32" />} title="با هوش مصنوعی یه چیزی ساختم" about="یا می‌خوام بسازم. ولی نمی‌دونم چطور درست بگم و بعدش چیکار کنم." action="بدون کد شروع کن" />}
+          <Door href="#/fit" picture={<span className="relative"><FitIcon name="puzzle" className="size-16 lg:size-28" /><FitIcon name="sparkle" className="a-sway absolute -end-3 -top-3 size-8 lg:size-12" /></span>} title="نمی‌دونم به چی می‌خورم" about="ده تا سؤال ساده جواب بده تا بگیم کدوم حوزه بیشتر بهت میاد." action="تست دو دقیقه‌ای" />
+        </div>
+        {open.includes('php') && <p className="mt-5 text-muted">قبلاً کد نوشتی؟ <a href="#/map/php" className="inline-flex min-h-11 items-center font-extrabold text-ink underline decoration-crema decoration-2 underline-offset-8 active:opacity-60">برو سراغ PHP و وردپرس</a></p>}
       </Section>
 
-      <Section title="اول مبانی، بعد طراحی سایت" about="دو تا دوره‌ی جدا. هر مرحله یه کارت مهره: چند تا درس، چند تا مهر، و آخرش یه چیز واقعی که خودت ساختی.">
-        <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
-          <div className="stamp-card p-6" style={{ ['--ink' as string]: '#2f6fe8' }}>
-            <p className="font-bold text-[#7a5a3a]">دوره‌ی اول، فقط با ++C</p>
-            <h3 className="text-3xl font-black">مبانی برنامه‌نویسی</h3>
-            <p className="mt-1 text-lg text-[#5b4a3a]">{fa(basics.chapters.length)} مرحله و {fa(lessonsOf(basics).length)} درس کوتاه. مثل دانشگاه، ولی شیرین.</p>
-            <ol className="mt-5 flex list-none flex-wrap gap-2">
-              {basics.chapters.map((c, i) => <li key={c.title} className="flex items-center gap-2 rounded-full border-2 border-[#ead9bd] py-1 pe-4 ps-1.5 font-bold"><span className="grid size-7 place-items-center rounded-full bg-[#2f6fe8] text-sm text-white">{fa(i + 1)}</span>{c.title}</li>)}
-            </ol>
-            <p className="mt-5 flex items-center gap-2 border-t border-dashed border-[#dcc6a6] pt-4 font-bold"><Icon name="star" className="size-5 text-[#b45a10]" />آخرش: صندوق کامل یه کافه رو خودت می‌نویسی</p>
-          </div>
-          <div className="flex flex-col gap-5">
-            <div className="stamp-card flex-1 p-6">
-              <p className="font-bold text-[#7a5a3a]">دوره‌ی دوم</p>
-              <h3 className="text-3xl font-black">طراحی سایت</h3>
-              <h4 className="mt-4 text-xl font-extrabold text-[#5a37c4]">{php.name}</h4>
-              <p className="text-[#5b4a3a]">پشت‌صحنه‌ی سایت‌ها و هوک‌های وردپرس. {fa(lessonsOf(php).length)} درسش آماده‌ست و بقیه تو راهه.</p>
-              <h4 className="mt-4 text-xl font-extrabold text-[#7d5600]">{react.name}</h4>
-              <p className="text-[#5b4a3a]">چیزی که مشتری می‌بینه و لمس می‌کنه. به‌زودی.</p>
-            </div>
-          </div>
-        </div>
+      <Section title="هر درس این شکلیه">
+        <ol className="grid list-none gap-4 lg:grid-cols-3">
+          <How title="یه داستان می‌بینی" about="هر چیز تازه، جلوی چشمت توی کافه اتفاق می‌افته." picture={<div className="w-full max-w-72"><Story show={{ kind: 'pour', level: 2, max: 3, question: 'جا داره؟', answer: true, pouring: true }} /></div>} />
+          <How title="یه کار کوچیک می‌کنی" about="حدس می‌زنی، جابه‌جا می‌کنی، کامل می‌کنی. بیشترش فقط با زدن روی کارت." picture={(
+            <div className="grid w-full max-w-64 gap-2.5 text-center font-bold" aria-hidden="true"><span className="rounded-2xl bg-surface py-2 shadow-[0_4px_0_var(--line)]">چای</span><span className="flex items-center justify-center gap-2 rounded-2xl bg-[#35c98a] py-2 text-[#04291a] shadow-[0_4px_0_#1c8f5f]"><Icon name="check" className="size-5" />قهوه</span><span className="rounded-2xl bg-surface py-2 shadow-[0_4px_0_var(--line)]">کیک</span></div>
+          )} />
+          <How title="یه مهر می‌گیری" about="کارتت که پر شد، یه چیز واقعی ساختی و کافه‌ت هم بزرگ‌تر شده." picture={(
+            <div className="stamp-card flex gap-3 !rounded-3xl px-5 py-6" aria-hidden="true">{[-9, 6].map((turn) => <span key={turn} className="stamp stamp-done" style={{ ['--turn' as string]: `${turn}deg` }}><Icon name="cup" className="size-9" /></span>)}<span className="stamp stamp-now"><Icon name="play" className="size-8" /></span></div>
+          )} />
+        </ol>
       </Section>
 
       <Section title="شاید بپرسی">
@@ -194,18 +101,16 @@ export function Landing({ remote, started }: { remote: Remote; started: boolean 
         </div>
       </Section>
 
-      <section className="mx-auto max-w-5xl px-4 pt-16 sm:pt-24">
-        <div className="grid gap-6 rounded-[32px] bg-[#1c1e42] p-6 text-[#f1f2ff] sm:p-10 lg:grid-cols-2 lg:items-center">
-          <div>
-            <h2 className="text-3xl font-black sm:text-4xl">اولین فنجون با تو</h2>
-            <p className="mt-2 text-lg text-[#c9ccf2]">{canJoin ? 'با ایمیلت عضو شو تا کافه‌ت روی هر دستگاهی همراهت باشه. یا اول یه درس رو امتحان کن.' : 'چهار دقیقه وقت داری؟ همین کافیه.'}</p>
-            {canJoin && <Key big tone="screen" className="mt-5" onClick={go}>{started ? label : 'اول امتحان می‌کنم'}</Key>}
+      {canJoin && (
+        <section className="mx-auto max-w-5xl px-4 pt-16 sm:pt-24">
+          <div className="grid gap-6 rounded-[32px] bg-[#1c1e42] p-6 text-[#f1f2ff] sm:p-10 lg:grid-cols-2 lg:items-center">
+            <div><h2 className="text-3xl font-black">کافه‌ت رو نگه دار</h2><p className="mt-2 text-lg text-[#c9ccf2]">با ایمیلت عضو شو تا مهرهات روی هر گوشی و کامپیوتری همراهت باشه. رمز هم لازم نیست.</p></div>
+            <div className="rounded-3xl bg-surface p-5 text-ink"><JoinForm onDone={() => { location.hash = '#/'; }} /></div>
           </div>
-          {canJoin ? <div className="rounded-3xl bg-surface p-5 text-ink"><JoinForm onDone={() => { location.hash = '#/'; }} /></div>
-            : <Key big tone="crema" className="!min-h-16 text-xl" onClick={go}><Icon name="play" />{label}</Key>}
-        </div>
-      </section>
+        </section>
+      )}
       <div className="mx-auto max-w-5xl px-4"><Footer remote={remote} /></div>
+      <div className="glass fixed inset-x-0 bottom-0 z-10 border-t border-line px-4 pb-[max(1.1rem,env(safe-area-inset-bottom))] pt-3 lg:hidden"><div className="mx-auto max-w-xl">{cta}</div></div>
     </main>
   );
 }

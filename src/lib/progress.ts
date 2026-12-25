@@ -12,11 +12,15 @@ const schema = z.object({
   lastVisit: z.number(),
   theme: z.enum(['auto', 'light', 'dark']),
   sound: z.boolean(),
+  /** کارت پروژه‌ی کاربر در دوره‌ی هوش مصنوعی؛ فقط روی همین دستگاه می‌ماند */
+  project: z.record(z.string(), z.string()).default({}),
+  /** جواب تست حوزه: دو حوزه‌ی اول */
+  fit: z.array(z.string()).default([]),
 });
 const synced = schema.pick({ lessons: true, last: true, beans: true });
 export type Progress = z.infer<typeof schema>;
 
-const fresh = (): Progress => ({ version: 1, lessons: {}, last: null, beans: 0, lastVisit: 0, theme: 'auto', sound: true });
+const fresh = (): Progress => ({ version: 1, lessons: {}, last: null, beans: 0, lastVisit: 0, theme: 'auto', sound: true, project: {}, fit: [] });
 
 function read(): Progress {
   try {
@@ -90,4 +94,4 @@ export async function importBackup(file: File): Promise<boolean> {
   }
 }
 
-export const resetProgress = () => update({ lessons: {}, last: null, beans: 0 });
+export const resetProgress = () => update({ lessons: {}, last: null, beans: 0, project: {}, fit: [] });

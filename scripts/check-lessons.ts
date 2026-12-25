@@ -6,7 +6,7 @@
 import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { z } from 'zod';
-import { lessonSchema, type Lesson } from '../src/lessons/schema.ts';
+import { fitSchema, lessonSchema, type Lesson } from '../src/lessons/schema.ts';
 import { fillBlanks, grade, hasError, isRightOrder, normalize, wrap } from '../src/lessons/grade.ts';
 import type { Engine } from '../src/engines/types.ts';
 import { createNodeEngine } from './node-engine.ts';
@@ -18,6 +18,35 @@ let checked = 0;
 
 const permutations = (items: number[]): number[][] =>
   items.length < 2 ? [items] : items.flatMap((x, i) => permutations(items.toSpliced(i, 1)).map((rest) => [x, ...rest]));
+
+/** قدم‌های بدون کد: موتور لازم ندارند، ولی باید جور باشند. */
+const CODELESS = ['tell', 'choose', 'sort', 'arrange', 'build'];
+function checkCodeless(lesson: Lesson) {
+  lesson.steps.forEach((step, i) => {
+    const expect = (ok: boolean, message: string) => { checked++; if (!ok) problems.push(`${lesson.id} قدم ${i + 1} (${step.type}): ${message}`); };
+    if (lesson.track === 'ai') expect(CODELESS.includes(step.type), 'دوره‌ی هوش مصنوعی نباید قدم کددار داشته باشد');
+    if (step.type === 'tell') expect(step.scene.every((f) => f.say.length <= 90), 'یک جمله‌ی صحنه بلند است');
+    if (step.type === 'sort') {
+      expect([0, 1].every((b) => step.items.some((x) => x.to === b)), 'یکی از سبدها خالی می‌ماند');
+      expect(step.items.some((x, n) => n > 0 && x.to !== step.items[n - 1].to), 'کارت‌ها پشت هم دسته شده‌اند');
+    }
+    if (step.type === 'arrange') expect(new Set(step.lines).size === step.lines.length, 'جمله‌ی تکراری');
+    if (step.type === 'build') {
+      const used = [...step.template.matchAll(/\{([a-z]+)\}/g)].map((m) => m[1]).sort();
+      expect(used.join() === step.parts.map((x) => x.key).sort().join(), 'خانه‌های متن و سؤال‌ها یکی نیستند');
+    }
+  });
+}
+
+/** تست حوزه: هر دو حوزه باید دقیقاً به یک اندازه روبه‌روی هم قرار بگیرند تا تست طرفدار هیچ‌کدام نباشد. */
+async function checkFit() {
+  const { fields, questions } = fitSchema.parse(JSON.parse(await readFile('src/content/fit.json', 'utf8')));
+  const meets: Record<string, number> = {};
+  for (const q of questions) for (const a of q.options) for (const b of q.options) if (a.field < b.field) meets[`${a.field}-${b.field}`] = (meets[`${a.field}-${b.field}`] ?? 0) + 1;
+  checked++;
+  if (Object.keys(meets).length !== fields.length * (fields.length - 1) / 2 || new Set(Object.values(meets)).size !== 1) problems.push(`fit.json: تست عادلانه نیست ${JSON.stringify(meets)}`);
+  for (const f of fields) if (!existsSync(`${DIR}/${f.start.split('-')[0]}/${f.start}.json`)) problems.push(`fit.json: درس ${f.start} پیدا نشد`);
+}
 
 async function checkLesson(lesson: Lesson, engine: Engine) {
   const { frame } = lesson;
@@ -86,6 +115,8 @@ for (const track of tracks) for (const chapter of track.chapters) for (const id 
 }
 
 const start = Date.now();
+lessons.forEach(checkCodeless);
+if (!filter || filter === 'ai') await checkFit();
 await Promise.all((['cpp', 'php'] as const).map(async (language) => {
   const mine = lessons.filter((l) => l.track === language);
   if (!mine.length) return;

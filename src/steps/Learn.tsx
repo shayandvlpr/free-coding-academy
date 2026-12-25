@@ -19,7 +19,7 @@ import type { StepProps } from './index.tsx';
 import { useRunner } from './useRunner.ts';
 
 /** زمان خواندن هر جمله‌ی فنجون */
-const readingTime = (text: string) => Math.max(1700, 700 + text.length * 55);
+export const readingTime = (text: string) => Math.max(1700, 700 + text.length * 55);
 
 export function Learn({ step, lesson, onNext }: StepProps<StepOf<'learn'>>) {
   const [code, setCode] = useState(step.code);

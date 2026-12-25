@@ -21,6 +21,7 @@ const UI = {
   star: <path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1.100 5.900-5.300-2.900-5.300 2.900 1.100-5.900L3.500 9.700l5.900-.8z" fill="currentColor" stroke="currentColor" strokeWidth="1.500" strokeLinejoin="round" />,
   cards: <g {...line}><rect x="4" y="8" width="16" height="11" rx="2.500" /><path d="M6.500 5h11" /></g>,
   cup: <g><path d="M17 10h1.500a2.700 2.700 0 0 1 0 5.400H16" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M5 8.500h12.500v5a6 6 0 0 1-6 6h-.5a6 6 0 0 1-6-6z" fill="currentColor" /><path d="M9 5.500c-1-1.200 1-1.800 0-3M13 5.500c-1-1.200 1-1.800 0-3" fill="none" stroke="currentColor" strokeWidth="1.700" strokeLinecap="round" /></g>,
+  copy: <g {...line}><rect x="8.500" y="8.500" width="11" height="11" rx="2.500" /><path d="M15.500 5.500a2 2 0 0 0-2-2H6.500a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2" /></g>,
   grip: <g fill="currentColor"><circle cx="9" cy="7" r="1.6" /><circle cx="15" cy="7" r="1.6" /><circle cx="9" cy="12" r="1.6" /><circle cx="15" cy="12" r="1.6" /><circle cx="9" cy="17" r="1.6" /><circle cx="15" cy="17" r="1.6" /></g>,
   bean: <g><ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(35 12 12)" fill="#a0592b" /><path d="M16.5 5.5c-1.5 4-7.500 7-8.500 13" fill="none" stroke="#5c2f12" strokeWidth="1.8" strokeLinecap="round" /></g>,
 } satisfies Record<string, ReactNode>;
