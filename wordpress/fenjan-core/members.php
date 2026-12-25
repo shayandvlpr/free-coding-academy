@@ -1,12 +1,13 @@
 <?php
 /**
- * عضویت با ایمیل، بدون رمز: ایمیل ← کد ۶ رقمی ← ورود.
+ * عضویت فقط با نوشتن ایمیل، بدون رمز و بدون کد.
  * عضوها کاربر وردپرس نیستند و هیچ دسترسی به پیشخوان ندارند. فقط ایمیل و پیشرفت درس‌ها ذخیره می‌شود.
+ * چون ایمیل تأیید نمی‌شود، هر کسی با نوشتن یک ایمیل پیشرفت آن را می‌بیند. پس هیچ چیز خصوصی اینجا ذخیره نکن.
  */
 
 defined( 'ABSPATH' ) || exit;
 
-const FENJAN_DB     = '1';
+const FENJAN_DB     = '2';
 const FENJAN_COOKIE = 'fenjan_member';
 const FENJAN_STAY   = 180 * DAY_IN_SECONDS;
 
@@ -31,17 +32,11 @@ function fenjan_install() {
 		UNIQUE KEY email (email)
 		) $charset;"
 	);
-	// کدها جدا هستند تا ایمیل کسی که کد را نزده، عضو حساب نشود.
-	dbDelta(
-		'CREATE TABLE ' . fenjan_table( 'codes' ) . " (
-		email varchar(190) NOT NULL,
-		code varchar(64) NOT NULL,
-		tries tinyint(3) unsigned NOT NULL DEFAULT 0,
-		sent int(10) unsigned NOT NULL,
-		PRIMARY KEY  (email)
-		) $charset;"
-	);
-	add_option( FENJAN_SMTP, array(), '', false );
+	// نسخه‌های قبل کد ۶ رقمی و تنظیمات ایمیل داشتند. دیگر لازم نیستند.
+	$wpdb->query( 'DROP TABLE IF EXISTS ' . fenjan_table( 'codes' ) );
+	foreach ( array( 'fenjan_smtp', 'fenjan_smtp_ok', 'fenjan_smtp_down' ) as $name ) {
+		delete_option( $name );
+	}
 	update_option( 'fenjan_db', FENJAN_DB );
 }
 add_action(
@@ -54,13 +49,13 @@ add_action(
 	5
 );
 
-/** عضویت روشن است؟ فقط اگر مدیر خواسته باشد و ایمیل واقعاً کار کند. */
+/** عضویت روشن است؟ */
 function fenjan_members_on() {
-	return ! empty( fenjan_settings()['members'] ) && FENJAN_DB === get_option( 'fenjan_db' ) && fenjan_mail_ready();
+	return ! empty( fenjan_settings()['members'] ) && FENJAN_DB === get_option( 'fenjan_db' );
 }
-/** بعد از درس اول عضویت لازم است؟ اگر ایمیل‌ها نمی‌روند، کسی پشت در نماند. */
+/** بعد از درس اول عضویت لازم است؟ */
 function fenjan_gate_on() {
-	return fenjan_members_on() && ! empty( fenjan_settings()['gate'] ) && ! get_option( FENJAN_SMTP_DOWN );
+	return fenjan_members_on() && ! empty( fenjan_settings()['gate'] );
 }
 
 /* ---------- پیشرفت ---------- */
@@ -196,57 +191,19 @@ function fenjan_body_email( $body ) {
 }
 
 fenjan_route(
-	'code',
-	function ( $body ) {
-		global $wpdb;
-		if ( ! fenjan_members_on() ) {
-			fenjan_reply( false, 'عضویت فعلاً بسته‌ست.' );
-		}
-		$email = fenjan_body_email( $body );
-		if ( ! $email ) {
-			fenjan_reply( false, 'این ایمیل درست نیست.' );
-		}
-		$codes = fenjan_table( 'codes' );
-		$wpdb->query( $wpdb->prepare( "DELETE FROM $codes WHERE sent < %d", time() - HOUR_IN_SECONDS ) );
-		$last = (int) $wpdb->get_var( $wpdb->prepare( "SELECT sent FROM $codes WHERE email = %s", $email ) );
-		if ( time() - $last < 55 ) {
-			fenjan_reply( false, 'همین الان یه کد فرستادم. یه دقیقه صبر کن.' );
-		}
-		if ( ! fenjan_allow( "mail:$email", 5, HOUR_IN_SECONDS )
-			|| ! fenjan_allow( 'ip:' . ( $_SERVER['REMOTE_ADDR'] ?? '' ), 30, HOUR_IN_SECONDS )
-			|| ! fenjan_allow( 'all', 400, DAY_IN_SECONDS ) ) {
-			fenjan_reply( false, 'خیلی کد خواستی! یه ساعت دیگه دوباره امتحان کن.' );
-		}
-		$code = str_pad( (string) random_int( 0, 999999 ), 6, '0', STR_PAD_LEFT );
-		$wpdb->replace( $codes, array( 'email' => $email, 'code' => wp_hash( "$email|$code" ), 'tries' => 0, 'sent' => time() ) );
-		$sent = fenjan_mail( $email, "کد ورود فنجان: $code", fenjan_mail_body( 'کد ورودت به فنجان', $code, 'این کد ۱۰ دقیقه اعتبار داره. اگه تو نخواستیش، این ایمیل رو نادیده بگیر.' ) );
-		if ( true !== $sent ) {
-			$wpdb->delete( $codes, array( 'email' => $email ) );
-			// open یعنی: ایمیل ما خراب است، پس فعلاً بدون عضویت راه بده.
-			fenjan_reply( false, 'ایمیل‌ها الان نمی‌رن. تقصیر تو نیست!', array( 'open' => true ) );
-		}
-		fenjan_reply( true );
-	}
-);
-
-fenjan_route(
 	'enter',
 	function ( $body ) {
 		global $wpdb;
 		$email = fenjan_body_email( $body );
-		$code  = is_string( $body['code'] ?? null ) ? $body['code'] : '';
-		$codes = fenjan_table( 'codes' );
-		$wrong = 'کد درست نیست یا وقتش گذشته.';
-		if ( ! fenjan_members_on() || ! $email || ! preg_match( '/^\d{6}$/', $code ) ) {
-			fenjan_reply( false, $wrong );
+		if ( ! $email ) {
+			fenjan_reply( false, 'این ایمیل درست نیست.' );
 		}
-		// اول یک تلاش کم می‌شود، بعد کد مقایسه می‌شود. پس با درخواست‌های هم‌زمان هم بیشتر از ۵ حدس نمی‌شود زد.
-		$may = $wpdb->query( $wpdb->prepare( "UPDATE $codes SET tries = tries + 1 WHERE email = %s AND tries < 5 AND sent > %d", $email, time() - 10 * MINUTE_IN_SECONDS ) );
-		if ( ! $may || ! hash_equals( (string) $wpdb->get_var( $wpdb->prepare( "SELECT code FROM $codes WHERE email = %s", $email ) ), wp_hash( "$email|$code" ) ) ) {
-			fenjan_reply( false, $wrong );
-		}
-		if ( ! $wpdb->delete( $codes, array( 'email' => $email ) ) ) {
-			fenjan_reply( false, $wrong ); // همین کد یک لحظه پیش استفاده شد
+		// open یعنی: مشکل از ماست، پس فعلاً بدون عضویت راه بده تا کسی پشت در نماند.
+		// در ایران خیلی‌ها یک IP مشترک دارند، پس سقف هر IP بزرگ است.
+		if ( ! fenjan_members_on()
+			|| ! fenjan_allow( 'ip:' . ( $_SERVER['REMOTE_ADDR'] ?? '' ), 200, HOUR_IN_SECONDS )
+			|| ! fenjan_allow( 'all', 5000, DAY_IN_SECONDS ) ) {
+			fenjan_reply( false, 'الان نمی‌تونم عضوت کنم. تقصیر تو نیست!', array( 'open' => true ) );
 		}
 
 		$members = fenjan_table( 'members' );
@@ -254,7 +211,7 @@ fenjan_route(
 		$wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO $members (email, created, seen, progress, sessions) VALUES (%s, %s, %s, '{}', '[]')", $email, $now, $now ) );
 		$member = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $members WHERE email = %s", $email ) );
 		if ( ! $member ) {
-			fenjan_reply( false, 'ذخیره نشد. دوباره امتحان کن.' );
+			fenjan_reply( false, 'ذخیره نشد. دوباره امتحان کن.', array( 'open' => true ) );
 		}
 		$token            = bin2hex( random_bytes( 32 ) );
 		$sessions         = array_slice( fenjan_sessions( $member ), -4 ); // حداکثر ۵ دستگاه

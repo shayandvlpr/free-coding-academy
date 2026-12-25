@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Fenjan Core (فنجان - پل اتصال)
  * Description: پنل آموزش فنجان را به وردپرس وصل می‌کند: تنظیمات، عضویت با ایمیل و ذخیره‌ی پیشرفت.
- * Version: 2.2.0
+ * Version: 3.0.0
  * Requires PHP: 7.4
  * Author: Fenjan
  * License: GPL-2.0-or-later
@@ -13,13 +13,11 @@
  *   admin_init           فرم تنظیمات را به وردپرس معرفی می‌کند
  *   wp_ajax_fenjan_...   به درخواست‌های پنل جواب می‌دهد
  *
- * mail.php     فرستادن ایمیل با SMTP
- * members.php  عضویت، ورود با کد و پیشرفت عضوها
+ * members.php  عضویت فقط با ایمیل و پیشرفت عضوها
  */
 
 defined( 'ABSPATH' ) || exit;
 
-require __DIR__ . '/mail.php';
 require __DIR__ . '/members.php';
 register_activation_hook( __FILE__, 'fenjan_install' );
 
@@ -146,53 +144,6 @@ function fenjan_switch( $name, $label, $help, $on ) {
 	);
 }
 
-function fenjan_render_mail( $ready ) {
-	$smtp   = fenjan_smtp();
-	$name   = FENJAN_SMTP;
-	$result = get_transient( 'fenjan_test_' . get_current_user_id() );
-	delete_transient( 'fenjan_test_' . get_current_user_id() );
-	?>
-	<section class="fj-card" id="mail">
-		<h3>ایمیل سایت <span class="fj-badge <?php echo $ready ? 'fj-ok' : ''; ?>"><?php echo $ready ? 'کار می‌کند' : 'هنوز وصل نیست'; ?></span></h3>
-		<p>در cPanel، بخش Email Accounts یک ایمیل بساز (مثلاً hello@) و مشخصاتش را اینجا بگذار. کد ورود عضوها از همین ایمیل می‌رود.</p>
-		<?php if ( $result ) : ?>
-			<p class="fj-note <?php echo 'ok' === $result ? 'fj-ok' : 'fj-bad'; ?>"><?php echo 'ok' === $result ? 'ایمیل آزمایشی رفت. اگر رسید، کار تمام است.' : 'نرفت. جواب سرور: ' . esc_html( $result ); ?></p>
-		<?php elseif ( $ready && get_option( FENJAN_SMTP_DOWN ) ) : ?>
-			<p class="fj-note fj-bad">آخرین ایمیل نرفت. تا درست شود، همه بدون عضویت می‌توانند ادامه بدهند.</p>
-		<?php endif; ?>
-		<form method="post" action="options.php" autocomplete="off">
-			<?php settings_fields( 'fenjan_smtp' ); ?>
-			<label class="fj-field"><span>آدرس ایمیل</span><input type="email" dir="ltr" name="<?php echo esc_attr( $name ); ?>[user]" value="<?php echo esc_attr( $smtp['user'] ); ?>" autocomplete="off"></label>
-			<label class="fj-field"><span>رمز ایمیل</span>
-				<?php if ( defined( 'FENJAN_SMTP_PASS' ) ) : ?>
-					<small>از wp-config.php خوانده می‌شود.</small>
-				<?php else : ?>
-					<small><?php echo $smtp['pass'] ? 'ذخیره شده. برای عوض کردن، رمز تازه را بنویس.' : 'همان رمزی که در cPanel گذاشتی.'; ?></small>
-					<input type="password" dir="ltr" name="<?php echo esc_attr( $name ); ?>[pass]" value="" autocomplete="new-password">
-				<?php endif; ?>
-			</label>
-			<label class="fj-field"><span>سرور</span><small>معمولاً لازم نیست عوضش کنی.</small><input type="text" dir="ltr" name="<?php echo esc_attr( $name ); ?>[host]" value="<?php echo esc_attr( $smtp['host'] ); ?>"></label>
-			<div class="fj-field"><span>پورت</span>
-				<div class="fj-pick">
-					<?php foreach ( array( 465, 587 ) as $port ) : ?>
-						<label><input type="radio" name="<?php echo esc_attr( $name ); ?>[port]" value="<?php echo (int) $port; ?>" <?php checked( (int) $smtp['port'], $port ); ?>><span><?php echo (int) $port; ?></span></label>
-					<?php endforeach; ?>
-				</div>
-			</div>
-			<button type="submit" class="fj-key fj-main">ذخیره‌ی ایمیل</button>
-		</form>
-		<?php if ( $smtp['user'] && $smtp['pass'] ) : ?>
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-				<input type="hidden" name="action" value="fenjan_test_mail">
-				<?php wp_nonce_field( 'fenjan_test_mail' ); ?>
-				<label class="fj-field"><span>ایمیل آزمایشی به</span><input type="email" dir="ltr" name="to" required value="<?php echo esc_attr( wp_get_current_user()->user_email ); ?>"></label>
-				<button type="submit" class="fj-key fj-dark">بفرست و روشن کن</button>
-			</form>
-		<?php endif; ?>
-	</section>
-	<?php
-}
-
 function fenjan_render_members() {
 	global $wpdb;
 	if ( FENJAN_DB !== get_option( 'fenjan_db' ) ) {
@@ -229,7 +180,6 @@ function fenjan_render_members() {
 function fenjan_render_page() {
 	$s     = fenjan_settings();
 	$ready = file_exists( fenjan_path( 'index.html' ) );
-	$mail  = fenjan_mail_ready();
 	?>
 	<div class="wrap fenjan" dir="rtl">
 		<h1 class="screen-reader-text">تنظیمات فنجان</h1>
@@ -258,7 +208,7 @@ function fenjan_render_page() {
 			<section class="fj-card">
 				<h3>عضویت با ایمیل</h3>
 				<?php
-				fenjan_switch( 'members', 'عضویت روشن باشد', $mail ? 'ایمیل کار می‌کند، پس الان فعال است.' : 'تا ایمیل آزمایشی نرسد، در سایت دیده نمی‌شود.', $s['members'] );
+				fenjan_switch( 'members', 'عضویت روشن باشد', 'فقط با نوشتن ایمیل. بدون رمز و کد، و جدا از کاربرهای وردپرس.', $s['members'] );
 				fenjan_switch( 'gate', 'بعد از درس اول، عضویت لازم باشد', 'خاموش باشد، عضویت اختیاری است.', $s['gate'] );
 				?>
 			</section>
@@ -275,7 +225,6 @@ function fenjan_render_page() {
 			<button type="submit" class="fj-key fj-main">ذخیره</button>
 		</form>
 		<?php
-		fenjan_render_mail( $mail );
 		fenjan_render_members();
 		?>
 	</div>

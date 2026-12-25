@@ -13,7 +13,7 @@ const settings = z.object({
   home: z.string(),
   homeName: z.string(),
   tracks: z.array(z.string()),
-  /** عضویت روشن است؟ (یعنی ایمیل سرور کار می‌کند) */
+  /** عضویت روشن است؟ */
   members: z.boolean(),
   /** بعد از درس اول، عضویت لازم است؟ */
   gate: z.boolean(),
@@ -50,7 +50,7 @@ export async function connect() {
   } catch { /* افزونه نیست یا اینترنت قطع است */ }
 }
 
-type Answer = { ok: boolean; message?: string; /** ایمیل سرور خراب است؛ فعلاً بدون عضویت راه بده */ open?: boolean; me?: z.infer<typeof member> };
+type Answer = { ok: boolean; message?: string; /** مشکل از سرور است؛ فعلاً بدون عضویت راه بده */ open?: boolean; me?: z.infer<typeof member> };
 
 /** سرآیند X-Fenjan نمی‌گذارد سایت دیگری از طرف کاربر درخواست بفرستد. */
 async function send(action: string, body: object = {}, keepalive = false): Promise<Answer> {
@@ -61,18 +61,13 @@ async function send(action: string, body: object = {}, keepalive = false): Promi
     });
     return await response.json() as Answer;
   } catch {
-    return { ok: false, message: 'اینترنت قطعه یا سایت جواب نداد. دوباره امتحان کن.' };
+    return { ok: false, open: true, message: 'اینترنت قطعه یا سایت جواب نداد. دوباره امتحان کن.' };
   }
 }
 
-export async function askCode(email: string) {
-  const answer = await send('code', { email });
+export async function enter(email: string): Promise<Answer> {
+  const answer = await send('enter', { email, progress: syncedPart(getProgress()) });
   if (answer.open) set({ gate: false });
-  return answer;
-}
-
-export async function enter(email: string, code: string): Promise<Answer> {
-  const answer = await send('enter', { email, code, progress: syncedPart(getProgress()) });
   if (answer.ok && answer.me) { mergeProgress(answer.me.progress); set({ me: answer.me.email }); }
   return answer;
 }
