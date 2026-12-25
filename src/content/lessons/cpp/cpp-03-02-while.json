@@ -1,0 +1,228 @@
+{
+  "id": "cpp-03-02-while",
+  "track": "cpp",
+  "title": "while: تا وقتی پر نشده بریز",
+  "minutes": 4,
+  "reward": {
+    "item": "pitcher",
+    "name": "پارچ شربت"
+  },
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "for وقتی خوبه که بدونی چند بار. ولی لیوان رو با چند قلپ پر می‌کنی؟ نمی‌دونی، فقط نگاه می‌کنی! while یعنی «تا وقتی که». تا وقتی لیوان جا داره، بریز.",
+      "code": "int ab = 0;\nwhile (ab < 90) {\n    ab = ab + 30;\n    cout << ab << endl;\n}",
+      "output": "30\n60\n90",
+      "try": "30 رو بکن 45. حالا چند بار باید بریزه؟",
+      "scene": [
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "ab",
+              "value": "0",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "pour",
+            "level": 0,
+            "max": 90,
+            "question": "ab < 90"
+          },
+          "say": "لیوان خالیه: 0"
+        },
+        {
+          "line": 2,
+          "boxes": [
+            {
+              "name": "ab",
+              "value": "0",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "pour",
+            "level": 0,
+            "max": 90,
+            "question": "ab < 90",
+            "answer": true
+          },
+          "say": "0 از 90 کمتره؟ آره، پس بریز."
+        },
+        {
+          "line": 3,
+          "print": "30\n",
+          "boxes": [
+            {
+              "name": "ab",
+              "value": "30",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "pour",
+            "level": 30,
+            "max": 90,
+            "question": "ab < 90",
+            "pouring": true
+          },
+          "say": "یه قلپ ریختم. شد 30."
+        },
+        {
+          "line": 2,
+          "boxes": [
+            {
+              "name": "ab",
+              "value": "30",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "pour",
+            "level": 30,
+            "max": 90,
+            "question": "ab < 90",
+            "answer": true
+          },
+          "say": "برگشتم بالا: 30 هنوز کمتره. بازم بریز."
+        },
+        {
+          "line": 3,
+          "print": "60\n",
+          "boxes": [
+            {
+              "name": "ab",
+              "value": "60",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "pour",
+            "level": 60,
+            "max": 90,
+            "question": "ab < 90",
+            "pouring": true
+          },
+          "say": "شد 60. هنوز جا داره."
+        },
+        {
+          "line": 3,
+          "print": "90\n",
+          "boxes": [
+            {
+              "name": "ab",
+              "value": "90",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "pour",
+            "level": 90,
+            "max": 90,
+            "question": "ab < 90",
+            "pouring": true
+          },
+          "say": "شد 90!"
+        },
+        {
+          "line": 2,
+          "boxes": [
+            {
+              "name": "ab",
+              "value": "90",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "pour",
+            "level": 90,
+            "max": 90,
+            "question": "ab < 90",
+            "answer": false
+          },
+          "say": "90 از 90 کمتره؟ نه. بس کن، سر می‌ره!"
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "cake-- یعنی یکی از cake کم کن. چی چاپ می‌شه؟",
+      "code": "int cake = 3;\nwhile (cake > 0) {\n    cout << cake;\n    cake--;\n}",
+      "options": [
+        {
+          "text": "321",
+          "correct": true,
+          "why": "آفرین! هر دور یکی خورده شد تا رسید به 0."
+        },
+        {
+          "text": "3210",
+          "why": "وقتی 0 شد، شرط cake > 0 دیگه درست نیست و 0 چاپ نمی‌شه."
+        },
+        {
+          "text": "333",
+          "why": "cake-- هر دور یکی کمش می‌کنه."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "قلک رو تا 100 پر کن.",
+      "code": "int pool = 0;\nwhile (pool ___ 100) {\n    pool = pool + 50;\n}\ncout << pool;",
+      "choices": [
+        ">",
+        "==",
+        "<"
+      ],
+      "answer": [
+        "<"
+      ],
+      "output": "100",
+      "why": "تا وقتی کمتر از 100 ـه، ادامه بده."
+    },
+    {
+      "type": "fix",
+      "question": "باید 3 بار Cake بگه و تموم شه، ولی ول‌کن نیست! یه خط جا افتاده.",
+      "code": "int cake = 3;\nwhile (cake > 0) {\n    cout << \"Cake \";\n}",
+      "solution": "int cake = 3;\nwhile (cake > 0) {\n    cout << \"Cake \";\n    cake--;\n}",
+      "hints": [
+        "هر دور یه کیک خورده می‌شه، ولی تعدادش کم می‌شه؟",
+        "بعد از cout بنویس cake--;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Cake Cake Cake"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "هر روز 30000 تومن پس‌انداز می‌کنی. چند روز طول می‌کشه به هدفت برسی؟ تعداد روز رو چاپ کن.",
+      "starter": "int hadaf;\ncin >> hadaf;\nint pool = 0;\nint rooz = 0;\n\n// از اینجا بنویس\n",
+      "stdin": "100000",
+      "solution": "int hadaf;\ncin >> hadaf;\nint pool = 0;\nint rooz = 0;\n\nwhile (pool < hadaf) {\n    pool = pool + 30000;\n    rooz++;\n}\ncout << rooz;",
+      "hints": [
+        "تا وقتی pool < hadaf ادامه بده.",
+        "هر دور دو تا کار: pool = pool + 30000; و rooz++;",
+        "cout << rooz; رو بعد از } بذار."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "4"
+        },
+        {
+          "type": "output",
+          "stdin": "60000",
+          "equals": "2"
+        }
+      ]
+    }
+  ],
+  "recap": "while یعنی «تا وقتی که». یادت باشه داخلش یه چیزی عوض بشه تا تموم شه."
+}

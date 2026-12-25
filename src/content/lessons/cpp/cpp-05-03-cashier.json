@@ -1,0 +1,165 @@
+{
+  "id": "cpp-05-03-cashier",
+  "track": "cpp",
+  "title": "صندوق کامل: همه با هم",
+  "minutes": 5,
+  "reward": {
+    "item": "flags",
+    "name": "ریسه‌ی پرچم افتتاحیه"
+  },
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n",
+    "after": ""
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "حالا همه‌ی چیزهایی که یاد گرفتی رو می‌ریزیم توی یه دستگاه. این تابع یه if هم داره: خرید بالای 200000، تخفیف می‌گیره. به محض رسیدن به return، دستگاه جواب می‌ده و خاموش می‌شه.",
+      "code": "int hesab(int total) {\n    if (total > 200000) {\n        return total - 20000;\n    }\n    return total;\n}\n\nint main() {\n    cout << hesab(250000) << endl;\n    cout << hesab(100000);\n}",
+      "output": "230000\n100000",
+      "try": "یه عدد دیگه هم حساب کن. دقیقاً 200000 چی می‌شه؟",
+      "scene": [
+        {
+          "line": 9,
+          "show": {
+            "kind": "machine",
+            "name": "hesab",
+            "at": "in",
+            "input": "250000"
+          },
+          "say": "250000 رفت توی دستگاه."
+        },
+        {
+          "line": 2,
+          "boxes": [
+            {
+              "name": "total",
+              "value": "250000",
+              "icon": "bill"
+            }
+          ],
+          "show": {
+            "kind": "machine",
+            "name": "hesab",
+            "at": "work",
+            "input": "250000"
+          },
+          "say": "از 200000 بیشتره؟ آره!"
+        },
+        {
+          "line": 3,
+          "print": "230000\n",
+          "show": {
+            "kind": "machine",
+            "name": "hesab",
+            "at": "out",
+            "input": "250000",
+            "output": "230000"
+          },
+          "say": "با تخفیف پسش داد و خاموش شد. به خط ۵ اصلاً نرسید."
+        },
+        {
+          "line": 10,
+          "show": {
+            "kind": "machine",
+            "name": "hesab",
+            "at": "in",
+            "input": "100000"
+          },
+          "say": "حالا 100000."
+        },
+        {
+          "line": 5,
+          "print": "100000",
+          "show": {
+            "kind": "machine",
+            "name": "hesab",
+            "at": "out",
+            "input": "100000",
+            "output": "100000"
+          },
+          "say": "این بار شرط نه بود، پس همون رو پس داد."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "بعد از return هم یه خط داریم…",
+      "code": "int f(int x) {\n    return x;\n    cout << \"Hi\";\n}\n\nint main() {\n    cout << f(5);\n}",
+      "options": [
+        {
+          "text": "Hi5",
+          "why": "return یعنی «تموم، برگرد». خط بعدش اجرا نمی‌شه."
+        },
+        {
+          "text": "5",
+          "correct": true,
+          "why": "آفرین! بعد از return دستگاه خاموشه."
+        },
+        {
+          "text": "5Hi",
+          "why": "به خط Hi هیچ‌وقت نمی‌رسه."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "قیمت 3 تا قهوه رو از کدوم دستگاه بپرسیم؟",
+      "code": "int hesab(int price, int count) {\n    return price * count;\n}\n\nint main() {\n    cout << ___(80000, 3);\n}",
+      "choices": [
+        "price",
+        "main",
+        "hesab"
+      ],
+      "answer": [
+        "hesab"
+      ],
+      "output": "240000"
+    },
+    {
+      "type": "fix",
+      "question": "مشتری 100000 داده و 80000 خرید کرده. ولی بقیه‌ی پول منفی شد!",
+      "code": "int baghi(int paid, int price) {\n    return paid - price;\n}\n\nint main() {\n    cout << baghi(80000, 100000);\n}",
+      "solution": "int baghi(int paid, int price) {\n    return paid - price;\n}\n\nint main() {\n    cout << baghi(100000, 80000);\n}",
+      "hints": [
+        "دستگاه سالمه. ورودی‌ها رو به ترتیب دادی؟",
+        "اول paid (پول مشتری)، بعد price (قیمت)."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "20000"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "پروژه‌ی آخر: ماشین‌حساب صندوق! تابع hesab قیمت و تعداد رو بگیره و ضرب کنه. اگه جمعش بیشتر از 200000 شد، 20000 کم کنه و پس بده.",
+      "starter": "// اینجا تابع hesab رو بساز\n\n\nint main() {\n    int price, count;\n    cin >> price >> count;\n    cout << hesab(price, count);\n}",
+      "stdin": "80000 3",
+      "solution": "int hesab(int price, int count) {\n    int total = price * count;\n    if (total > 200000) {\n        total = total - 20000;\n    }\n    return total;\n}\n\nint main() {\n    int price, count;\n    cin >> price >> count;\n    cout << hesab(price, count);\n}",
+      "hints": [
+        "int hesab(int price, int count) { ... } و داخلش اول total رو بساز.",
+        "بعد if (total > 200000) و کم کردن 20000",
+        "آخرش return total;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "220000"
+        },
+        {
+          "type": "output",
+          "stdin": "50000 2",
+          "equals": "100000"
+        },
+        {
+          "type": "output",
+          "stdin": "100000 2",
+          "equals": "200000"
+        }
+      ]
+    }
+  ],
+  "recap": "متغیر، شرط، حلقه، لیست، تابع. تو الان مبانی برنامه‌نویسی رو بلدی!"
+}

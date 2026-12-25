@@ -1,0 +1,166 @@
+{
+  "id": "cpp-04-01-list",
+  "track": "cpp",
+  "title": "لیست: سینی شماره‌دار",
+  "minutes": 4,
+  "reward": {
+    "item": "tray",
+    "name": "سینی کیک"
+  },
+  "frame": {
+    "before": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "منو 3 تا چیز داره. به‌جای 3 تا متغیر، یه سینی با خونه‌های شماره‌دار برمی‌داری. اسمش vector ـه. یادت باشه: شماره‌ها از 0 شروع می‌شن!",
+      "code": "vector<string> menu = {\"Qahve\", \"Chai\", \"Cake\"};\ncout << menu[0] << endl;\ncout << menu[2] << endl;\ncout << menu.size();",
+      "output": "Qahve\nCake\n3",
+      "try": "menu[2] رو بکن menu[1] و اجرا کن.",
+      "scene": [
+        {
+          "line": 1,
+          "show": {
+            "kind": "tray",
+            "items": [
+              "Qahve",
+              "Chai",
+              "Cake"
+            ],
+            "icon": "coffee"
+          },
+          "say": "یه سینی با 3 تا خونه: 0 و 1 و 2."
+        },
+        {
+          "line": 2,
+          "print": "Qahve\n",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "Qahve",
+              "Chai",
+              "Cake"
+            ],
+            "icon": "coffee",
+            "at": 0
+          },
+          "say": "خونه‌ی 0 یعنی اولی. Qahve بود."
+        },
+        {
+          "line": 3,
+          "print": "Cake\n",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "Qahve",
+              "Chai",
+              "Cake"
+            ],
+            "icon": "coffee",
+            "at": 2
+          },
+          "say": "خونه‌ی 2 یعنی سومی! Cake بود."
+        },
+        {
+          "line": 4,
+          "print": "3",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "Qahve",
+              "Chai",
+              "Cake"
+            ],
+            "icon": "coffee"
+          },
+          "say": "size() می‌شمره چند تا چیز توی سینیه."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این کد چی چاپ می‌کنه؟",
+      "code": "vector<string> menu = {\"Qahve\", \"Chai\", \"Cake\"};\ncout << menu[1];",
+      "options": [
+        {
+          "text": "Qahve",
+          "why": "Qahve توی خونه‌ی 0 نشسته."
+        },
+        {
+          "text": "Chai",
+          "correct": true,
+          "why": "آفرین! 0 اولیه، 1 دومیه."
+        },
+        {
+          "text": "Cake",
+          "why": "Cake توی خونه‌ی 2 ـه."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "«اولین» قیمت رو چاپ کن.",
+      "code": "vector<int> gheymat = {80000, 50000, 120000};\ncout << gheymat[___];",
+      "choices": [
+        "1",
+        "0",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "output": "80000",
+      "why": "کامپیوتر از 0 می‌شمره."
+    },
+    {
+      "type": "fix",
+      "question": "آخرین قیمت رو می‌خوایم ولی یه عدد عجیب میاد! از سینی افتادیم بیرون.",
+      "code": "vector<int> gheymat = {80000, 50000};\ncout << gheymat[2];",
+      "solution": "vector<int> gheymat = {80000, 50000};\ncout << gheymat[1];",
+      "hints": [
+        "2 تا چیز داریم، پس خونه‌ها 0 و 1 هستن.",
+        "آخری توی خونه‌ی 1 ـه."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "50000"
+        },
+        {
+          "type": "source",
+          "matches": "gheymat\\s*\\[",
+          "message": "از خود لیست بخونش: gheymat[1]"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "یه لیست به اسم gheymat با سه تا عدد 80000 و 50000 و 120000 بساز. اولی و آخری رو چاپ کن، هر کدوم توی یه خط.",
+      "starter": "// از اینجا بنویس\n",
+      "solution": "vector<int> gheymat = {80000, 50000, 120000};\ncout << gheymat[0] << endl;\ncout << gheymat[2];",
+      "hints": [
+        "چون عددن می‌شه vector<int>",
+        "vector<int> gheymat = {80000, 50000, 120000};",
+        "اولی gheymat[0] و آخری gheymat[2]"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "80000\n120000"
+        },
+        {
+          "type": "source",
+          "matches": "vector\\s*<\\s*int\\s*>",
+          "message": "اول لیست رو با vector<int> بساز."
+        },
+        {
+          "type": "source",
+          "matches": "gheymat\\s*\\[\\s*0\\s*\\]",
+          "message": "اولی رو از خود لیست بخون: gheymat[0]"
+        }
+      ]
+    }
+  ],
+  "recap": "لیست یه سینی شماره‌داره و شماره‌ها از 0 شروع می‌شن."
+}

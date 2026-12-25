@@ -1,0 +1,200 @@
+{
+  "id": "cpp-05-02-return",
+  "track": "cpp",
+  "title": "ورودی و خروجی: بده، بگیر",
+  "minutes": 5,
+  "reward": {
+    "item": "bicycle",
+    "name": "دوچرخه"
+  },
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n",
+    "after": ""
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "به آب‌میوه‌گیری پرتقال می‌دی، آب‌پرتقال می‌گیری. تابع هم همینه: یه چیز توی پرانتز بهش می‌دی، کارش رو می‌کنه و با return جواب رو پس می‌ده.",
+      "code": "int takhfif(int price) {\n    return price - 20000;\n}\n\nint main() {\n    cout << takhfif(80000) << endl;\n    cout << takhfif(120000);\n}",
+      "output": "60000\n100000",
+      "try": "یه بار دیگه با عدد 50000 صداش بزن.",
+      "scene": [
+        {
+          "line": 6,
+          "show": {
+            "kind": "machine",
+            "name": "takhfif",
+            "at": "idle",
+            "input": "80000"
+          },
+          "say": "80000 رو برداشتم که بدم به دستگاه."
+        },
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "price",
+              "value": "80000",
+              "icon": "money"
+            }
+          ],
+          "show": {
+            "kind": "machine",
+            "name": "takhfif",
+            "at": "in",
+            "input": "80000"
+          },
+          "say": "رفت تو و نشست توی price."
+        },
+        {
+          "line": 2,
+          "boxes": [
+            {
+              "name": "price",
+              "value": "80000",
+              "icon": "money"
+            }
+          ],
+          "show": {
+            "kind": "machine",
+            "name": "takhfif",
+            "at": "work",
+            "input": "80000"
+          },
+          "say": "20000 ازش کم می‌کنه…"
+        },
+        {
+          "line": 6,
+          "print": "60000\n",
+          "show": {
+            "kind": "machine",
+            "name": "takhfif",
+            "at": "out",
+            "input": "80000",
+            "output": "60000"
+          },
+          "say": "return جواب رو پس داد: 60000. چاپش کردم."
+        },
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "price",
+              "value": "120000",
+              "icon": "money"
+            }
+          ],
+          "show": {
+            "kind": "machine",
+            "name": "takhfif",
+            "at": "in",
+            "input": "120000"
+          },
+          "say": "همون دستگاه، یه ورودی دیگه."
+        },
+        {
+          "line": 7,
+          "print": "100000",
+          "show": {
+            "kind": "machine",
+            "name": "takhfif",
+            "at": "out",
+            "input": "120000",
+            "output": "100000"
+          },
+          "say": "این بار 100000 پس داد."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این کد چی چاپ می‌کنه؟",
+      "code": "int dobl(int x) {\n    return x * 2;\n}\n\nint main() {\n    cout << dobl(3) + 1;\n}",
+      "options": [
+        {
+          "text": "6",
+          "why": "بعد از دستگاه، یه + 1 هم داریم."
+        },
+        {
+          "text": "8",
+          "why": "اول دستگاه جواب 6 رو پس می‌ده، بعد 1 اضافه می‌شه."
+        },
+        {
+          "text": "7",
+          "correct": true,
+          "why": "آفرین! dobl(3) شد 6، به‌اضافه‌ی 1."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "دستگاه جمع باید جواب رو «پس بده».",
+      "code": "int jam(int a, int b) {\n    ___ a + b;\n}\n\nint main() {\n    cout << jam(2, 3);\n}",
+      "choices": [
+        "cout",
+        "return",
+        "int"
+      ],
+      "answer": [
+        "return"
+      ],
+      "output": "5"
+    },
+    {
+      "type": "order",
+      "question": "تکه‌های دستگاه رو سر هم کن.",
+      "lines": [
+        "int dobl(int x) {",
+        "    return x * 2;\n}",
+        "int main() {\n    cout << dobl(50000);\n}"
+      ],
+      "output": "100000",
+      "why": "اول دستگاه رو بساز، بعد توی main ازش استفاده کن."
+    },
+    {
+      "type": "fix",
+      "question": "دستگاه حساب می‌کنه ولی جواب رو پیش خودش نگه می‌داره!",
+      "code": "int jam(int a, int b) {\n    a + b;\n}\n\nint main() {\n    cout << jam(80000, 20000);\n}",
+      "solution": "int jam(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    cout << jam(80000, 20000);\n}",
+      "hints": [
+        "جواب باید از دستگاه بیاد بیرون.",
+        "قبل از a + b بنویس return"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "100000"
+        },
+        {
+          "type": "source",
+          "matches": "return[^;]*a[^;]*\\+[^;]*b|return[^;]*b[^;]*\\+[^;]*a",
+          "message": "جمع a و b رو return کن."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "تابع baghi رو بساز: پول مشتری (paid) و قیمت (price) رو بگیره و بقیه‌ی پول رو پس بده. main آماده‌ست.",
+      "starter": "// اینجا تابع baghi رو بساز\n\n\nint main() {\n    int paid, price;\n    cin >> paid >> price;\n    cout << baghi(paid, price);\n}",
+      "stdin": "500000 320000",
+      "solution": "int baghi(int paid, int price) {\n    return paid - price;\n}\n\nint main() {\n    int paid, price;\n    cin >> paid >> price;\n    cout << baghi(paid, price);\n}",
+      "hints": [
+        "دو تا ورودی داره: int baghi(int paid, int price) { ... }",
+        "جواب می‌شه paid - price",
+        "یادت نره return بذاری."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "180000"
+        },
+        {
+          "type": "output",
+          "stdin": "100000 80000",
+          "equals": "20000"
+        }
+      ]
+    }
+  ],
+  "recap": "ورودی توی پرانتز، خروجی با return."
+}

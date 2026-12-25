@@ -1,0 +1,174 @@
+{
+  "id": "cpp-02-01-if",
+  "track": "cpp",
+  "title": "if: سر دوراهی",
+  "minutes": 4,
+  "reward": {
+    "item": "door",
+    "name": "در کافه"
+  },
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "مشتری کیک می‌خواد. اگه داریم بگو «بفرمایید»، وگرنه بگو «تموم شده». if سر این دوراهی وایمیسته و یه سؤال می‌پرسه. جواب آره بود می‌ره داخل { } اول، نه بود می‌ره سراغ else.",
+      "code": "int cake = 0;\nif (cake > 0) {\n    cout << \"Befarmaid\";\n} else {\n    cout << \"Tamoom shod\";\n}",
+      "output": "Tamoom shod",
+      "try": "0 رو بکن 3 و دوباره اجرا کن. مشتری از اون یکی در می‌ره!",
+      "scene": [
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "cake",
+              "value": "0",
+              "icon": "cake"
+            }
+          ],
+          "show": {
+            "kind": "fork",
+            "question": "cake > 0",
+            "yes": "Befarmaid",
+            "no": "Tamoom shod"
+          },
+          "say": "مشتری اومد. ویترین رو نگاه کردم: 0 تا کیک!"
+        },
+        {
+          "line": 2,
+          "boxes": [
+            {
+              "name": "cake",
+              "value": "0",
+              "icon": "cake"
+            }
+          ],
+          "show": {
+            "kind": "fork",
+            "question": "cake > 0",
+            "yes": "Befarmaid",
+            "no": "Tamoom shod",
+            "answer": false
+          },
+          "say": "سؤال: 0 از 0 بزرگ‌تره؟ نه! پس از در «نه» می‌ره."
+        },
+        {
+          "line": 5,
+          "print": "Tamoom shod",
+          "boxes": [
+            {
+              "name": "cake",
+              "value": "0",
+              "icon": "cake"
+            }
+          ],
+          "show": {
+            "kind": "fork",
+            "question": "cake > 0",
+            "yes": "Befarmaid",
+            "no": "Tamoom shod",
+            "answer": false
+          },
+          "say": "داخل else رو اجرا کردم. به اون یکی در اصلاً سر نزدم."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "کافه تا ساعت 23 بازه. الان ساعت 23 ـه. چی چاپ می‌شه؟",
+      "code": "int hour = 23;\nif (hour < 23) {\n    cout << \"Baz\";\n} else {\n    cout << \"Baste\";\n}",
+      "options": [
+        {
+          "text": "Baz",
+          "why": "23 از 23 کوچیک‌تر نیست، مساویه!"
+        },
+        {
+          "text": "Baste",
+          "correct": true,
+          "why": "آفرین! مساوی، کوچیک‌تر نیست. پس رفت سراغ else."
+        },
+        {
+          "text": "BazBaste",
+          "why": "همیشه فقط از یه در می‌ره، نه هر دو."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "هر کی بیشتر از 5 فنجون بخره تخفیف می‌گیره. علامت درست کدومه؟",
+      "code": "int cups = 10;\nif (cups ___ 5) {\n    cout << \"Takhfif\";\n} else {\n    cout << \"Adi\";\n}",
+      "choices": [
+        "<",
+        "==",
+        ">"
+      ],
+      "answer": [
+        ">"
+      ],
+      "output": "Takhfif"
+    },
+    {
+      "type": "order",
+      "question": "خط‌ها رو مرتب کن تا به مشتری کیک بدیم.",
+      "lines": [
+        "int cake = 2;",
+        "if (cake > 0) {",
+        "    cout << \"Befarmaid\";\n}"
+      ],
+      "output": "Befarmaid",
+      "why": "اول بشمار، بعد بپرس، بعد جواب بده."
+    },
+    {
+      "type": "fix",
+      "question": "3 تا کیک داریم، ولی به مشتری می‌گه تموم شده!",
+      "code": "int cake = 3;\nif (cake < 0) {\n    cout << \"Befarmaid\";\n} else {\n    cout << \"Tamoom shod\";\n}",
+      "solution": "int cake = 3;\nif (cake > 0) {\n    cout << \"Befarmaid\";\n} else {\n    cout << \"Tamoom shod\";\n}",
+      "hints": [
+        "سؤال if رو بلند بخون: «3 از 0 کوچیک‌تره؟»",
+        "< رو برعکس کن."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Befarmaid"
+        },
+        {
+          "type": "source",
+          "matches": "if\\s*\\(",
+          "message": "if رو نگه دار و فقط شرطش رو درست کن."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "ساعت رو از ورودی بگیر. اگه کمتر از 12 بود Sobhane چاپ کن، وگرنه Nahar.",
+      "starter": "int hour;\ncin >> hour;\n\n// از اینجا بنویس\n",
+      "stdin": "9",
+      "solution": "int hour;\ncin >> hour;\n\nif (hour < 12) {\n    cout << \"Sobhane\";\n} else {\n    cout << \"Nahar\";\n}",
+      "hints": [
+        "سؤالت اینه: hour < 12",
+        "if (hour < 12) { ... } else { ... }",
+        "داخل اولی cout << \"Sobhane\"; و داخل دومی cout << \"Nahar\";"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Sobhane"
+        },
+        {
+          "type": "output",
+          "stdin": "14",
+          "equals": "Nahar"
+        },
+        {
+          "type": "output",
+          "stdin": "12",
+          "equals": "Nahar"
+        }
+      ]
+    }
+  ],
+  "recap": "if می‌پرسه. آره بود، از در اول. نه بود، از در else."
+}

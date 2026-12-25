@@ -22,7 +22,17 @@
       "scene": [
         {
           "line": 1,
-          "say": "function یعنی یه کار ساختم و اسمش رو گذاشتم salam. هنوز انجامش ندادم!"
+          "say": "function یعنی یه کار ساختم و اسمش رو گذاشتم salam. هنوز انجامش ندادم!",
+          "show": {
+            "kind": "hooks",
+            "stations": [
+              "init",
+              "wp_head",
+              "the_content",
+              "wp_footer"
+            ],
+            "hung": {}
+          }
         },
         {
           "line": 4,
@@ -33,7 +43,19 @@
               "icon": "text"
             }
           ],
-          "say": "salam رو آویزون کردم به قلاب wp_footer. هنوز هیچی چاپ نشده."
+          "say": "salam رو آویزون کردم به قلاب wp_footer. هنوز هیچی چاپ نشده.",
+          "show": {
+            "kind": "hooks",
+            "stations": [
+              "init",
+              "wp_head",
+              "the_content",
+              "wp_footer"
+            ],
+            "hung": {
+              "wp_footer": "salam"
+            }
+          }
         },
         {
           "line": 2,
@@ -45,7 +67,20 @@
               "icon": "text"
             }
           ],
-          "say": "وردپرس رسید ته صفحه و هر چی به قلاب بود رو صدا زد. حالا salam اجرا شد!"
+          "say": "وردپرس رسید ته صفحه و هر چی به قلاب بود رو صدا زد. حالا salam اجرا شد!",
+          "show": {
+            "kind": "hooks",
+            "stations": [
+              "init",
+              "wp_head",
+              "the_content",
+              "wp_footer"
+            ],
+            "hung": {
+              "wp_footer": "salam"
+            },
+            "at": 3
+          }
         }
       ]
     },

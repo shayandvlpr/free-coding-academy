@@ -29,7 +29,19 @@
               "icon": "text"
             }
           ],
-          "say": "payin رو به ته صفحه آویزون کردم."
+          "say": "payin رو به ته صفحه آویزون کردم.",
+          "show": {
+            "kind": "hooks",
+            "stations": [
+              "init",
+              "wp_head",
+              "the_content",
+              "wp_footer"
+            ],
+            "hung": {
+              "wp_footer": "payin"
+            }
+          }
         },
         {
           "line": 8,
@@ -45,7 +57,20 @@
               "icon": "text"
             }
           ],
-          "say": "bala رو به بالای صفحه."
+          "say": "bala رو به بالای صفحه.",
+          "show": {
+            "kind": "hooks",
+            "stations": [
+              "init",
+              "wp_head",
+              "the_content",
+              "wp_footer"
+            ],
+            "hung": {
+              "wp_footer": "payin",
+              "wp_head": "bala"
+            }
+          }
         },
         {
           "line": 5,
@@ -62,7 +87,21 @@
               "icon": "text"
             }
           ],
-          "say": "وردپرس شروع کرد. اول نوبت wp_head شد."
+          "say": "وردپرس شروع کرد. اول نوبت wp_head شد.",
+          "show": {
+            "kind": "hooks",
+            "stations": [
+              "init",
+              "wp_head",
+              "the_content",
+              "wp_footer"
+            ],
+            "hung": {
+              "wp_footer": "payin",
+              "wp_head": "bala"
+            },
+            "at": 1
+          }
         },
         {
           "line": 5,
@@ -79,7 +118,21 @@
               "icon": "text"
             }
           ],
-          "say": "بعد متن خود صفحه رو گذاشت."
+          "say": "بعد متن خود صفحه رو گذاشت.",
+          "show": {
+            "kind": "hooks",
+            "stations": [
+              "init",
+              "wp_head",
+              "the_content",
+              "wp_footer"
+            ],
+            "hung": {
+              "wp_footer": "payin",
+              "wp_head": "bala"
+            },
+            "at": 2
+          }
         },
         {
           "line": 2,
@@ -96,7 +149,21 @@
               "icon": "text"
             }
           ],
-          "say": "آخر سر هم نوبت wp_footer شد."
+          "say": "آخر سر هم نوبت wp_footer شد.",
+          "show": {
+            "kind": "hooks",
+            "stations": [
+              "init",
+              "wp_head",
+              "the_content",
+              "wp_footer"
+            ],
+            "hung": {
+              "wp_footer": "payin",
+              "wp_head": "bala"
+            },
+            "at": 3
+          }
         }
       ]
     },

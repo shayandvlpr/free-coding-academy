@@ -1,0 +1,292 @@
+{
+  "id": "cpp-03-01-for",
+  "track": "cpp",
+  "title": "for: ظرف‌شویی شلوغ",
+  "minutes": 5,
+  "reward": {
+    "item": "chairs",
+    "name": "صندلی‌های حیاط"
+  },
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "3 تا فنجون کثیف مونده. یه دستور رو 3 بار نمی‌نویسی که! for یه کار رو تکرار می‌کنه. سه تا چیز بهش می‌گی: از چند شروع کن، تا کِی برو، هر دور چقدر جلو برو.",
+      "code": "for (int i = 1; i <= 3; i++) {\n    cout << \"Fenjan \" << i << endl;\n}",
+      "output": "Fenjan 1\nFenjan 2\nFenjan 3",
+      "try": "3 رو بکن 10 و اجرا کن. یه عدد عوض شد، 10 تا فنجون شسته شد!",
+      "scene": [
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "i",
+              "value": "1",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "start",
+            "check": "i <= 3",
+            "step": "i++",
+            "total": 3,
+            "done": 0
+          },
+          "say": "شمارنده‌م i ـه. از 1 شروع می‌کنم."
+        },
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "i",
+              "value": "1",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "check",
+            "check": "i <= 3",
+            "step": "i++",
+            "total": 3,
+            "done": 0,
+            "answer": true
+          },
+          "say": "1 از 3 بیشتر نشده؟ خوبه، برو سر کار."
+        },
+        {
+          "line": 2,
+          "print": "Fenjan 1\n",
+          "boxes": [
+            {
+              "name": "i",
+              "value": "1",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "work",
+            "check": "i <= 3",
+            "step": "i++",
+            "total": 3,
+            "done": 1
+          },
+          "say": "فنجون 1 شسته شد."
+        },
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "i",
+              "value": "2",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "step",
+            "check": "i <= 3",
+            "step": "i++",
+            "total": 3,
+            "done": 1
+          },
+          "say": "i++ یعنی یکی برو جلو. شد 2."
+        },
+        {
+          "line": 2,
+          "print": "Fenjan 2\n",
+          "boxes": [
+            {
+              "name": "i",
+              "value": "2",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "work",
+            "check": "i <= 3",
+            "step": "i++",
+            "total": 3,
+            "done": 2
+          },
+          "say": "2 هم هنوز خوبه. فنجون 2 شسته شد."
+        },
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "i",
+              "value": "3",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "step",
+            "check": "i <= 3",
+            "step": "i++",
+            "total": 3,
+            "done": 2
+          },
+          "say": "یکی دیگه جلو. شد 3."
+        },
+        {
+          "line": 2,
+          "print": "Fenjan 3\n",
+          "boxes": [
+            {
+              "name": "i",
+              "value": "3",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "work",
+            "check": "i <= 3",
+            "step": "i++",
+            "total": 3,
+            "done": 3
+          },
+          "say": "فنجون 3 هم شسته شد."
+        },
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "i",
+              "value": "4",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "check",
+            "check": "i <= 3",
+            "step": "i++",
+            "total": 3,
+            "done": 3,
+            "answer": false
+          },
+          "say": "حالا i شد 4. از 3 بیشتره، پس دیگه نه!"
+        },
+        {
+          "line": 3,
+          "boxes": [
+            {
+              "name": "i",
+              "value": "4",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "end",
+            "check": "i <= 3",
+            "step": "i++",
+            "total": 3,
+            "done": 3
+          },
+          "say": "از حلقه اومدم بیرون. همه برق می‌زنن!"
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این کد چی چاپ می‌کنه؟",
+      "code": "for (int i = 1; i <= 4; i++) {\n    cout << i;\n}",
+      "options": [
+        {
+          "text": "123",
+          "why": "<= مساوی هم داره، پس خود 4 هم چاپ می‌شه."
+        },
+        {
+          "text": "4",
+          "why": "cout داخل حلقه‌ست، پس هر دور یه بار چاپ می‌کنه."
+        },
+        {
+          "text": "1234",
+          "correct": true,
+          "why": "آفرین! چهار دور، چهار تا عدد کنار هم."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "5 تا ستاره می‌خوایم. هر دور باید یکی بریم جلو. کدوم کارت؟",
+      "code": "for (int i = 1; i <= 5; ___) {\n    cout << \"*\";\n}",
+      "choices": [
+        "i--",
+        "i++",
+        "i = 1"
+      ],
+      "answer": [
+        "i++"
+      ],
+      "output": "*****",
+      "why": "i++ یعنی یکی به i اضافه کن."
+    },
+    {
+      "type": "order",
+      "question": "مرتبش کن: 3 بار Chai و آخرش یه بار Tamoom",
+      "lines": [
+        "for (int i = 1; i <= 3; i++) {",
+        "    cout << \"Chai\" << endl;",
+        "}\ncout << \"Tamoom\";"
+      ],
+      "output": "Chai\nChai\nChai\nTamoom",
+      "why": "هر چی داخل { } باشه تکرار می‌شه. بیرونش فقط یه بار."
+    },
+    {
+      "type": "fix",
+      "question": "کارت مشتری باید 3 تا مهر بخوره ولی 2 تا می‌خوره!",
+      "code": "for (int i = 1; i < 3; i++) {\n    cout << \"#\";\n}",
+      "solution": "for (int i = 1; i <= 3; i++) {\n    cout << \"#\";\n}",
+      "hints": [
+        "وقتی i می‌شه 3، شرط i < 3 درسته یا نه؟",
+        "< رو بکن <= تا خود 3 هم حساب بشه."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "###"
+        },
+        {
+          "type": "source",
+          "matches": "for\\s*\\(",
+          "message": "حلقه رو نگه دار و شرطش رو درست کن."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "مشتری می‌گه چند تا چای می‌خواد. به همون تعداد Chai چاپ کن، هر کدوم توی یه خط.",
+      "starter": "int n;\ncin >> n;\n\n// از اینجا بنویس\n",
+      "stdin": "3",
+      "solution": "int n;\ncin >> n;\n\nfor (int i = 1; i <= n; i++) {\n    cout << \"Chai\" << endl;\n}",
+      "hints": [
+        "مثل حلقه‌ی فنجون‌هاست، ولی تا n بره.",
+        "for (int i = 1; i <= n; i++) { ... }",
+        "داخلش: cout << \"Chai\" << endl;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Chai\nChai\nChai"
+        },
+        {
+          "type": "output",
+          "stdin": "5",
+          "equals": "Chai\nChai\nChai\nChai\nChai"
+        }
+      ]
+    }
+  ],
+  "recap": "for = شروع؛ تا کِی؛ قدم بعدی. داخل { } هر دور تکرار می‌شه."
+}

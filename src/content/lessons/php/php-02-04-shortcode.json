@@ -29,7 +29,13 @@
               "icon": "text"
             }
           ],
-          "say": "به وردپرس گفتم: هر جا [menu] دیدی، menu_emrooz رو صدا بزن."
+          "say": "به وردپرس گفتم: هر جا [menu] دیدی، menu_emrooz رو صدا بزن.",
+          "show": {
+            "kind": "machine",
+            "name": "menu_emrooz",
+            "at": "idle",
+            "input": "[menu]"
+          }
         },
         {
           "line": 2,
@@ -41,7 +47,14 @@
               "icon": "coffee"
             }
           ],
-          "say": "توی نوشته [menu] رو دید و جاش Latte 90000 گذاشت."
+          "say": "توی نوشته [menu] رو دید و جاش Latte 90000 گذاشت.",
+          "show": {
+            "kind": "machine",
+            "name": "menu_emrooz",
+            "at": "out",
+            "input": "[menu]",
+            "output": "Latte 90000"
+          }
         }
       ]
     },

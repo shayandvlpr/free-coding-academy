@@ -29,7 +29,13 @@
               "icon": "text"
             }
           ],
-          "say": "esm_cafe رو گذاشتم سر راه عنوان‌ها."
+          "say": "esm_cafe رو گذاشتم سر راه عنوان‌ها.",
+          "show": {
+            "kind": "machine",
+            "name": "esm_cafe",
+            "at": "idle",
+            "input": "Menu"
+          }
         },
         {
           "line": 1,
@@ -40,7 +46,13 @@
               "icon": "text"
             }
           ],
-          "say": "وردپرس عنوان Menu رو داد دستم. رفت توی $title."
+          "say": "وردپرس عنوان Menu رو داد دستم. رفت توی $title.",
+          "show": {
+            "kind": "machine",
+            "name": "esm_cafe",
+            "at": "in",
+            "input": "Menu"
+          }
         },
         {
           "line": 2,
@@ -52,7 +64,14 @@
               "icon": "text"
             }
           ],
-          "say": "اسم کافه رو چسبوندم و پسش دادم. وردپرس همین رو نشون داد."
+          "say": "اسم کافه رو چسبوندم و پسش دادم. وردپرس همین رو نشون داد.",
+          "show": {
+            "kind": "machine",
+            "name": "esm_cafe",
+            "at": "out",
+            "input": "Menu",
+            "output": "Menu | Fenjan"
+          }
         }
       ]
     },

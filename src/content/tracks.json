@@ -20,22 +20,39 @@
       {
         "title": "تصمیم",
         "project": "تخفیف مشتری",
-        "lessons": []
+        "lessons": [
+          "cpp-02-01-if",
+          "cpp-02-02-compare",
+          "cpp-02-03-and-or"
+        ]
       },
       {
         "title": "تکرار",
         "project": "کارت وفاداری",
-        "lessons": []
+        "lessons": [
+          "cpp-03-01-for",
+          "cpp-03-02-while",
+          "cpp-03-03-endless",
+          "cpp-03-04-sum"
+        ]
       },
       {
         "title": "لیست",
         "project": "منوی کافه",
-        "lessons": []
+        "lessons": [
+          "cpp-04-01-list",
+          "cpp-04-02-each",
+          "cpp-04-03-total"
+        ]
       },
       {
         "title": "تابع",
         "project": "ماشین‌حساب صندوق",
-        "lessons": []
+        "lessons": [
+          "cpp-05-01-function",
+          "cpp-05-02-return",
+          "cpp-05-03-cashier"
+        ]
       }
     ]
   },

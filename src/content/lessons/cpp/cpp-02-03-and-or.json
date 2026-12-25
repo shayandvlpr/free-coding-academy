@@ -1,0 +1,217 @@
+{
+  "id": "cpp-02-03-and-or",
+  "track": "cpp",
+  "title": "و / یا: در با دو تا قفل",
+  "minutes": 5,
+  "reward": {
+    "item": "umbrella",
+    "name": "چتر آفتابی"
+  },
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "تخفیف صبحگاهی دو تا شرط داره: خرید زیاد و ساعت صبح. && یعنی «و»، مثل دری که دو تا قفل داره و هر دو باید باز بشن. || یعنی «یا»، یکی هم باز بشه کافیه.",
+      "code": "int total = 250000;\nint hour = 9;\nif (total > 200000 && hour < 12) {\n    cout << \"Takhfif sobh!\";\n}",
+      "output": "Takhfif sobh!",
+      "try": "9 رو بکن 15 و اجرا کن. یکی از قفل‌ها باز نمی‌شه!",
+      "scene": [
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "total",
+              "value": "250000",
+              "icon": "bill"
+            }
+          ],
+          "show": {
+            "kind": "locks",
+            "op": "&&",
+            "a": "total > 200000",
+            "b": "hour < 12"
+          },
+          "say": "در تخفیف دو تا قفل داره."
+        },
+        {
+          "line": 2,
+          "boxes": [
+            {
+              "name": "total",
+              "value": "250000",
+              "icon": "bill"
+            },
+            {
+              "name": "hour",
+              "value": "9",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "locks",
+            "op": "&&",
+            "a": "total > 200000",
+            "b": "hour < 12"
+          },
+          "say": "خرید 250000، ساعت 9 صبح."
+        },
+        {
+          "line": 3,
+          "boxes": [
+            {
+              "name": "total",
+              "value": "250000",
+              "icon": "bill"
+            },
+            {
+              "name": "hour",
+              "value": "9",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "locks",
+            "op": "&&",
+            "a": "total > 200000",
+            "b": "hour < 12",
+            "aOk": true
+          },
+          "say": "قفل اول: 250000 از 200000 بیشتره؟ آره، باز شد."
+        },
+        {
+          "line": 3,
+          "boxes": [
+            {
+              "name": "total",
+              "value": "250000",
+              "icon": "bill"
+            },
+            {
+              "name": "hour",
+              "value": "9",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "locks",
+            "op": "&&",
+            "a": "total > 200000",
+            "b": "hour < 12",
+            "aOk": true,
+            "bOk": true
+          },
+          "say": "قفل دوم: 9 از 12 کمتره؟ آره، اینم باز شد."
+        },
+        {
+          "line": 4,
+          "print": "Takhfif sobh!",
+          "boxes": [
+            {
+              "name": "total",
+              "value": "250000",
+              "icon": "bill"
+            },
+            {
+              "name": "hour",
+              "value": "9",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "locks",
+            "op": "&&",
+            "a": "total > 200000",
+            "b": "hour < 12",
+            "aOk": true,
+            "bOk": true,
+            "open": true
+          },
+          "say": "هر دو باز شدن، پس در باز شد. تخفیف!"
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "کیک تموم شده ولی کوکی داریم. || یعنی «یا». چی چاپ می‌شه؟",
+      "code": "int cake = 0;\nint cookie = 3;\nif (cake > 0 || cookie > 0) {\n    cout << \"Shirini darim\";\n} else {\n    cout << \"Nadarim\";\n}",
+      "options": [
+        {
+          "text": "Nadarim",
+          "why": "«یا» با یکی هم راضیه. کوکی که داریم!"
+        },
+        {
+          "text": "Shirini darim",
+          "correct": true,
+          "why": "آفرین! یکی‌شون درست باشه، کل «یا» درسته."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "کافه از 8 تا 23 بازه. الان ساعت 2 نصفه‌شبه. کدوم کارت درسته؟",
+      "code": "int hour = 2;\nif (hour >= 8 ___ hour <= 23) {\n    cout << \"Baz\";\n} else {\n    cout << \"Baste\";\n}",
+      "choices": [
+        "||",
+        "&&"
+      ],
+      "answer": [
+        "&&"
+      ],
+      "output": "Baste",
+      "why": "باید هم از 8 گذشته باشه، هم به 23 نرسیده باشه. پس «و»."
+    },
+    {
+      "type": "fix",
+      "question": "تخفیف مال «عضوی» ـه که «بیشتر از 5 فنجون» بخره. ولی به این مشتری 2 فنجونی هم داد!",
+      "code": "int cups = 2;\nint ozv = 1;\nif (cups > 5 || ozv == 1) {\n    cout << \"Takhfif\";\n} else {\n    cout << \"Adi\";\n}",
+      "solution": "int cups = 2;\nint ozv = 1;\nif (cups > 5 && ozv == 1) {\n    cout << \"Takhfif\";\n} else {\n    cout << \"Adi\";\n}",
+      "hints": [
+        "باید هر دو شرط درست باشن، یا یکی کافیه؟",
+        "|| رو بکن &&"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Adi"
+        },
+        {
+          "type": "source",
+          "matches": "cups\\s*>\\s*5\\s*&&\\s*ozv\\s*==\\s*1|ozv\\s*==\\s*1\\s*&&\\s*cups\\s*>\\s*5",
+          "message": "هر دو شرط رو نگه دار و با && وصلشون کن."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "پروژه‌ی فصل: مبلغ و تعداد رو داری. اگه مبلغ بیشتر از 200000 و تعداد بیشتر از 3 بود، 20000 از مبلغ کم کن. آخرش مبلغ رو چاپ کن.",
+      "starter": "int total;\nint cups;\ncin >> total >> cups;\n\n// از اینجا بنویس\n",
+      "stdin": "300000 5",
+      "solution": "int total;\nint cups;\ncin >> total >> cups;\n\nif (total > 200000 && cups > 3) {\n    total = total - 20000;\n}\ncout << total;",
+      "hints": [
+        "شرطت دو تیکه داره که با && وصل می‌شن.",
+        "داخل if بنویس: total = total - 20000;",
+        "چاپ باید بعد از } باشه، تا همیشه انجام بشه."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "280000"
+        },
+        {
+          "type": "output",
+          "stdin": "300000 2",
+          "equals": "300000"
+        },
+        {
+          "type": "output",
+          "stdin": "150000 5",
+          "equals": "150000"
+        }
+      ]
+    }
+  ],
+  "recap": "&& یعنی هر دو قفل. || یعنی یکی هم بسه."
+}

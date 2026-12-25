@@ -1,0 +1,218 @@
+{
+  "id": "cpp-03-03-endless",
+  "track": "cpp",
+  "title": "حلقه‌ی دیوونه: ترمزش کو؟",
+  "minutes": 4,
+  "reward": {
+    "item": "cat",
+    "name": "گربه‌ی کافه"
+  },
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "broken": true,
+      "text": "حلقه‌ای که شرطش هیچ‌وقت غلط نشه، تا ابد می‌چرخه. همه این اشتباه رو می‌کنن، حتی حرفه‌ای‌ها! نترس، اینجا بعد از 5 ثانیه خودم ترمزش رو می‌کشم.",
+      "code": "int i = 1;\nwhile (i <= 3) {\n    cout << \"Chai \";\n}",
+      "output": "",
+      "try": "بعد از خط ۳ یه خط بنویس i++; و دوباره اجرا کن.",
+      "scene": [
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "i",
+              "value": "1",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "start",
+            "check": "i <= 3",
+            "step": "???",
+            "total": 3,
+            "done": 0
+          },
+          "say": "i شد 1."
+        },
+        {
+          "line": 2,
+          "boxes": [
+            {
+              "name": "i",
+              "value": "1",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "check",
+            "check": "i <= 3",
+            "step": "???",
+            "total": 3,
+            "done": 0,
+            "answer": true
+          },
+          "say": "1 از 3 بیشتر نشده. برو."
+        },
+        {
+          "line": 3,
+          "boxes": [
+            {
+              "name": "i",
+              "value": "1",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "work",
+            "check": "i <= 3",
+            "step": "???",
+            "total": 3,
+            "done": 1
+          },
+          "say": "Chai چاپ شد. خب، بعدش؟"
+        },
+        {
+          "line": 2,
+          "boxes": [
+            {
+              "name": "i",
+              "value": "1",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "check",
+            "check": "i <= 3",
+            "step": "???",
+            "total": 3,
+            "done": 1,
+            "answer": true
+          },
+          "say": "i هنوز 1 ـه! پس دوباره برو."
+        },
+        {
+          "line": 3,
+          "boxes": [
+            {
+              "name": "i",
+              "value": "1",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "work",
+            "check": "i <= 3",
+            "step": "???",
+            "total": 3,
+            "done": 1
+          },
+          "say": "بازم Chai…"
+        },
+        {
+          "line": 2,
+          "error": true,
+          "boxes": [
+            {
+              "name": "i",
+              "value": "1",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "check",
+            "check": "i <= 3",
+            "step": "???",
+            "total": 3,
+            "done": 1,
+            "answer": true
+          },
+          "say": "بازم 1! سرم گیج رفت. کسی i رو زیاد نمی‌کنه؟"
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "broken": true,
+      "question": "این حلقه هم تموم نمی‌شه. چرا؟",
+      "code": "for (int i = 5; i > 0; i++) {\n    cout << \"Chai \";\n}",
+      "options": [
+        {
+          "text": "چون از 5 شروع شده",
+          "why": "شروع از هر عددی مشکلی نداره."
+        },
+        {
+          "text": "چون i هی بزرگ‌تر می‌شه و همیشه از 0 بیشتره",
+          "correct": true,
+          "why": "آفرین! باید i-- باشه تا به 0 برسه."
+        },
+        {
+          "text": "چون endl نداره",
+          "why": "endl فقط خط رو عوض می‌کنه، کاری به حلقه نداره."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "کدوم کارت این حلقه رو نجات می‌ده؟",
+      "code": "int cake = 3;\nwhile (cake > 0) {\n    cout << cake << endl;\n    ___\n}",
+      "choices": [
+        "cake++;",
+        "cake--;",
+        "cout << cake;"
+      ],
+      "answer": [
+        "cake--;"
+      ],
+      "output": "3\n2\n1"
+    },
+    {
+      "type": "fix",
+      "question": "شمارش معکوس باید بشه 3 2 1، ولی دیوونه شده!",
+      "code": "for (int i = 3; i > 0; i++) {\n    cout << i << endl;\n}",
+      "solution": "for (int i = 3; i > 0; i--) {\n    cout << i << endl;\n}",
+      "hints": [
+        "i باید کم بشه یا زیاد؟",
+        "i++ رو بکن i--"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "3\n2\n1"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "شمارش معکوس افتتاح کافه: از 5 تا 1، هر عدد توی یه خط، و آخرش Baz shod!",
+      "starter": "// از اینجا بنویس\n",
+      "solution": "for (int i = 5; i > 0; i--) {\n    cout << i << endl;\n}\ncout << \"Baz shod!\";",
+      "hints": [
+        "از 5 شروع کن و هر دور i-- بزن.",
+        "for (int i = 5; i > 0; i--) { ... }",
+        "cout << \"Baz shod!\"; رو بیرون حلقه بذار."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "5\n4\n3\n2\n1\nBaz shod!"
+        },
+        {
+          "type": "source",
+          "matches": "for\\s*\\(|while\\s*\\(",
+          "message": "جواب درسته، ولی این بار با حلقه انجامش بده."
+        }
+      ]
+    }
+  ],
+  "recap": "حلقه تموم نشد؟ ببین چی باید عوض بشه و نمی‌شه."
+}

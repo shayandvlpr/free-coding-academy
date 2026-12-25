@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Cafe } from '../components/Cafe.tsx';
+import { Cafe, inYard } from '../components/Cafe.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { Key } from '../components/Key.tsx';
 import { LESSONS, nextLesson, splitTitle, TRACKS } from '../lessons/index.ts';
@@ -36,7 +36,7 @@ export function Finish({ lesson, earned }: { lesson: Lesson; earned: boolean }) 
       </>}>
         <h1 className="a-pop pt-2 text-center text-3xl font-black">{earned ? `${lesson.reward.name} مال تو شد!` : 'یه بار دیگه هم تمومش کردی!'}</h1>
         <div className="a-rise overflow-hidden rounded-[28px] shadow-[0_18px_40px_-24px_rgb(15_16_50/.7)]">
-          <Cafe has={(item) => Object.values(LESSONS).some((l) => l.reward.item === item && progress.lessons[l.id]?.done)} className="block w-full" />
+          <Cafe has={(item) => Object.values(LESSONS).some((l) => l.reward.item === item && progress.lessons[l.id]?.done)} yard={inYard(lesson.reward.item)} className="block w-full" />
         </div>
         {earned && <p className="flex items-center justify-center gap-2 text-lg font-extrabold"><Icon name="bean" className="size-7" />{fa(lesson.steps.length * BEANS_PER_STEP + BEANS_PER_LESSON)} دونه قهوه گرفتی</p>}
         <div className="rounded-3xl bg-surface p-5">

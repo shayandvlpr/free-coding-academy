@@ -1,0 +1,183 @@
+{
+  "id": "cpp-02-02-compare",
+  "track": "cpp",
+  "title": "مقایسه: ترازوی کامپیوتر",
+  "minutes": 4,
+  "reward": {
+    "item": "table",
+    "name": "میز حیاط"
+  },
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "کامپیوتر دو تا عدد رو می‌ذاره روی ترازو و فقط می‌گه 1 (آره) یا 0 (نه). < و > رو بلدی. == یعنی «مساویه؟»، != یعنی «فرق داره؟» و >= یعنی «بیشتر یا مساوی».",
+      "code": "int cups = 5;\ncout << (cups > 5) << endl;\ncout << (cups >= 5) << endl;\ncout << (cups == 5);",
+      "output": "0\n1\n1",
+      "try": "cups رو بکن 8 و قبل از اجرا حدس بزن چی می‌شه.",
+      "scene": [
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "cups",
+              "value": "5",
+              "icon": "coffee"
+            }
+          ],
+          "show": {
+            "kind": "scale",
+            "left": 5,
+            "right": 5,
+            "question": "cups ? 5"
+          },
+          "say": "5 رو گذاشتم یه طرف ترازو، 5 هم اون طرف."
+        },
+        {
+          "line": 2,
+          "print": "0\n",
+          "boxes": [
+            {
+              "name": "cups",
+              "value": "5",
+              "icon": "coffee"
+            }
+          ],
+          "show": {
+            "kind": "scale",
+            "left": 5,
+            "right": 5,
+            "question": "5 > 5",
+            "answer": false
+          },
+          "say": "سنگین‌تره؟ نه، هم‌وزنن. پس 0."
+        },
+        {
+          "line": 3,
+          "print": "1\n",
+          "boxes": [
+            {
+              "name": "cups",
+              "value": "5",
+              "icon": "coffee"
+            }
+          ],
+          "show": {
+            "kind": "scale",
+            "left": 5,
+            "right": 5,
+            "question": "5 >= 5",
+            "answer": true
+          },
+          "say": "سنگین‌تر یا هم‌وزن؟ آره! پس 1."
+        },
+        {
+          "line": 4,
+          "print": "1",
+          "boxes": [
+            {
+              "name": "cups",
+              "value": "5",
+              "icon": "coffee"
+            }
+          ],
+          "show": {
+            "kind": "scale",
+            "left": 5,
+            "right": 5,
+            "question": "5 == 5",
+            "answer": true
+          },
+          "say": "هم‌وزنن؟ آره! پس بازم 1."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "!= یعنی «فرق داره؟». چی چاپ می‌شه؟",
+      "code": "int paid = 80000;\ncout << (paid != 80000);",
+      "options": [
+        {
+          "text": "1",
+          "why": "1 یعنی «آره، فرق داره». ولی این دو تا که یکی‌ان!"
+        },
+        {
+          "text": "0",
+          "correct": true,
+          "why": "آفرین! یکی‌ان، پس «فرق داره؟» جوابش نه‌ست."
+        },
+        {
+          "text": "80000",
+          "why": "مقایسه عدد رو پس نمی‌ده، فقط 0 یا 1."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "کارت مشتری 10 تا مهر داره. اگه «مساوی» 10 بود، مهمون ماست.",
+      "code": "int mohr = 10;\nif (mohr ___ 10) {\n    cout << \"Mehmoon ma!\";\n}",
+      "choices": [
+        "==",
+        "!=",
+        "<"
+      ],
+      "answer": [
+        "=="
+      ],
+      "output": "Mehmoon ma!"
+    },
+    {
+      "type": "fix",
+      "question": "این مشتری فقط 3 تا مهر داره ولی قهوه‌ی مجانی می‌گیره! معروف‌ترین اشتباه دنیاست.",
+      "code": "int mohr = 3;\nif (mohr = 10) {\n    cout << \"Mehmoon ma!\";\n} else {\n    cout << \"Hanooz na\";\n}",
+      "solution": "int mohr = 3;\nif (mohr == 10) {\n    cout << \"Mehmoon ma!\";\n} else {\n    cout << \"Hanooz na\";\n}",
+      "hints": [
+        "یه = یعنی «بریز توش». پس mohr شد 10!",
+        "برای پرسیدن، دو تا = لازمه: =="
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Hanooz na"
+        },
+        {
+          "type": "source",
+          "matches": "mohr\\s*==\\s*10",
+          "message": "شرط رو نگه دار، فقط = رو بکن =="
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "اگه پولی که مشتری داده (paid) بیشتر یا مساوی قیمت بود Mersi چاپ کن، وگرنه Kame",
+      "starter": "int price = 80000;\nint paid;\ncin >> paid;\n\n// از اینجا بنویس\n",
+      "stdin": "80000",
+      "solution": "int price = 80000;\nint paid;\ncin >> paid;\n\nif (paid >= price) {\n    cout << \"Mersi\";\n} else {\n    cout << \"Kame\";\n}",
+      "hints": [
+        "paid رو با price مقایسه کن.",
+        "بیشتر یا مساوی می‌شه >=",
+        "if (paid >= price) { ... } else { ... }"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Mersi"
+        },
+        {
+          "type": "output",
+          "stdin": "50000",
+          "equals": "Kame"
+        },
+        {
+          "type": "output",
+          "stdin": "100000",
+          "equals": "Mersi"
+        }
+      ]
+    }
+  ],
+  "recap": "== می‌پرسه، = می‌ریزه. جواب مقایسه همیشه 1 (آره) یا 0 (نه) است."
+}

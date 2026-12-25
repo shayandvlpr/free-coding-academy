@@ -28,7 +28,13 @@
               "icon": "bill"
             }
           ],
-          "say": "مشتری 250000 تومن خرید کرده."
+          "say": "مشتری 250000 تومن خرید کرده.",
+          "show": {
+            "kind": "fork",
+            "question": "$total > 200000",
+            "yes": "Kooki",
+            "no": "Mamnoon"
+          }
         },
         {
           "line": 2,
@@ -39,7 +45,14 @@
               "icon": "bill"
             }
           ],
-          "say": "250000 از 200000 بیشتره؟ آره!"
+          "say": "250000 از 200000 بیشتره؟ آره!",
+          "show": {
+            "kind": "fork",
+            "question": "$total > 200000",
+            "yes": "Kooki",
+            "no": "Mamnoon",
+            "answer": true
+          }
         },
         {
           "line": 3,
@@ -49,14 +62,16 @@
               "name": "$total",
               "value": "250000",
               "icon": "bill"
-            },
-            {
-              "name": "jayeze",
-              "value": "Kooki",
-              "icon": "cookie"
             }
           ],
-          "say": "پس می‌رم داخل { } اول. کوکی مجانی!"
+          "say": "پس می‌رم داخل { } اول. کوکی مجانی!",
+          "show": {
+            "kind": "fork",
+            "question": "$total > 200000",
+            "yes": "Kooki",
+            "no": "Mamnoon",
+            "answer": true
+          }
         },
         {
           "line": 6,
@@ -65,14 +80,16 @@
               "name": "$total",
               "value": "250000",
               "icon": "bill"
-            },
-            {
-              "name": "jayeze",
-              "value": "Kooki",
-              "icon": "cookie"
             }
           ],
-          "say": "else رو کلاً رد کردم، چون شرط درست بود."
+          "say": "else رو کلاً رد کردم، چون شرط درست بود.",
+          "show": {
+            "kind": "fork",
+            "question": "$total > 200000",
+            "yes": "Kooki",
+            "no": "Mamnoon",
+            "answer": true
+          }
         }
       ]
     },

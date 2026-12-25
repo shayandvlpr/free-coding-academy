@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { LESSONS } from '../lessons/index.ts';
 import { SITE } from '../config.ts';
+import { YARD_ITEMS, YardBase } from './Yard.tsx';
 
 /** هر وسیله جایزه‌ی یک درس است (reward.item در فایل درس). ترتیب = ترتیب کشیدن. */
 const ITEMS: Record<string, ReactNode> = {
@@ -21,14 +22,21 @@ const ITEMS: Record<string, ReactNode> = {
   register: <g><path d="M304 170h44l6 26h-56z" fill="#4c78d8" /><rect x="311" y="154" width="30" height="16" rx="4" fill="#1c1e42" /><path d="M317 162h18" stroke="#5fe0a5" strokeWidth="3" strokeLinecap="round" /><g fill="#dfe8ff"><circle cx="314" cy="179" r="2.500" /><circle cx="323" cy="179" r="2.500" /><circle cx="332" cy="179" r="2.500" /><circle cx="341" cy="179" r="2.500" /></g><path d="M302 189h48" stroke="#2a4b96" strokeWidth="3" /></g>,
 };
 
-type Props = { has: (item: string) => boolean; next?: string; className?: string };
+type Props = { has: (item: string) => boolean; next?: string; yard?: boolean; className?: string };
+export const inYard = (item?: string) => !!item && item in YARD_ITEMS;
 
 /** کافه‌ی کاربر: با هر درس یک وسیله اضافه می‌شود و وسیله‌ی بعدی نقطه‌چین دیده می‌شود. */
-export function Cafe({ has, next, className = '' }: Props) {
+export function Cafe({ has, next, yard, className = '' }: Props) {
+  const items = yard ? YARD_ITEMS : ITEMS;
   const names = Object.fromEntries(Object.values(LESSONS).map((l) => [l.reward.item, l.reward.name]));
-  const owned = Object.keys(ITEMS).filter(has);
+  const owned = Object.keys(items).filter(has);
+  const placed = Object.entries(items).map(([item, drawing]) => (has(item)
+    ? <g key={item} className={item === 'lamps' ? '' : 'a-pop'} style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>{drawing}</g>
+    : item === next && <g key={item} className="cafe-ghost">{drawing}</g>));
+  const label = owned.length ? `کافه‌ی تو: ${owned.map((i) => names[i]).join('، ')}` : 'کافه‌ی تو، هنوز خالی';
+  if (yard) return <svg viewBox="0 0 400 262" className={className} role="img" aria-label={label}><YardBase />{placed}</svg>;
   return (
-    <svg viewBox="0 0 400 262" className={className} role="img" aria-label={owned.length ? `کافه‌ی تو: ${owned.map((i) => names[i]).join('، ')}` : 'کافه‌ی تو، هنوز خالی'}>
+    <svg viewBox="0 0 400 262" className={className} role="img" aria-label={label}>
       <rect width="400" height="262" fill="var(--wall)" />
       <path d="M0 150h400v60H0z" fill="var(--wall-2)" />
       <g stroke="var(--wall)" strokeWidth="2">{Array.from({ length: 13 }, (_, i) => <path key={i} d={`M${16 + i * 32} 152v50`} />)}</g>
@@ -39,9 +47,7 @@ export function Cafe({ has, next, className = '' }: Props) {
       <circle cx="78" cy="74" r="8" fill="#fff3c9" />
       <path d="M18 128l14-16 14 12 16-22 18 20 16-10v38H18z" fill="var(--floor)" opacity=".75" />
       {!has('scooter') && next !== 'scooter' && <path d="M57 56v94M18 103h78" stroke="var(--wood)" strokeWidth="4" />}
-      {Object.entries(ITEMS).map(([item, drawing]) => (has(item)
-        ? <g key={item} className={item === 'lamps' ? '' : 'a-pop'} style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>{drawing}</g>
-        : item === next && <g key={item} className="cafe-ghost">{drawing}</g>))}
+      {placed}
       {/* فنجون پشت پیشخوان */}
       <g transform="translate(178 140) scale(.62)">
         <g className="a-steam" fill="none" stroke="var(--muted)" strokeWidth="4" strokeLinecap="round"><path d="M36 24c-5-6 5-8 0-15" /><path d="M52 24c-5-6 5-8 0-15" /></g>

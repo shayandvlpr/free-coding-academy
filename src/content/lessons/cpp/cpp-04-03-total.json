@@ -1,0 +1,237 @@
+{
+  "id": "cpp-04-03-total",
+  "track": "cpp",
+  "title": "صورت‌حساب: جمع کل لیست",
+  "minutes": 5,
+  "reward": {
+    "item": "streetlamp",
+    "name": "چراغ خیابون"
+  },
+  "frame": {
+    "before": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "سینی مشتری پره. به هر خونه سر می‌زنی و قیمتش رو می‌ندازی توی قلک. این همون قلک قبلیه، فقط این بار پول‌ها از لیست میان.",
+      "code": "vector<int> sabad = {80000, 50000, 120000};\nint total = 0;\nfor (int g : sabad) {\n    total = total + g;\n}\ncout << total;",
+      "output": "250000",
+      "try": "یه قیمت دیگه به سبد اضافه کن و اجرا کن.",
+      "scene": [
+        {
+          "line": 1,
+          "show": {
+            "kind": "tray",
+            "items": [
+              "80000",
+              "50000",
+              "120000"
+            ],
+            "icon": "bill"
+          },
+          "say": "سه تا چیز توی سبد مشتریه."
+        },
+        {
+          "line": 2,
+          "boxes": [
+            {
+              "name": "total",
+              "value": "0",
+              "icon": "money"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "80000",
+              "50000",
+              "120000"
+            ],
+            "icon": "bill"
+          },
+          "say": "یه قلک خالی گذاشتم."
+        },
+        {
+          "line": 4,
+          "boxes": [
+            {
+              "name": "g",
+              "value": "80000",
+              "icon": "bill"
+            },
+            {
+              "name": "total",
+              "value": "80000",
+              "icon": "money"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "80000",
+              "50000",
+              "120000"
+            ],
+            "icon": "bill",
+            "at": 0
+          },
+          "say": "0 + 80000"
+        },
+        {
+          "line": 4,
+          "boxes": [
+            {
+              "name": "g",
+              "value": "50000",
+              "icon": "bill"
+            },
+            {
+              "name": "total",
+              "value": "130000",
+              "icon": "money"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "80000",
+              "50000",
+              "120000"
+            ],
+            "icon": "bill",
+            "at": 1
+          },
+          "say": "80000 + 50000"
+        },
+        {
+          "line": 4,
+          "boxes": [
+            {
+              "name": "g",
+              "value": "120000",
+              "icon": "bill"
+            },
+            {
+              "name": "total",
+              "value": "250000",
+              "icon": "money"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "80000",
+              "50000",
+              "120000"
+            ],
+            "icon": "bill",
+            "at": 2
+          },
+          "say": "130000 + 120000"
+        },
+        {
+          "line": 6,
+          "print": "250000",
+          "boxes": [
+            {
+              "name": "total",
+              "value": "250000",
+              "icon": "money"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "80000",
+              "50000",
+              "120000"
+            ],
+            "icon": "bill"
+          },
+          "say": "تموم شد. اینم صورت‌حساب!"
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این یکی دنبال چیه؟ خوب نگاه کن!",
+      "code": "vector<int> list = {3, 9, 5};\nint x = 0;\nfor (int n : list) {\n    if (n > x) {\n        x = n;\n    }\n}\ncout << x;",
+      "options": [
+        {
+          "text": "17",
+          "why": "جمع نمی‌زنه، فقط جایگزین می‌کنه."
+        },
+        {
+          "text": "5",
+          "why": "5 از 9 بزرگ‌تر نبود، پس جاش رو نگرفت."
+        },
+        {
+          "text": "9",
+          "correct": true,
+          "why": "آفرین! بزرگ‌ترین عدد لیست رو پیدا کرد."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "question": "صورت‌حساب رو مرتب کن.",
+      "lines": [
+        "vector<int> sabad = {10, 20};\nint total = 0;",
+        "for (int g : sabad) {",
+        "    total = total + g;\n}",
+        "cout << total;"
+      ],
+      "output": "30"
+    },
+    {
+      "type": "fix",
+      "question": "مشتری 130000 خرید کرده ولی صندوق فقط آخری رو حساب می‌کنه!",
+      "code": "vector<int> sabad = {80000, 50000};\nint total = 0;\nfor (int g : sabad) {\n    total = g;\n}\ncout << total;",
+      "solution": "vector<int> sabad = {80000, 50000};\nint total = 0;\nfor (int g : sabad) {\n    total = total + g;\n}\ncout << total;",
+      "hints": [
+        "قلک هر دور خالی می‌شه!",
+        "بنویس total = total + g;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "130000"
+        },
+        {
+          "type": "source",
+          "matches": "total\\s*\\+|\\+=",
+          "message": "بذار قلک جمع بشه: total + g"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "پروژه‌ی فصل: منوی کافه! هر اسم رو توی یه خط چاپ کن و خط آخر، تعدادشون رو.",
+      "starter": "vector<string> menu = {\"Qahve\", \"Chai\", \"Cake\", \"Kooki\"};\n\n// از اینجا بنویس\n",
+      "solution": "vector<string> menu = {\"Qahve\", \"Chai\", \"Cake\", \"Kooki\"};\n\nfor (string item : menu) {\n    cout << item << endl;\n}\ncout << menu.size();",
+      "hints": [
+        "اول حلقه: for (string item : menu) { ... }",
+        "تعداد رو menu.size() می‌گه.",
+        "size رو بیرون حلقه چاپ کن تا فقط یه بار بیاد."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Qahve\nChai\nCake\nKooki\n4"
+        },
+        {
+          "type": "source",
+          "matches": "for\\s*\\(|while\\s*\\(",
+          "message": "با حلقه چاپشون کن."
+        },
+        {
+          "type": "source",
+          "matches": "size\\s*\\(\\s*\\)",
+          "message": "تعداد رو از خود لیست بپرس: menu.size()"
+        }
+      ]
+    }
+  ],
+  "recap": "لیست + حلقه + قلک = صورت‌حساب هر فروشگاهی."
+}

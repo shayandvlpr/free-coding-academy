@@ -1,0 +1,203 @@
+{
+  "id": "cpp-04-02-each",
+  "track": "cpp",
+  "title": "گشتن: یکی‌یکی سر بزن",
+  "minutes": 4,
+  "reward": {
+    "item": "flowers",
+    "name": "باغچه‌ی گل"
+  },
+  "frame": {
+    "before": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "می‌خوای کل منو رو بخونی؟ یکی‌یکی به خونه‌ها سر بزن. for (string item : menu) یعنی «برای هر چیزی توی menu». هر دور، چیز بعدی میاد توی item.",
+      "code": "vector<string> menu = {\"Qahve\", \"Chai\", \"Cake\"};\nfor (string item : menu) {\n    cout << item << endl;\n}",
+      "output": "Qahve\nChai\nCake",
+      "try": "یه \"Kooki\" به آخر لیست اضافه کن. به حلقه دست نزن و اجرا کن!",
+      "scene": [
+        {
+          "line": 1,
+          "show": {
+            "kind": "tray",
+            "items": [
+              "Qahve",
+              "Chai",
+              "Cake"
+            ],
+            "icon": "coffee"
+          },
+          "say": "اینم سینی منو."
+        },
+        {
+          "line": 2,
+          "boxes": [
+            {
+              "name": "item",
+              "value": "Qahve",
+              "icon": "coffee"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "Qahve",
+              "Chai",
+              "Cake"
+            ],
+            "icon": "coffee",
+            "at": 0
+          },
+          "say": "دور اول: Qahve اومد توی item."
+        },
+        {
+          "line": 3,
+          "print": "Qahve\n",
+          "boxes": [
+            {
+              "name": "item",
+              "value": "Qahve",
+              "icon": "coffee"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "Qahve",
+              "Chai",
+              "Cake"
+            ],
+            "icon": "coffee",
+            "at": 0
+          },
+          "say": "چاپش کردم."
+        },
+        {
+          "line": 3,
+          "print": "Chai\n",
+          "boxes": [
+            {
+              "name": "item",
+              "value": "Chai",
+              "icon": "tea"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "Qahve",
+              "Chai",
+              "Cake"
+            ],
+            "icon": "coffee",
+            "at": 1
+          },
+          "say": "دور دوم: Chai"
+        },
+        {
+          "line": 3,
+          "print": "Cake\n",
+          "boxes": [
+            {
+              "name": "item",
+              "value": "Cake",
+              "icon": "cake"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "Qahve",
+              "Chai",
+              "Cake"
+            ],
+            "icon": "coffee",
+            "at": 2
+          },
+          "say": "دور سوم: Cake. سینی تموم شد، حلقه هم تموم."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "فقط سفارش‌های بیشتر از 1 چاپ می‌شن.",
+      "code": "vector<int> cups = {2, 1, 3};\nfor (int c : cups) {\n    if (c > 1) {\n        cout << c;\n    }\n}",
+      "options": [
+        {
+          "text": "213",
+          "why": "if نذاشت 1 چاپ بشه."
+        },
+        {
+          "text": "2",
+          "why": "بعد از 2 هم ادامه می‌ده و به همه سر می‌زنه."
+        },
+        {
+          "text": "23",
+          "correct": true,
+          "why": "آفرین! حلقه و if با هم، مثل یه الک."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "«برای هر item توی menu». کدوم کارت یعنی «توی»؟",
+      "code": "vector<string> menu = {\"Chai\", \"Cake\"};\nfor (string item ___ menu) {\n    cout << item << endl;\n}",
+      "choices": [
+        "=",
+        ":",
+        "in"
+      ],
+      "answer": [
+        ":"
+      ],
+      "output": "Chai\nCake"
+    },
+    {
+      "type": "fix",
+      "question": "به‌جای کل منو، سه بار Qahve چاپ می‌شه!",
+      "code": "vector<string> menu = {\"Qahve\", \"Chai\", \"Cake\"};\nfor (string item : menu) {\n    cout << menu[0] << endl;\n}",
+      "solution": "vector<string> menu = {\"Qahve\", \"Chai\", \"Cake\"};\nfor (string item : menu) {\n    cout << item << endl;\n}",
+      "hints": [
+        "menu[0] همیشه خونه‌ی اوله.",
+        "چیزی که هر دور عوض می‌شه item ـه."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Qahve\nChai\nCake"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "مشتری چیزهای ارزون می‌خواد. فقط قیمت‌های کمتر از 100000 رو چاپ کن، هر کدوم توی یه خط.",
+      "starter": "vector<int> gheymat = {80000, 120000, 50000};\n\n// از اینجا بنویس\n",
+      "solution": "vector<int> gheymat = {80000, 120000, 50000};\n\nfor (int g : gheymat) {\n    if (g < 100000) {\n        cout << g << endl;\n    }\n}",
+      "hints": [
+        "اول به همه سر بزن: for (int g : gheymat) { ... }",
+        "داخلش بپرس: if (g < 100000) { ... }",
+        "داخل if چاپ کن: cout << g << endl;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "80000\n50000"
+        },
+        {
+          "type": "source",
+          "matches": "for\\s*\\(",
+          "message": "با حلقه به همه‌ی خونه‌ها سر بزن."
+        },
+        {
+          "type": "source",
+          "matches": "<\\s*100000|100000\\s*>",
+          "message": "با if بپرس که کمتر از 100000 هست یا نه."
+        }
+      ]
+    }
+  ],
+  "recap": "for (int x : list) یعنی به همه‌ی خونه‌ها یکی‌یکی سر بزن."
+}

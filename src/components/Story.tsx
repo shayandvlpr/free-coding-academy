@@ -79,7 +79,7 @@ function Scale({ left, right, question, answer }: Of<'scale'>) {
       </g>
       <circle cx="180" cy="52" r="8" fill={CREMA} />
       <Ask x={180} y={18} text={question} answer={answer} />
-      <Text x={180} y={122} size={16} fill={answer ? 'var(--ok)' : 'var(--bad)'}>{verdict(answer)}</Text>
+      <Text x={276} y={24} size={16} fill={answer ? 'var(--ok)' : 'var(--bad)'}>{verdict(answer)}</Text>
     </>
   );
 }
@@ -97,7 +97,7 @@ function Locks({ op, a, b, aOk, bOk, open }: Of<'locks'>) {
     <>
       {lock(28, a, aOk)}
       <Text x={45} y={82} size={17} mono fill="var(--crema-text)">{op}</Text>
-      <Text x={104} y={82} fill="var(--muted)">{op === '&&' ? 'و' : 'یا'}</Text>
+      <Text x={124} y={82} fill="var(--muted)">{op === '&&' ? 'هر دو لازمه' : 'یکی کافیه'}</Text>
       {lock(104, b, bOk)}
       <rect x="252" y="14" width="86" height="126" rx="10" fill={open ? '#ffe6a8' : 'var(--line)'} style={FADE} />
       <g style={{ ...MOVE, transformOrigin: '258px 0', transform: open ? 'scaleX(.22)' : 'none' }}>

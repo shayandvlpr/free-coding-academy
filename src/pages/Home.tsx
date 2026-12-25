@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Cafe } from '../components/Cafe.tsx';
+import { Cafe, inYard } from '../components/Cafe.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { Key } from '../components/Key.tsx';
 import { SITE } from '../config.ts';
@@ -23,6 +23,9 @@ export function Home({ remote }: { remote: Remote }) {
   const started = progress.last !== null;
   const [open, setOpen] = useState<Track['id']>(next?.track ?? tracks[0].id);
   const track = tracks.find((t) => t.id === open) ?? tracks[0];
+  const has = (item: string) => Object.values(LESSONS).some((l) => l.reward.item === item && done(l.id));
+  const [yard, setYard] = useState(inYard(next?.reward.item));
+  const hasYard = inYard(next?.reward.item) || Object.values(LESSONS).some((l) => inYard(l.reward.item) && done(l.id));
   const doneCount = Object.keys(LESSONS).filter(done).length;
 
   const greeting = !started ? 'این کافه مال توئه! با هر درس یه چیز بهش اضافه می‌شه.'
@@ -42,8 +45,9 @@ export function Home({ remote }: { remote: Remote }) {
 
         {remote.notice && <p className="a-rise mb-3 rounded-2xl bg-raised px-4 py-2 font-bold">{remote.notice}</p>}
 
-        <section className="overflow-hidden rounded-[28px] bg-surface shadow-[0_18px_40px_-24px_rgb(15_16_50/.7)]">
-          <Cafe has={(item) => Object.values(LESSONS).some((l) => l.reward.item === item && done(l.id))} next={next?.reward.item} className="block w-full" />
+        <section className="relative overflow-hidden rounded-[28px] bg-surface shadow-[0_18px_40px_-24px_rgb(15_16_50/.7)]">
+          <Cafe key={String(yard)} has={has} next={next?.reward.item} yard={yard} className="block w-full" />
+          {hasYard && <button type="button" onClick={() => setYard(!yard)} className="glass absolute start-3 top-3 min-h-11 rounded-2xl px-4 text-sm font-extrabold transition active:scale-95">{yard ? 'برو داخل' : 'برو حیاط'}</button>}
           <div className="flex items-center gap-3 px-5 py-4">
             <p className="min-w-0 flex-1 text-[17px] font-bold">{greeting}</p>
             <span className="shrink-0 text-sm text-muted">{fa(doneCount)} از {fa(Object.keys(LESSONS).length)}</span>

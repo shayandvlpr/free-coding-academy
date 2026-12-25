@@ -1,0 +1,167 @@
+{
+  "id": "cpp-05-01-function",
+  "track": "cpp",
+  "title": "تابع: دستگاه قهوه",
+  "minutes": 5,
+  "reward": {
+    "item": "fountain",
+    "name": "حوض آبی"
+  },
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n",
+    "after": ""
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "هر بار که قهوه می‌خوای، از اول آسیاب و دم کردن رو توضیح نمی‌دی. دکمه‌ی دستگاه رو می‌زنی! تابع هم یه دستگاهه: یه بار می‌سازی، بعد با اسمش صداش می‌زنی. اون main قفل‌شده هم یه تابع بود، همون که برنامه ازش شروع می‌شه.",
+      "code": "void qahve() {\n    cout << \"Asiab, dam, sero!\" << endl;\n}\n\nint main() {\n    qahve();\n    qahve();\n}",
+      "output": "Asiab, dam, sero!\nAsiab, dam, sero!",
+      "try": "یه qahve(); دیگه هم اضافه کن. سه تا قهوه با سه تا کلمه!",
+      "scene": [
+        {
+          "line": 1,
+          "show": {
+            "kind": "machine",
+            "name": "qahve",
+            "at": "idle"
+          },
+          "say": "دستگاه qahve ساخته شد. ولی هنوز خاموشه."
+        },
+        {
+          "line": 5,
+          "show": {
+            "kind": "machine",
+            "name": "qahve",
+            "at": "idle"
+          },
+          "say": "برنامه همیشه از main شروع می‌شه."
+        },
+        {
+          "line": 6,
+          "show": {
+            "kind": "machine",
+            "name": "qahve",
+            "at": "work"
+          },
+          "say": "دکمه‌ی qahve رو زدم. بپر بالا، توی دستگاه!"
+        },
+        {
+          "line": 2,
+          "print": "Asiab, dam, sero!\n",
+          "show": {
+            "kind": "machine",
+            "name": "qahve",
+            "at": "out",
+            "output": "Qahve"
+          },
+          "say": "کارش رو کرد و برگشت سر جای قبلی."
+        },
+        {
+          "line": 7,
+          "show": {
+            "kind": "machine",
+            "name": "qahve",
+            "at": "work"
+          },
+          "say": "دوباره دکمه رو زدم."
+        },
+        {
+          "line": 2,
+          "print": "Asiab, dam, sero!\n",
+          "show": {
+            "kind": "machine",
+            "name": "qahve",
+            "at": "out",
+            "output": "Qahve"
+          },
+          "say": "یه قهوه‌ی دیگه، بدون یه خط کد اضافه!"
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "دستگاه رو ساختیم ولی…",
+      "code": "void salam() {\n    cout << \"Salam\";\n}\n\nint main() {\n    cout << \"Main\";\n}",
+      "options": [
+        {
+          "text": "SalamMain",
+          "why": "ساختن دستگاه، روشن کردنش نیست."
+        },
+        {
+          "text": "Salam",
+          "why": "برنامه از main شروع می‌شه، نه از بالای فایل."
+        },
+        {
+          "text": "Main",
+          "correct": true,
+          "why": "آفرین! کسی salam رو صدا نزد، پس اجرا نشد."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "زنگ پیشخوان رو به صدا دربیار.",
+      "code": "void zang() {\n    cout << \"Ding!\";\n}\n\nint main() {\n    ___\n}",
+      "choices": [
+        "zang",
+        "zang();",
+        "void zang"
+      ],
+      "answer": [
+        "zang();"
+      ],
+      "output": "Ding!",
+      "why": "پرانتز یعنی «دکمه رو بزن»."
+    },
+    {
+      "type": "fix",
+      "question": "دستگاه سالمه ولی صداش درنمیاد! یه چیز کوچیک کم داره.",
+      "code": "void zang() {\n    cout << \"Ding!\";\n}\n\nint main() {\n    zang;\n}",
+      "solution": "void zang() {\n    cout << \"Ding!\";\n}\n\nint main() {\n    zang();\n}",
+      "hints": [
+        "اسمش رو گفتی، ولی دکمه‌ش رو نزدی.",
+        "برای صدا زدن، بعد از اسم () بذار."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Ding!"
+        },
+        {
+          "type": "source",
+          "matches": "main[\\s\\S]*zang\\s*\\(",
+          "message": "توی main تابع zang رو صدا بزن."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "یه تابع به اسم salam بساز که Khosh oomadi چاپ کنه و بره خط بعد. توی main دو بار صداش بزن.",
+      "starter": "// اینجا تابع رو بساز\n\n\nint main() {\n    // اینجا دو بار صداش بزن\n    \n}",
+      "solution": "void salam() {\n    cout << \"Khosh oomadi\" << endl;\n}\n\nint main() {\n    salam();\n    salam();\n}",
+      "hints": [
+        "ساختن: void salam() { ... }",
+        "داخلش: cout << \"Khosh oomadi\" << endl;",
+        "توی main دو بار بنویس salam();"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Khosh oomadi\nKhosh oomadi"
+        },
+        {
+          "type": "source",
+          "matches": "void\\s+salam\\s*\\(",
+          "message": "تابع salam رو با void salam() بساز."
+        },
+        {
+          "type": "source",
+          "matches": "salam\\s*\\(\\s*\\)\\s*;[\\s\\S]*salam\\s*\\(\\s*\\)\\s*;",
+          "message": "توی main دو بار salam(); رو صدا بزن."
+        }
+      ]
+    }
+  ],
+  "recap": "تابع یه دستگاهه: یه بار بساز، هر بار با اسم و () روشنش کن."
+}

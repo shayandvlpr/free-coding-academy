@@ -1,0 +1,213 @@
+{
+  "id": "cpp-03-04-sum",
+  "track": "cpp",
+  "title": "قلک: جمع زدن توی حلقه",
+  "minutes": 5,
+  "reward": {
+    "item": "awning",
+    "name": "سایه‌بون راه‌راه"
+  },
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "3 تا مشتری، هر کدوم 50000 تومن. یه قلک خالی می‌ذاری و هر دور پول رو می‌ندازی توش. total = total + 50000 یعنی «هر چی توی قلک بود، به‌اضافه‌ی 50000».",
+      "code": "int total = 0;\nfor (int i = 1; i <= 3; i++) {\n    total = total + 50000;\n}\ncout << total;",
+      "output": "150000",
+      "try": "تعداد مشتری‌ها رو بکن 10. قلک چند می‌شه؟",
+      "scene": [
+        {
+          "line": 1,
+          "boxes": [
+            {
+              "name": "total",
+              "value": "0",
+              "icon": "money"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "start",
+            "check": "i <= 3",
+            "step": "i++",
+            "total": 3,
+            "done": 0
+          },
+          "say": "قلک خالیه: 0"
+        },
+        {
+          "line": 3,
+          "boxes": [
+            {
+              "name": "total",
+              "value": "50000",
+              "icon": "money"
+            },
+            {
+              "name": "i",
+              "value": "1",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "work",
+            "check": "i <= 3",
+            "step": "i++",
+            "total": 3,
+            "done": 1
+          },
+          "say": "مشتری 1 پول داد: 0 + 50000"
+        },
+        {
+          "line": 3,
+          "boxes": [
+            {
+              "name": "total",
+              "value": "100000",
+              "icon": "money"
+            },
+            {
+              "name": "i",
+              "value": "2",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "work",
+            "check": "i <= 3",
+            "step": "i++",
+            "total": 3,
+            "done": 2
+          },
+          "say": "مشتری 2: 50000 + 50000"
+        },
+        {
+          "line": 3,
+          "boxes": [
+            {
+              "name": "total",
+              "value": "150000",
+              "icon": "money"
+            },
+            {
+              "name": "i",
+              "value": "3",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "work",
+            "check": "i <= 3",
+            "step": "i++",
+            "total": 3,
+            "done": 3
+          },
+          "say": "مشتری 3: 100000 + 50000"
+        },
+        {
+          "line": 5,
+          "print": "150000",
+          "boxes": [
+            {
+              "name": "total",
+              "value": "150000",
+              "icon": "money"
+            }
+          ],
+          "show": {
+            "kind": "loop",
+            "at": "end",
+            "check": "i <= 3",
+            "step": "i++",
+            "total": 3,
+            "done": 3
+          },
+          "say": "حلقه تموم شد. قلک رو شمردم."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این بار خود i رو می‌ندازیم توی قلک.",
+      "code": "int total = 0;\nfor (int i = 1; i <= 3; i++) {\n    total = total + i;\n}\ncout << total;",
+      "options": [
+        {
+          "text": "3",
+          "why": "این فقط آخرین i ـه. قلک همه رو نگه داشته."
+        },
+        {
+          "text": "6",
+          "correct": true,
+          "why": "آفرین! 1 + 2 + 3"
+        },
+        {
+          "text": "123",
+          "why": "عددها جمع می‌شن، کنار هم نمی‌چسبن."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "question": "قلک رو درست کن تا 4 تا 10 هزاری جمع بشه.",
+      "lines": [
+        "int total = 0;",
+        "for (int i = 1; i <= 4; i++) {",
+        "    total = total + 10000;\n}",
+        "cout << total;"
+      ],
+      "output": "40000",
+      "why": "قلک قبل از حلقه، انداختن داخل حلقه، شمردن بعد از حلقه."
+    },
+    {
+      "type": "fix",
+      "question": "3 تا مشتری پول دادن ولی قلک فقط 50000 داره!",
+      "code": "int total = 0;\nfor (int i = 1; i <= 3; i++) {\n    total = 50000;\n}\ncout << total;",
+      "solution": "int total = 0;\nfor (int i = 1; i <= 3; i++) {\n    total = total + 50000;\n}\ncout << total;",
+      "hints": [
+        "هر دور پول قبلی دور ریخته می‌شه!",
+        "قلک قبلی رو هم حساب کن: total + 50000"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "150000"
+        },
+        {
+          "type": "source",
+          "matches": "total\\s*\\+|\\+=",
+          "message": "جواب درسته، ولی بذار قلک خودش جمع بشه: total + 50000"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "پروژه‌ی فصل: کارت وفاداری! به تعداد خرید، کنار هم ستاره (*) بزن. خط بعد بگو چند تا مونده تا 10.",
+      "starter": "int cups;\ncin >> cups;\n\n// از اینجا بنویس\n",
+      "stdin": "7",
+      "solution": "int cups;\ncin >> cups;\n\nfor (int i = 1; i <= cups; i++) {\n    cout << \"*\";\n}\ncout << endl;\ncout << 10 - cups;",
+      "hints": [
+        "حلقه‌ای که تا cups می‌ره و هر دور یه \"*\" چاپ می‌کنه.",
+        "بعد از حلقه: cout << endl;",
+        "آخرش: cout << 10 - cups;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "*******\n3"
+        },
+        {
+          "type": "output",
+          "stdin": "4",
+          "equals": "****\n6"
+        }
+      ]
+    }
+  ],
+  "recap": "قلک رو قبل از حلقه خالی بذار، داخل حلقه پرش کن، بعدش بشمار."
+}
