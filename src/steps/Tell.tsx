@@ -23,7 +23,7 @@ export function Tell({ step, onNext }: StepProps<StepOf<'tell'>>) {
   }, [at]);
 
   const says = at < 0 ? step.text : over ? step.after : frame.say;
-  const mark = frame.show.kind === 'order' ? frame.show.mark : undefined;
+  const mark = 'mark' in frame.show ? frame.show.mark : undefined;
   return (
     <StepLayout bar={at < 0 ? <Key big tone="crema" className="flex-1" onClick={() => setAt(0)}><Icon name="play" />نشونم بده</Key>
       : over ? <><Key big className="!px-4" onClick={() => setAt(0)} aria-label="دوباره ببین"><Icon name="reset" /></Key><Key big tone="crema" className="flex-1" onClick={onNext}>فهمیدم، بعدی</Key></>

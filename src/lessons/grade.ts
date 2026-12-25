@@ -59,3 +59,6 @@ export async function grade(
   }
   return { ok: true, result };
 }
+
+/** نقشه‌ی راه: آیا همه‌ی شرط‌های این ایستگاه با جواب‌های کاربر جور است؟ */
+export const fits = (rule: Record<string, string[]>, answers: Record<string, string>) => Object.entries(rule).every(([q, ids]) => ids.includes(answers[q]));

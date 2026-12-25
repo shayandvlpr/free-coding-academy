@@ -75,7 +75,7 @@ export function Landing({ remote, started }: { remote: Remote; started: boolean 
       <Section title="کدومش حرف دل توئه؟" about="یکی رو بزن، بقیه‌ش با ما.">
         <div className="grid gap-4 lg:grid-cols-3">
           <Door href={`#/lesson/${FIRST_LESSON}`} picture={<Mascot mood="wow" className="size-20 lg:size-32" />} title="می‌خوام برنامه‌نویسی یاد بگیرم" about="از اولِ اول، با داستان یه کافه. آخرش صندوق کافه رو خودت می‌سازی." action="درس اول" />
-          {open.includes('ai') && <Door href="#/lesson/ai-01-01-what" picture={<Robot mark="ok" className="size-20 lg:size-32" />} title="با هوش مصنوعی یه چیزی ساختم" about="یا می‌خوام بسازم. ولی نمی‌دونم چطور درست بگم و بعدش چیکار کنم." action="بدون کد شروع کن" />}
+          {open.includes('ai') && <Door href="#/road" picture={<Robot mark="ok" className="size-20 lg:size-32" />} title="با هوش مصنوعی یه چیزی ساختم" about="یا می‌خوام بسازم، ولی نمی‌دونم بعدش چیکار کنم. سه تا سؤال جواب بده تا راهت رو بگیم." action="راهم رو نشونم بده" />}
           <Door href="#/fit" picture={<span className="relative"><FitIcon name="puzzle" className="size-16 lg:size-28" /><FitIcon name="sparkle" className="a-sway absolute -end-3 -top-3 size-8 lg:size-12" /></span>} title="نمی‌دونم به چی می‌خورم" about="ده تا سؤال ساده جواب بده تا بگیم کدوم حوزه بیشتر بهت میاد." action="تست دو دقیقه‌ای" />
         </div>
         {open.includes('php') && <p className="mt-5 text-muted">قبلاً کد نوشتی؟ <a href="#/map/php" className="inline-flex min-h-11 items-center font-extrabold text-ink underline decoration-crema decoration-2 underline-offset-8 active:opacity-60">برو سراغ PHP و وردپرس</a></p>}

@@ -3,6 +3,7 @@ import type { Show } from '../lessons/schema.ts';
 import { fa } from '../lib/text.tsx';
 import { Brief, Chat, Grow, Order } from './AiStory.tsx';
 import { Thing } from './Icon.tsx';
+import { Album, Plug, Route } from './WebStory.tsx';
 
 type Of<K extends Show['kind']> = Extract<Show, { kind: K }>;
 
@@ -365,7 +366,7 @@ function Hooks({ stations, hung, at }: Of<'hooks'>) {
   );
 }
 
-type Drawn = Exclude<Show['kind'], 'order' | 'chat' | 'brief' | 'grow'>;
+type Drawn = Exclude<Show['kind'], 'order' | 'chat' | 'brief' | 'grow' | 'route' | 'album' | 'plug'>;
 const DRAW: { [K in Drawn]: (show: Of<K>) => ReactNode } = { fork: Fork, scale: Scale, locks: Locks, loop: Loop, pour: Pour, tray: Tray, machine: Machine, hooks: Hooks, doors: Doors, grid: Grid, bars: Bars, cards: Cards, stack: Stack, memory: Memory };
 
 /** تصویر داستانی یک فریم. بین فریم‌ها همان عنصرها می‌مانند، پس حرکت‌ها نرم است. */
@@ -375,6 +376,9 @@ export function Story({ show }: { show: Show }) {
     case 'chat': return <Chat {...show} />;
     case 'brief': return <Brief {...show} />;
     case 'grow': return <Grow {...show} />;
+    case 'route': return <Route {...show} />;
+    case 'album': return <Album {...show} />;
+    case 'plug': return <Plug {...show} />;
   }
   const Draw = DRAW[show.kind] as (show: Show) => ReactNode;
   return <svg viewBox="0 0 360 160" className="block w-full select-none px-2 pt-3" direction="ltr" aria-hidden="true"><Draw {...show} /></svg>;

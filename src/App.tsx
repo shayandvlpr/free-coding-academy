@@ -11,6 +11,7 @@ import { Join } from './pages/Join.tsx';
 import { Landing } from './pages/Landing.tsx';
 import { Licenses } from './pages/Licenses.tsx';
 import { Map } from './pages/Map.tsx';
+import { Road } from './pages/Road.tsx';
 import { Settings } from './pages/Settings.tsx';
 
 export const FIRST_LESSON = TRACKS[0].chapters[0].lessons[0];
@@ -50,6 +51,7 @@ export function App() {
   const started = progress.last !== null || !!remote.me;
   if (page === 'lesson' && LESSONS[id]) return <Gate key={id} id={id} remote={remote} />;
   if (page === 'fit') return <Fit />;
+  if (page === 'road') return <Road />;
   if (page === 'join' && !remote.me) return <Join />;
   if (page === 'settings') return <Settings remote={remote} />;
   if (page === 'licenses') return <Licenses />;

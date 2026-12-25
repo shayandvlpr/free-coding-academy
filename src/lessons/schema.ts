@@ -12,6 +12,7 @@ const check = z.discriminatedUnion('type', [
 /** صحنه‌ی متحرک قدم learn: هر فریم یک خط از کد را اجرا می‌کند. */
 const icon = z.enum(['coffee', 'tea', 'cake', 'cookie', 'money', 'person', 'text', 'count', 'bill']);
 const mark = z.enum(['ok', 'bad']);
+const place = z.enum(['phone', 'laptop', 'sign', 'shop', 'kitchen', 'book', 'waiter', 'cloud', 'app', 'robot', 'lock', 'bank', 'folder', 'map']);
 
 /** تصویر داستانی هر مفهوم؛ در src/components/Story.tsx کشیده می‌شود. */
 const show = z.discriminatedUnion('kind', [
@@ -49,6 +50,12 @@ const show = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('brief'), rows: z.array(z.tuple([text, z.string()])).min(2).max(4), at: z.number().int().optional() }),
   /** بزرگ شدن قدم‌به‌قدم؛ تا خانه‌ی at ساخته شده */
   z.strictObject({ kind: z.literal('grow'), items: z.array(text).min(2).max(4), at: z.number().int() }),
+  /** سایت و API: چند جا پشت هم و پاکتی که بینشان می‌رود. at جای پاکت، off جاهای خاموش */
+  z.strictObject({ kind: z.literal('route'), stops: z.array(z.strictObject({ icon: place, label: text })).min(2).max(4), at: z.number().int(), carry: text.optional(), mark: mark.optional(), off: z.array(z.number().int()).optional() }),
+  /** گیت: آلبوم عکس‌های پروژه. at عکسی که رویش هستیم، draft تغییری که هنوز عکسش را نگرفته‌ایم، side شاخه، cloud نسخه‌ی روی اینترنت */
+  z.strictObject({ kind: z.literal('album'), shots: z.array(text).min(1).max(3), at: z.number().int(), bad: z.number().int().optional(), draft: text.optional(), side: text.optional(), cloud: z.boolean().optional() }),
+  /** MCP: ربات، دوشاخه و ابزارها. odd یعنی هر ابزار دوشاخه‌ی خودش را دارد */
+  z.strictObject({ kind: z.literal('plug'), tools: z.array(z.strictObject({ icon: place, label: text, state: z.enum(['on', 'busy', 'no']).optional() })).min(2).max(3), odd: z.boolean().optional(), ask: text.optional() }),
   /** هوک‌های وردپرس: ایستگاه‌های ساخته شدن صفحه */
   z.strictObject({ kind: z.literal('hooks'), stations: z.array(text).min(1).max(4), hung: z.record(text, text), at: z.number().int().optional() }),
 ]);
@@ -132,6 +139,7 @@ export type Check = z.infer<typeof check>;
 export type SceneFrame = z.infer<typeof frame>;
 export type Show = z.infer<typeof show>;
 export type SceneIcon = z.infer<typeof icon>;
+export type PlaceIcon = z.infer<typeof place>;
 
 /** تست «به کدوم حوزه می‌خوری؟»: src/content/fit.json */
 export const fitSchema = z.strictObject({
@@ -139,3 +147,12 @@ export const fitSchema = z.strictObject({
   questions: z.array(z.strictObject({ question: text, options: z.array(z.strictObject({ text, icon: text, field: text })).length(3) })),
 });
 export type Fit = z.infer<typeof fitSchema>;
+
+/** نقشه‌ی راه «چی ساختی؟»: src/content/road.json. هر ایستگاه وقتی می‌آید که همه‌ی شرط‌های when جور باشند. */
+const when = z.record(z.string(), z.array(text).min(1));
+export const roadSchema = z.strictObject({
+  questions: z.array(z.strictObject({ id: text, question: text, options: z.array(z.strictObject({ id: text, text, icon: text })).min(2).max(4) })),
+  stops: z.array(z.strictObject({ title: text, why: text, lesson: text, when })),
+  notes: z.array(z.strictObject({ text, when })),
+});
+export type Road = z.infer<typeof roadSchema>;

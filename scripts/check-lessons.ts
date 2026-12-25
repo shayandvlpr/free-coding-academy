@@ -6,8 +6,8 @@
 import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { z } from 'zod';
-import { fitSchema, lessonSchema, type Lesson } from '../src/lessons/schema.ts';
-import { fillBlanks, grade, hasError, isRightOrder, normalize, wrap } from '../src/lessons/grade.ts';
+import { fitSchema, lessonSchema, roadSchema, type Lesson } from '../src/lessons/schema.ts';
+import { fillBlanks, fits, grade, hasError, isRightOrder, normalize, wrap } from '../src/lessons/grade.ts';
 import type { Engine } from '../src/engines/types.ts';
 import { createNodeEngine } from './node-engine.ts';
 
@@ -46,6 +46,24 @@ async function checkFit() {
   checked++;
   if (Object.keys(meets).length !== fields.length * (fields.length - 1) / 2 || new Set(Object.values(meets)).size !== 1) problems.push(`fit.json: تست عادلانه نیست ${JSON.stringify(meets)}`);
   for (const f of fields) if (!existsSync(`${DIR}/${f.start.split('-')[0]}/${f.start}.json`)) problems.push(`fit.json: درس ${f.start} پیدا نشد`);
+}
+
+/** نقشه‌ی راه: هر جوابی که کاربر بدهد باید یک راه کوتاه و یک نکته بگیرد. */
+async function checkRoad() {
+  const { questions, stops, notes } = roadSchema.parse(JSON.parse(await readFile('src/content/road.json', 'utf8')));
+  let all: Record<string, string>[] = [{}];
+  for (const q of questions) all = all.flatMap((a) => q.options.map((o) => ({ ...a, [q.id]: o.id })));
+  for (const answers of all) {
+    checked++;
+    const road = stops.filter((s) => fits(s.when, answers)).length;
+    if (road < 2 || road > 7) problems.push(`road.json: ${road} ایستگاه برای ${JSON.stringify(answers)}`);
+    if (notes.filter((n) => fits(n.when, answers)).length !== 1) problems.push(`road.json: نکته برای ${JSON.stringify(answers)}`);
+  }
+  for (const { when } of [...stops, ...notes]) for (const [id, ids] of Object.entries(when)) {
+    const options = questions.find((q) => q.id === id)?.options.map((o) => o.id) ?? [];
+    if (!ids.every((x) => options.includes(x))) problems.push(`road.json: شرط ناشناخته ${id}: ${ids}`);
+  }
+  for (const s of stops) if (!existsSync(`${DIR}/ai/${s.lesson}.json`)) problems.push(`road.json: درس ${s.lesson} پیدا نشد`);
 }
 
 async function checkLesson(lesson: Lesson, engine: Engine) {
@@ -116,7 +134,10 @@ for (const track of tracks) for (const chapter of track.chapters) for (const id 
 
 const start = Date.now();
 lessons.forEach(checkCodeless);
-if (!filter || filter === 'ai') await checkFit();
+// جواب درست نباید همیشه یک جا باشد، وگرنه کاربر بدون خواندن می‌زند
+const places = lessons.filter((l) => l.track === 'ai').flatMap((l) => l.steps.flatMap((s) => (s.type === 'choose' ? [s.options.findIndex((o) => o.correct)] : [])));
+for (const place of new Set(places)) if (places.length > 9 && places.filter((p) => p === place).length > places.length / 2) problems.push(`دوره‌ی ai: بیشتر جواب‌های درست گزینه‌ی ${place + 1} هستند`);
+if (!filter || filter === 'ai') await Promise.all([checkFit(), checkRoad()]);
 await Promise.all((['cpp', 'php'] as const).map(async (language) => {
   const mine = lessons.filter((l) => l.track === language);
   if (!mine.length) return;

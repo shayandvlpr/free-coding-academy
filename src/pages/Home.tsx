@@ -5,6 +5,7 @@ import { Footer } from '../components/Footer.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { Key } from '../components/Key.tsx';
 import { isFull, StampCard } from '../components/StampCard.tsx';
+import { Place } from '../components/WebStory.tsx';
 import { SITE } from '../config.ts';
 import fitContent from '../content/fit.json';
 import { loadLesson, nextLesson, stageOf, TRACKS, type Track } from '../lessons/index.ts';
@@ -117,6 +118,13 @@ export function Home({ remote }: { remote: Remote }) {
           <a href={`#/map/${track.id}`} className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-surface px-4 font-bold transition active:scale-95"><Icon name="cards" className="size-5" />همه‌ی کارت‌ها</a>
           <button type="button" aria-label="مرحله‌ی بعد" disabled={index >= ready || index >= track.chapters.length - 1} onClick={() => move(1)} className="grid size-12 shrink-0 place-items-center rounded-2xl bg-surface transition active:scale-95 disabled:opacity-35"><Icon name="forward" /></button>
         </nav>
+        {track.id === 'ai' && (
+          <a href="#/road" className="mt-5 flex items-center gap-4 rounded-[28px] bg-surface p-4 transition active:scale-[.98]">
+            <Place name="map" className="size-14" />
+            <span className="min-w-0 flex-1"><b className="block text-lg font-extrabold leading-snug">{progress.road.at ? 'نقشه‌ی راه پروژه‌ت' : 'چی ساختی؟ بعدش چیکار کنی؟'}</b><span className="text-[15px] text-muted">{progress.road.at ? 'ببین قدم بعدیت چیه' : 'سه تا سؤال، یه راه مخصوص خودت'}</span></span>
+            <Icon name="forward" className="size-5 text-muted" />
+          </a>
+        )}
         <a href="#/fit" className="mt-5 flex items-center gap-4 rounded-[28px] bg-surface p-4 transition active:scale-[.98]">
           <FitIcon name="puzzle" className="size-14" />
           <span className="min-w-0 flex-1"><b className="block text-lg font-extrabold leading-snug">{fit ? `تو به «${fit}» می‌خوری` : 'به کدوم حوزه می‌خوری؟'}</b><span className="text-[15px] text-muted">{fit ? 'دیدن نتیجه یا تست دوباره' : 'ده تا سؤال ساده، دو دقیقه'}</span></span>

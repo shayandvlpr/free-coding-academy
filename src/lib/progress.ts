@@ -16,11 +16,13 @@ const schema = z.object({
   project: z.record(z.string(), z.string()).default({}),
   /** جواب تست حوزه: دو حوزه‌ی اول */
   fit: z.array(z.string()).default([]),
+  /** جواب‌های نقشه‌ی راه «چی ساختی؟» */
+  road: z.record(z.string(), z.string()).default({}),
 });
 const synced = schema.pick({ lessons: true, last: true, beans: true });
 export type Progress = z.infer<typeof schema>;
 
-const fresh = (): Progress => ({ version: 1, lessons: {}, last: null, beans: 0, lastVisit: 0, theme: 'auto', sound: true, project: {}, fit: [] });
+const fresh = (): Progress => ({ version: 1, lessons: {}, last: null, beans: 0, lastVisit: 0, theme: 'auto', sound: true, project: {}, fit: [], road: {} });
 
 function read(): Progress {
   try {
@@ -94,4 +96,4 @@ export async function importBackup(file: File): Promise<boolean> {
   }
 }
 
-export const resetProgress = () => update({ lessons: {}, last: null, beans: 0, project: {}, fit: [] });
+export const resetProgress = () => update({ lessons: {}, last: null, beans: 0, project: {}, fit: [], road: {} });

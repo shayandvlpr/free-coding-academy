@@ -27,7 +27,7 @@ const Badge = ({ mark }: { mark: 'ok' | 'bad' }) => (
 );
 
 /** همه‌ی صحنه‌ها یک قد دارند تا بین فریم‌ها صفحه بالا و پایین نپرد. */
-const Scene = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
+export const Scene = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
   <div className={`flex min-h-60 items-center justify-center gap-3 px-4 py-5 ${className}`}>{children}</div>
 );
 
