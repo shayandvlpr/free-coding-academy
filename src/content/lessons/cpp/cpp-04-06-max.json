@@ -1,0 +1,223 @@
+{
+  "id": "cpp-04-06-max",
+  "track": "cpp",
+  "title": "گرون‌ترین: قهرمان وایسا",
+  "minutes": 4,
+  "frame": {
+    "before": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "گرون‌ترین چیز منو کدومه؟ مثل مسابقه: نفر اول فعلاً قهرمانه. بعد یکی‌یکی بقیه رو باهاش مقایسه می‌کنی. هر کی بزرگ‌تر بود، می‌شه قهرمان جدید.",
+      "code": "vector<int> g = {80, 120, 50};\nint top = g[0];\nfor (int x : g) {\n    if (x > top) top = x;\n}\ncout << top;",
+      "output": "120",
+      "try": "یه 200 به لیست اضافه کن.",
+      "scene": [
+        {
+          "line": 2,
+          "say": "اولی فعلاً قهرمانه: 80",
+          "boxes": [
+            {
+              "name": "top",
+              "value": "80",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "80",
+              "120",
+              "50"
+            ],
+            "at": 0,
+            "icon": "money"
+          }
+        },
+        {
+          "line": 4,
+          "say": "80 با خودش: بزرگ‌تر نیست.",
+          "boxes": [
+            {
+              "name": "top",
+              "value": "80",
+              "icon": "count"
+            },
+            {
+              "name": "x",
+              "value": "80",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "80",
+              "120",
+              "50"
+            ],
+            "at": 0,
+            "icon": "money"
+          }
+        },
+        {
+          "line": 4,
+          "say": "120 از 80 بزرگ‌تره! قهرمان عوض شد.",
+          "boxes": [
+            {
+              "name": "top",
+              "value": "120",
+              "icon": "count"
+            },
+            {
+              "name": "x",
+              "value": "120",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "80",
+              "120",
+              "50"
+            ],
+            "at": 1,
+            "icon": "money"
+          }
+        },
+        {
+          "line": 4,
+          "say": "50 زورش نمی‌رسه.",
+          "boxes": [
+            {
+              "name": "top",
+              "value": "120",
+              "icon": "count"
+            },
+            {
+              "name": "x",
+              "value": "50",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "80",
+              "120",
+              "50"
+            ],
+            "at": 2,
+            "icon": "money"
+          }
+        },
+        {
+          "line": 6,
+          "say": "قهرمان نهایی!",
+          "boxes": [
+            {
+              "name": "top",
+              "value": "120",
+              "icon": "count"
+            }
+          ],
+          "print": "120",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "80",
+              "120",
+              "50"
+            ],
+            "at": 1,
+            "icon": "money"
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "علامت برعکس شده. حالا دنبال چیه؟",
+      "code": "vector<int> g = {7, 3, 9};\nint low = g[0];\nfor (int x : g) {\n    if (x < low) low = x;\n}\ncout << low;",
+      "options": [
+        {
+          "text": "9",
+          "why": "این دنبال کوچیک‌تره."
+        },
+        {
+          "text": "7",
+          "why": "7 فقط شروعش بود. 3 ازش کوچیک‌تره."
+        },
+        {
+          "text": "3",
+          "correct": true,
+          "why": "آفرین! کمترین رو پیدا کرد."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "question": "قهرمان رو پیدا کن.",
+      "lines": [
+        "vector<int> g = {3, 9, 5};\nint top = g[0];",
+        "for (int x : g) {",
+        "    if (x > top) top = x;\n}",
+        "cout << top;"
+      ],
+      "output": "9"
+    },
+    {
+      "type": "fix",
+      "question": "دمای یخچال‌ها زیر صفره. گرم‌ترین -2 ـه ولی می‌گه 0!",
+      "code": "vector<int> dama = {-5, -2, -8};\nint top = 0;\nfor (int x : dama) {\n    if (x > top) top = x;\n}\ncout << top;",
+      "solution": "vector<int> dama = {-5, -2, -8};\nint top = dama[0];\nfor (int x : dama) {\n    if (x > top) top = x;\n}\ncout << top;",
+      "hints": [
+        "0 اصلاً توی لیست نیست، ولی از همه بزرگ‌تره!",
+        "قهرمان اول باید از خود لیست باشه: dama[0]"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "-2"
+        },
+        {
+          "type": "source",
+          "matches": "top\\s*=\\s*dama\\s*\\[|dama\\.",
+          "message": "قهرمان اول رو از خود لیست بردار: dama[0]"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "پروژه‌ی مرحله: سه تا قیمت می‌گیری. ارزون‌ترین رو چاپ کن.",
+      "starter": "int a, b, c;\ncin >> a >> b >> c;\nvector<int> g = {a, b, c};\n\n// از اینجا بنویس\n",
+      "solution": "int a, b, c;\ncin >> a >> b >> c;\nvector<int> g = {a, b, c};\n\nint low = g[0];\nfor (int x : g) {\n    if (x < low) low = x;\n}\ncout << low;",
+      "hints": [
+        "اولی رو بذار توی low: int low = g[0];",
+        "توی حلقه: if (x < low) low = x;",
+        "بیرون حلقه low رو چاپ کن."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "50"
+        },
+        {
+          "type": "output",
+          "stdin": "10 20 30",
+          "equals": "10"
+        },
+        {
+          "type": "output",
+          "stdin": "9 8 7",
+          "equals": "7"
+        }
+      ],
+      "stdin": "80 50 120"
+    }
+  ],
+  "recap": "اولی قهرمانه، تا یکی بهتر پیدا بشه."
+}

@@ -67,13 +67,29 @@ const previewCompressed = () => ({
   },
 });
 
+/** صفحه‌ی اصلی فقط اسم و جایزه‌ی درس‌ها را لازم دارد؛ متن هر درس وقتی باز شد دانلود می‌شود. */
+const lessonList = () => ({
+  name: 'lesson-list',
+  resolveId(id) { if (id === 'virtual:lesson-list') return '\0lesson-list'; },
+  async load(id) {
+    if (id !== '\0lesson-list') return;
+    const root = 'src/content/lessons';
+    const files = (await readdir(root, { recursive: true })).filter((f) => f.endsWith('.json'));
+    const list = await Promise.all(files.map(async (file) => {
+      const { id, track, title, minutes, reward } = JSON.parse(await readFile(`${root}/${file}`, 'utf8'));
+      return [id, { id, track, title, minutes, reward }];
+    }));
+    return `export default ${JSON.stringify(Object.fromEntries(list.sort(([a], [b]) => (a < b ? -1 : 1))))}`;
+  },
+});
+
 const sizes = JSON.parse(readFileSync('public/engines/cpp-1/sizes.json', 'utf8'));
 const cppMegabytes = Math.round(Object.values(sizes).reduce((sum, file) => sum + file.br, 0) / 1e6);
 
 export default {
   define: { __CPP_MB__: cppMegabytes },
   base: './', // در هر پوشه‌ای از هاست کار کند
-  plugins: [phpWasmUrl(), react(), tailwindcss(), compressed(), previewCompressed()],
+  plugins: [phpWasmUrl(), lessonList(), react(), tailwindcss(), compressed(), previewCompressed()],
   worker: { format: 'es', plugins: () => [phpWasmUrl(), noDuplicateCompiler()] },
   build: { target: 'esnext', assetsInlineLimit: 0, chunkSizeWarningLimit: 900 },
   optimizeDeps: {

@@ -1,0 +1,160 @@
+{
+  "id": "cpp-08-03-func",
+  "track": "cpp",
+  "title": "فیش رو بده به دستگاه",
+  "minutes": 5,
+  "frame": {
+    "before": "#include <iostream>\n#include <vector>\nusing namespace std;\n",
+    "after": ""
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "حالا همه‌چی به هم می‌رسه: یه فیش کامل رو می‌دی به تابع و جواب می‌گیری. دیگه لازم نیست قیمت و تعداد رو جدا جدا بفرستی، همه‌ش توی یه فیشه.",
+      "code": "struct Order {\n    int price;\n    int count;\n};\n\nint hesab(Order o) {\n    return o.price * o.count;\n}\n\nint main() {\n    Order o = {80, 3};\n    cout << hesab(o);\n}",
+      "output": "240",
+      "try": "تعداد رو بکن 5.",
+      "scene": [
+        {
+          "line": 11,
+          "say": "فیش: 3 تا قهوه‌ی 80 تومنی.",
+          "show": {
+            "kind": "cards",
+            "items": [
+              {
+                "title": "o",
+                "fields": [
+                  [
+                    "price",
+                    "80"
+                  ],
+                  [
+                    "count",
+                    "3"
+                  ]
+                ]
+              }
+            ],
+            "at": 0
+          }
+        },
+        {
+          "line": 12,
+          "say": "کل فیش رفت توی دستگاه.",
+          "show": {
+            "kind": "machine",
+            "name": "hesab",
+            "at": "in",
+            "input": "o"
+          }
+        },
+        {
+          "line": 7,
+          "say": "ضربشون کرد.",
+          "show": {
+            "kind": "machine",
+            "name": "hesab",
+            "at": "work",
+            "input": "o"
+          }
+        },
+        {
+          "line": 12,
+          "say": "240 پس داد.",
+          "print": "240",
+          "show": {
+            "kind": "machine",
+            "name": "hesab",
+            "at": "out",
+            "input": "o",
+            "output": "240"
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "یادته؟ بدون & فقط کپی می‌ره.",
+      "code": "struct Cup {\n    int shekar;\n};\n\nvoid shirin(Cup c) {\n    c.shekar = 5;\n}\n\nint main() {\n    Cup c = {1};\n    shirin(c);\n    cout << c.shekar;\n}",
+      "options": [
+        {
+          "text": "5",
+          "why": "کپی شیرین شد، نه خودش."
+        },
+        {
+          "text": "1",
+          "correct": true,
+          "why": "آفرین! برای عوض شدن خودش، & لازم بود."
+        },
+        {
+          "text": "6",
+          "why": "جمع نمی‌شه."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "ورودی این دستگاه از چه نوعیه؟",
+      "code": "struct Order {\n    int price;\n    int count;\n};\n\nint hesab(___ o) {\n    return o.price * o.count;\n}\n\nint main() {\n    cout << hesab({50, 2});\n}",
+      "choices": [
+        "int",
+        "Order",
+        "string"
+      ],
+      "answer": [
+        "Order"
+      ],
+      "output": "100"
+    },
+    {
+      "type": "fix",
+      "question": "تخفیف روی فیش نمی‌شینه!",
+      "code": "struct Order {\n    int price;\n    int count;\n};\n\nvoid takhfif(Order o) {\n    o.price = o.price - 20;\n}\n\nint main() {\n    Order o = {100, 1};\n    takhfif(o);\n    cout << o.price;\n}",
+      "solution": "struct Order {\n    int price;\n    int count;\n};\n\nvoid takhfif(Order &o) {\n    o.price = o.price - 20;\n}\n\nint main() {\n    Order o = {100, 1};\n    takhfif(o);\n    cout << o.price;\n}",
+      "hints": [
+        "تابع روی یه کپی از فیش کار می‌کنه.",
+        "بنویس Order &o"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "80"
+        },
+        {
+          "type": "source",
+          "matches": "takhfif\\s*\\(\\s*Order\\s*&",
+          "message": "با & خود فیش رو بگیر."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "پروژه‌ی مرحله: تابع koll رو بساز که لیست سفارش‌ها رو بگیره و جمع price ضربدر count همه رو پس بده.",
+      "starter": "struct Order {\n    int price;\n    int count;\n};\n\n// اینجا تابع koll رو بساز\n\n\nint main() {\n    int n;\n    cin >> n;\n    vector<Order> sabad = {{50, n}, {120, 1}};\n    cout << koll(sabad);\n}",
+      "solution": "struct Order {\n    int price;\n    int count;\n};\n\nint koll(vector<Order> sabad) {\n    int total = 0;\n    for (Order o : sabad) {\n        total += o.price * o.count;\n    }\n    return total;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    vector<Order> sabad = {{50, n}, {120, 1}};\n    cout << koll(sabad);\n}",
+      "hints": [
+        "int koll(vector<Order> sabad) { ... }",
+        "داخلش قلک و حلقه: for (Order o : sabad)",
+        "total += o.price * o.count; و آخر return total;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "220"
+        },
+        {
+          "type": "output",
+          "stdin": "0",
+          "equals": "120"
+        },
+        {
+          "type": "output",
+          "stdin": "4",
+          "equals": "320"
+        }
+      ],
+      "stdin": "2"
+    }
+  ],
+  "recap": "فیش رو یک‌جا بده به تابع. برای عوض کردنش & بذار."
+}

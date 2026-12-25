@@ -1,0 +1,212 @@
+{
+  "id": "cpp-10-02-pointer",
+  "track": "cpp",
+  "title": "اشاره‌گر: کاغذ آدرس",
+  "minutes": 5,
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "اشاره‌گر یه تیکه کاغذه که روش آدرس یه کمد نوشته شده. int *p یعنی «p کاغذ آدرسه». *p یعنی «برو سر همون آدرس». پس با *p می‌تونی خود ظرف رو ببینی یا عوض کنی.",
+      "code": "int coffee = 80;\nint *p = &coffee;\ncout << *p << endl;\n*p = 90;\ncout << coffee;",
+      "output": "80\n90",
+      "try": "90 رو عوض کن. coffee هم عوض می‌شه!",
+      "scene": [
+        {
+          "line": 1,
+          "say": "یه ظرف معمولی.",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "p",
+                "value": "-"
+              },
+              {
+                "name": "coffee",
+                "value": "80",
+                "address": "1000"
+              }
+            ],
+            "at": 1
+          }
+        },
+        {
+          "line": 2,
+          "say": "آدرس coffee رو نوشتم روی کاغذ p",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "p",
+                "value": "&"
+              },
+              {
+                "name": "coffee",
+                "value": "80",
+                "address": "1000"
+              }
+            ],
+            "arrow": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "line": 3,
+          "say": "*p: رفتم سر آدرس. توش 80 بود.",
+          "print": "80\n",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "p",
+                "value": "&"
+              },
+              {
+                "name": "coffee",
+                "value": "80",
+                "address": "1000"
+              }
+            ],
+            "arrow": [
+              0,
+              1
+            ],
+            "at": 1
+          }
+        },
+        {
+          "line": 4,
+          "say": "همون‌جا مقدارش رو عوض کردم.",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "p",
+                "value": "&"
+              },
+              {
+                "name": "coffee",
+                "value": "90",
+                "address": "1000"
+              }
+            ],
+            "arrow": [
+              0,
+              1
+            ],
+            "at": 1
+          }
+        },
+        {
+          "line": 5,
+          "say": "coffee خودش 90 شده!",
+          "print": "90",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "p",
+                "value": "&"
+              },
+              {
+                "name": "coffee",
+                "value": "90",
+                "address": "1000"
+              }
+            ],
+            "at": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "آدرس روی کاغذ عوض می‌شه.",
+      "code": "int a = 1;\nint b = 2;\nint *p = &a;\np = &b;\n*p = 9;\ncout << a << b;",
+      "options": [
+        {
+          "text": "92",
+          "why": "p دیگه به a اشاره نمی‌کنه."
+        },
+        {
+          "text": "19",
+          "correct": true,
+          "why": "آفرین! موقع نوشتن، آدرس b روی کاغذ بود."
+        },
+        {
+          "text": "99",
+          "why": "فقط یکیشون عوض شد."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "آدرس chai رو بنویس روی کاغذ.",
+      "code": "int chai = 7;\nint *p = ___chai;\ncout << *p;",
+      "choices": [
+        "*",
+        "&",
+        "-"
+      ],
+      "answer": [
+        "&"
+      ],
+      "output": "7"
+    },
+    {
+      "type": "fix",
+      "question": "می‌خوایم مقدار داخل کمد بشه 90، ولی 90 رو جای آدرس نوشتیم!",
+      "code": "int coffee = 80;\nint *p = &coffee;\np = 90;\ncout << coffee;",
+      "solution": "int coffee = 80;\nint *p = &coffee;\n*p = 90;\ncout << coffee;",
+      "hints": [
+        "p خود کاغذه، نه کمد.",
+        "برای رفتن سر آدرس بنویس *p"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "90"
+        },
+        {
+          "type": "source",
+          "matches": "\\*\\s*p\\s*=\\s*90",
+          "message": "با *p مقدار رو عوض کن."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "فقط با استفاده از p (بدون دست زدن به اسم pool) 10 تا به قلک اضافه کن و بعد pool رو چاپ کن.",
+      "starter": "int pool;\ncin >> pool;\nint *p = &pool;\n\n// از اینجا بنویس\n",
+      "solution": "int pool;\ncin >> pool;\nint *p = &pool;\n\n*p = *p + 10;\ncout << pool;",
+      "hints": [
+        "*p یعنی خود قلک.",
+        "*p = *p + 10;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "60"
+        },
+        {
+          "type": "output",
+          "stdin": "0",
+          "equals": "10"
+        },
+        {
+          "type": "source",
+          "matches": "\\*\\s*p\\s*(=|\\+=)",
+          "message": "با *p عوضش کن."
+        }
+      ],
+      "stdin": "50"
+    }
+  ],
+  "recap": "& آدرس رو می‌ده، * می‌ره سر آدرس."
+}

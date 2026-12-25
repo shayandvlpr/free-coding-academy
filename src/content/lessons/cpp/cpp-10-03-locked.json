@@ -1,0 +1,132 @@
+{
+  "id": "cpp-10-03-locked",
+  "track": "cpp",
+  "title": "راز خط‌های قفل‌شده",
+  "minutes": 5,
+  "frame": {
+    "before": "",
+    "after": ""
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "یادته گفتم «فعلاً کاری به این نداشته باش»؟ وقتشه! #include جعبه‌ابزار میاره و iostream ابزار چاپ و ورودیه. using یعنی لازم نیست هر بار بگی std. و main همون تابعیه که همه‌چی ازش شروع می‌شه.",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Hala fahmidam!\";\n    return 0;\n}",
+      "output": "Hala fahmidam!",
+      "try": "متن رو عوض کن. این بار کل برنامه مال خودته!",
+      "scene": [
+        {
+          "line": 1,
+          "say": "جعبه‌ابزار چاپ و ورودی رو آوردم.",
+          "show": {
+            "kind": "machine",
+            "name": "iostream",
+            "at": "idle"
+          }
+        },
+        {
+          "line": 2,
+          "say": "cout مال خونواده‌ی std ـه. با این خط، دیگه فامیلیش رو نمی‌گم.",
+          "show": {
+            "kind": "machine",
+            "name": "std",
+            "at": "idle"
+          }
+        },
+        {
+          "line": 4,
+          "say": "برنامه از این‌جا شروع می‌شه: main",
+          "show": {
+            "kind": "machine",
+            "name": "main",
+            "at": "idle"
+          }
+        },
+        {
+          "line": 5,
+          "say": "کار اصلی.",
+          "print": "Hala fahmidam!",
+          "show": {
+            "kind": "machine",
+            "name": "main",
+            "at": "work"
+          }
+        },
+        {
+          "line": 6,
+          "say": "0 یعنی «همه‌چی خوب پیش رفت». دستگاه خاموش.",
+          "show": {
+            "kind": "machine",
+            "name": "main",
+            "at": "out",
+            "output": "0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این بار using نداریم، ولی خودمون فامیلیش رو گفتیم.",
+      "code": "#include <iostream>\n\nint main() {\n    std::cout << \"Chai\";\n}",
+      "options": [
+        {
+          "text": "std::Chai",
+          "why": "std:: جزو متن نیست."
+        },
+        {
+          "text": "Chai",
+          "correct": true,
+          "why": "آفرین! std::cout همون cout ـه با اسم کامل."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "برنامه از کدوم تابع شروع می‌شه؟",
+      "code": "#include <iostream>\nusing namespace std;\n\nint ___() {\n    cout << \"Baz shod\";\n}",
+      "choices": [
+        "start",
+        "main",
+        "cafe"
+      ],
+      "answer": [
+        "main"
+      ],
+      "output": "Baz shod"
+    },
+    {
+      "type": "fix",
+      "question": "کامپیوتر cout رو نمی‌شناسه! یه خط از بالای برنامه افتاده.",
+      "code": "#include <iostream>\n\nint main() {\n    cout << \"Salam\";\n}",
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Salam\";\n}",
+      "hints": [
+        "خط دوم همیشگی کجاست؟",
+        "using namespace std;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Salam"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "بدون هیچ قاب آماده‌ای، یه برنامه‌ی کامل بنویس که Cafe baz ast چاپ کنه.",
+      "starter": "// این بار همه‌ش با خودته!\n",
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Cafe baz ast\";\n}",
+      "hints": [
+        "دو خط بالا: #include <iostream> و using namespace std;",
+        "بعد int main() { ... }",
+        "داخلش cout << \"Cafe baz ast\";"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Cafe baz ast"
+        }
+      ]
+    }
+  ],
+  "recap": "include ابزار میاره، using فامیلی رو حذف می‌کنه، main شروع برنامه‌ست."
+}

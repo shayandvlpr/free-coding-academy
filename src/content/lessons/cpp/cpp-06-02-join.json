@@ -1,0 +1,176 @@
+{
+  "id": "cpp-06-02-join",
+  "track": "cpp",
+  "title": "چسب: ساختن پیام",
+  "minutes": 4,
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "می‌خوای برای هر مشتری یه پیام بسازی. با + متن‌ها به هم می‌چسبن. با += هم یه تیکه به ته متن اضافه می‌کنی. عددها رو اول باید با to_string تبدیل به متن کنی.",
+      "code": "string esm = \"Sara\";\nstring msg = \"Salam \" + esm;\nmsg += \"! Miz \";\nmsg += to_string(4);\ncout << msg;",
+      "output": "Salam Sara! Miz 4",
+      "try": "اسم و شماره‌ی میز رو عوض کن.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "اسم مشتری",
+          "boxes": [
+            {
+              "name": "esm",
+              "value": "Sara",
+              "icon": "text"
+            }
+          ]
+        },
+        {
+          "line": 2,
+          "say": "دو تا متن رو چسبوندم.",
+          "boxes": [
+            {
+              "name": "esm",
+              "value": "Sara",
+              "icon": "text"
+            },
+            {
+              "name": "msg",
+              "value": "Salam Sara",
+              "icon": "text"
+            }
+          ]
+        },
+        {
+          "line": 3,
+          "say": "یه تیکه دیگه به تهش.",
+          "boxes": [
+            {
+              "name": "esm",
+              "value": "Sara",
+              "icon": "text"
+            },
+            {
+              "name": "msg",
+              "value": "Salam Sara! Miz ",
+              "icon": "text"
+            }
+          ]
+        },
+        {
+          "line": 4,
+          "say": "عدد 4 رو متن کردم و چسبوندم.",
+          "boxes": [
+            {
+              "name": "esm",
+              "value": "Sara",
+              "icon": "text"
+            },
+            {
+              "name": "msg",
+              "value": "Salam Sara! Miz 4",
+              "icon": "text"
+            }
+          ]
+        },
+        {
+          "line": 5,
+          "say": "پیام آماده‌ست.",
+          "boxes": [
+            {
+              "name": "msg",
+              "value": "Salam Sara! Miz 4",
+              "icon": "text"
+            }
+          ],
+          "print": "Salam Sara! Miz 4"
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "حواست باشه: این‌ها متنن، نه عدد!",
+      "code": "string a = \"2\";\nstring b = \"3\";\ncout << a + b;",
+      "options": [
+        {
+          "text": "5",
+          "why": "بین \" \" هستن، پس متنن و جمع ریاضی نمی‌شن."
+        },
+        {
+          "text": "23",
+          "correct": true,
+          "why": "آفرین! متن‌ها به هم می‌چسبن."
+        },
+        {
+          "text": "2+3",
+          "why": "+ خودش چاپ نمی‌شه."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "یه تیکه به ته متن اضافه کن.",
+      "code": "string s = \"Cafe\";\ns ___ \" Fenjan\";\ncout << s;",
+      "choices": [
+        "==",
+        "+",
+        "+="
+      ],
+      "answer": [
+        "+="
+      ],
+      "output": "Cafe Fenjan"
+    },
+    {
+      "type": "fix",
+      "question": "به‌جای مبلغ، چرت‌وپرت چاپ می‌شه! عدد رو نمی‌شه همین‌جوری به متن چسبوند.",
+      "code": "string msg = \"Mablagh: \" + 5;\ncout << msg;",
+      "solution": "string msg = \"Mablagh: \" + to_string(5);\ncout << msg;",
+      "hints": [
+        "5 یه عدده، نه متن.",
+        "بنویس to_string(5)"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Mablagh: 5"
+        },
+        {
+          "type": "source",
+          "matches": "to_string",
+          "message": "عدد رو با to_string متن کن."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "اسم و مبلغ رو بگیر. متنی به اسم msg بساز مثل Sara: 80000 T و چاپش کن.",
+      "starter": "string esm;\nint price;\ncin >> esm >> price;\n\n// از اینجا بنویس\n",
+      "solution": "string esm;\nint price;\ncin >> esm >> price;\n\nstring msg = esm + \": \" + to_string(price) + \" T\";\ncout << msg;",
+      "hints": [
+        "چهار تا تیکه داری: اسم، \": \"، مبلغ، \" T\"",
+        "مبلغ رو با to_string(price) متن کن.",
+        "string msg = esm + \": \" + to_string(price) + \" T\";"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Sara: 80000 T"
+        },
+        {
+          "type": "output",
+          "stdin": "Reza 50000",
+          "equals": "Reza: 50000 T"
+        },
+        {
+          "type": "source",
+          "matches": "string\\s+msg",
+          "message": "اول متن رو توی string msg بساز."
+        }
+      ],
+      "stdin": "Sara 80000"
+    }
+  ],
+  "recap": "+ متن‌ها رو می‌چسبونه. عدد اول باید to_string بشه."
+}

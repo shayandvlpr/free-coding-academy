@@ -1,0 +1,145 @@
+{
+  "id": "cpp-11-04-final",
+  "track": "cpp",
+  "title": "صندوق ۳: افتتاحیه!",
+  "minutes": 5,
+  "frame": {
+    "before": "#include <iostream>\n#include <vector>\nusing namespace std;\n",
+    "after": ""
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "رسیدیم به آخرش! تیکه‌ها آماده‌ن: قیمت، سفارش، تخفیف. فقط فیش مونده. ببین چطور fish از takhfif کمک می‌گیره. هر چیزی که این‌جا می‌بینی رو خودت بلدی.",
+      "code": "int takhfif(int total) {\n    if (total >= 300) return total - 30;\n    return total;\n}\n\nvoid fish(string esm, int total) {\n    cout << \"== Fenjan ==\" << endl;\n    cout << esm << \": \" << takhfif(total);\n}\n\nint main() {\n    fish(\"Sara\", 330);\n}",
+      "output": "== Fenjan ==\nSara: 300",
+      "try": "اسم خودت رو بذار روی فیش!",
+      "scene": [
+        {
+          "line": 12,
+          "say": "فیش Sara، با 330 تومن خرید.",
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main",
+              "fish(\"Sara\", 330)"
+            ]
+          }
+        },
+        {
+          "line": 7,
+          "say": "سربرگ فیش.",
+          "print": "== Fenjan ==\n",
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main",
+              "fish(\"Sara\", 330)"
+            ]
+          }
+        },
+        {
+          "line": 8,
+          "say": "مبلغ رو می‌سپرم به takhfif",
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main",
+              "fish(\"Sara\", 330)",
+              "takhfif(330)"
+            ]
+          }
+        },
+        {
+          "line": 2,
+          "say": "بالای 300 ـه، پس 300 می‌شه.",
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main",
+              "fish(\"Sara\", 330)",
+              "takhfif = 300"
+            ],
+            "back": true
+          }
+        },
+        {
+          "line": 8,
+          "say": "فیش آماده‌ست!",
+          "print": "Sara: 300",
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main",
+              "fish(\"Sara\", 330)"
+            ],
+            "back": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "مبلغ این بار کمتره.",
+      "code": "int takhfif(int total) {\n    if (total >= 300) return total - 30;\n    return total;\n}\n\nint main() {\n    cout << takhfif(290) << \" \" << takhfif(310);\n}",
+      "options": [
+        {
+          "text": "260 280",
+          "why": "290 به 300 نرسیده."
+        },
+        {
+          "text": "290 280",
+          "correct": true,
+          "why": "آفرین! فقط دومی تخفیف گرفت."
+        },
+        {
+          "text": "290 310",
+          "why": "310 از 300 بیشتره."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "فیش باید مبلغ با تخفیف رو نشون بده.",
+      "code": "int takhfif(int total) {\n    if (total >= 300) return total - 30;\n    return total;\n}\n\nint main() {\n    int total = 400;\n    cout << \"Jam: \" << ___;\n}",
+      "choices": [
+        "total",
+        "takhfif(total)",
+        "takhfif"
+      ],
+      "answer": [
+        "takhfif(total)"
+      ],
+      "output": "Jam: 370"
+    },
+    {
+      "type": "write",
+      "question": "پروژه‌ی آخر: صندوق کامل! اسم مشتری و بعد کدها میان، تا 0. فیش رو این شکلی چاپ کن: Sara: 370 (با تخفیف).",
+      "starter": "vector<int> price = {80, 50, 120};\n\nint takhfif(int total) {\n    if (total >= 300) return total - 30;\n    return total;\n}\n\nint main() {\n    string esm;\n    cin >> esm;\n    int total = 0;\n    int code;\n\n    // از اینجا بنویس\n}",
+      "solution": "vector<int> price = {80, 50, 120};\n\nint takhfif(int total) {\n    if (total >= 300) return total - 30;\n    return total;\n}\n\nint main() {\n    string esm;\n    cin >> esm;\n    int total = 0;\n    int code;\n\n    cin >> code;\n    while (code != 0) {\n        total += price[code - 1];\n        cin >> code;\n    }\n    cout << esm << \": \" << takhfif(total);\n}",
+      "hints": [
+        "مثل درس قبل: cin، بعد while (code != 0)",
+        "هر دور: total += price[code - 1]; و دوباره cin >> code;",
+        "آخرش: cout << esm << \": \" << takhfif(total);"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Sara: 370"
+        },
+        {
+          "type": "output",
+          "stdin": "Reza 2 0",
+          "equals": "Reza: 50"
+        },
+        {
+          "type": "output",
+          "stdin": "Mina 0",
+          "equals": "Mina: 0"
+        }
+      ],
+      "stdin": "Sara 1 1 3 3 0"
+    }
+  ],
+  "recap": "متغیر، شرط، حلقه، لیست، تابع، فیش. تو الان یه برنامه‌ی واقعی نوشتی!"
+}

@@ -1,0 +1,226 @@
+{
+  "id": "cpp-09-01-search",
+  "track": "cpp",
+  "title": "الگوریتم: دونه‌دونه بگرد",
+  "minutes": 5,
+  "frame": {
+    "before": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "الگوریتم اسم گنده‌ایه، ولی یعنی «دستور پخت»: قدم‌به‌قدم تا جواب. این اولیشه: Sara کجای صفه؟ از اول یکی‌یکی نگاه می‌کنی. -1 هم یعنی «هنوز پیداش نکردم».",
+      "code": "vector<string> saf = {\"Ali\", \"Sara\", \"Reza\"};\nint kojast = -1;\nfor (int i = 0; i < saf.size(); i++) {\n    if (saf[i] == \"Sara\") kojast = i;\n}\ncout << kojast;",
+      "output": "1",
+      "try": "دنبال \"Mina\" بگرد. جواب چی می‌شه؟",
+      "scene": [
+        {
+          "line": 2,
+          "say": "هنوز پیداش نکردم.",
+          "boxes": [
+            {
+              "name": "kojast",
+              "value": "-1",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "Ali",
+              "Sara",
+              "Reza"
+            ],
+            "icon": "person"
+          }
+        },
+        {
+          "line": 4,
+          "say": "خونه‌ی 0: Ali. نه.",
+          "boxes": [
+            {
+              "name": "kojast",
+              "value": "-1",
+              "icon": "count"
+            },
+            {
+              "name": "i",
+              "value": "0",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "Ali",
+              "Sara",
+              "Reza"
+            ],
+            "at": 0,
+            "icon": "person"
+          }
+        },
+        {
+          "line": 4,
+          "say": "خونه‌ی 1: خودشه! یادداشت کردم.",
+          "boxes": [
+            {
+              "name": "kojast",
+              "value": "1",
+              "icon": "count"
+            },
+            {
+              "name": "i",
+              "value": "1",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "Ali",
+              "Sara",
+              "Reza"
+            ],
+            "at": 1,
+            "icon": "person"
+          }
+        },
+        {
+          "line": 4,
+          "say": "خونه‌ی 2: Reza. نه.",
+          "boxes": [
+            {
+              "name": "kojast",
+              "value": "1",
+              "icon": "count"
+            },
+            {
+              "name": "i",
+              "value": "2",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "Ali",
+              "Sara",
+              "Reza"
+            ],
+            "at": 2,
+            "icon": "person"
+          }
+        },
+        {
+          "line": 6,
+          "say": "Sara توی خونه‌ی 1 ـه.",
+          "boxes": [
+            {
+              "name": "kojast",
+              "value": "1",
+              "icon": "count"
+            }
+          ],
+          "print": "1",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "Ali",
+              "Sara",
+              "Reza"
+            ],
+            "at": 1,
+            "icon": "person"
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "Mina توی صف نیست.",
+      "code": "vector<string> saf = {\"Ali\", \"Sara\"};\nint kojast = -1;\nfor (int i = 0; i < saf.size(); i++) {\n    if (saf[i] == \"Mina\") kojast = i;\n}\ncout << kojast;",
+      "options": [
+        {
+          "text": "0",
+          "why": "0 یعنی اولین خونه. Ali اونجاست!"
+        },
+        {
+          "text": "-1",
+          "correct": true,
+          "why": "آفرین! هیچ‌وقت عوض نشد، یعنی پیدا نشد."
+        },
+        {
+          "text": "2",
+          "why": "2 تعداد آدم‌هاست."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "وقتی پیداش کردی، چی رو یادداشت می‌کنی؟",
+      "code": "vector<int> miz = {4, 6, 9};\nint kojast = -1;\nfor (int i = 0; i < miz.size(); i++) {\n    if (miz[i] == 9) kojast = ___;\n}\ncout << kojast;",
+      "choices": [
+        "9",
+        "i",
+        "0"
+      ],
+      "answer": [
+        "i"
+      ],
+      "output": "2",
+      "why": "شماره‌ی خونه رو می‌خوایم، نه خود مقدار."
+    },
+    {
+      "type": "fix",
+      "question": "Sara توی صفه، ولی می‌گه -1! یکی یادداشت رو پاک می‌کنه.",
+      "code": "vector<string> saf = {\"Ali\", \"Sara\", \"Reza\"};\nint kojast = -1;\nfor (int i = 0; i < saf.size(); i++) {\n    if (saf[i] == \"Sara\") kojast = i;\n    else kojast = -1;\n}\ncout << kojast;",
+      "solution": "vector<string> saf = {\"Ali\", \"Sara\", \"Reza\"};\nint kojast = -1;\nfor (int i = 0; i < saf.size(); i++) {\n    if (saf[i] == \"Sara\") kojast = i;\n}\ncout << kojast;",
+      "hints": [
+        "نوبت Reza که می‌شه، چه بلایی سر جواب میاد؟",
+        "خط else رو پاک کن."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "1"
+        },
+        {
+          "type": "source",
+          "matches": "for\\s*\\(",
+          "message": "بذار خودش بگرده و پیدا کنه."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "مشتری اسم یه خوراکی رو می‌گه. اگه توی منو بود Darim، وگرنه Nadarim چاپ کن.",
+      "starter": "vector<string> menu = {\"Qahve\", \"Chai\", \"Cake\"};\nstring x;\ncin >> x;\n\n// از اینجا بنویس\n",
+      "solution": "vector<string> menu = {\"Qahve\", \"Chai\", \"Cake\"};\nstring x;\ncin >> x;\n\nbool hast = false;\nfor (string m : menu) {\n    if (m == x) hast = true;\n}\nif (hast) cout << \"Darim\";\nelse cout << \"Nadarim\";",
+      "hints": [
+        "یه کلید: bool hast = false;",
+        "توی حلقه، اگه m == x بود، کلید رو روشن کن.",
+        "بیرون حلقه، از روی hast چاپ کن."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Darim"
+        },
+        {
+          "type": "output",
+          "stdin": "Pitza",
+          "equals": "Nadarim"
+        },
+        {
+          "type": "output",
+          "stdin": "Qahve",
+          "equals": "Darim"
+        }
+      ],
+      "stdin": "Cake"
+    }
+  ],
+  "recap": "الگوریتم یعنی دستور پخت. اولیش: از اول تا آخر، یکی‌یکی بگرد."
+}

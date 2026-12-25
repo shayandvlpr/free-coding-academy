@@ -1,0 +1,139 @@
+{
+  "id": "cpp-06-05-getline",
+  "track": "cpp",
+  "title": "getline: کل خط رو بگیر",
+  "minutes": 4,
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "اسم مشتری Sara Ahmadi ـه، ولی cin تا به فاصله می‌رسه، وایمیسته و فقط Sara رو برمی‌داره! getline کل خط رو یک‌جا می‌گیره، با همه‌ی فاصله‌هاش.",
+      "code": "string esm;\ngetline(cin, esm);\ncout << \"Salam \" << esm;",
+      "output": "Salam Sara Ahmadi",
+      "try": "اسم رو توی ورودی عوض کن و اجرا کن.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "یه ظرف خالی برای اسم.",
+          "boxes": [
+            {
+              "name": "esm",
+              "value": "-",
+              "icon": "text"
+            }
+          ]
+        },
+        {
+          "line": 2,
+          "say": "کل خط رو گرفتم، با فاصله‌ش.",
+          "boxes": [
+            {
+              "name": "esm",
+              "value": "Sara Ahmadi",
+              "icon": "text"
+            }
+          ],
+          "ask": "Sara Ahmadi"
+        },
+        {
+          "line": 3,
+          "say": "چاپ!",
+          "boxes": [
+            {
+              "name": "esm",
+              "value": "Sara Ahmadi",
+              "icon": "text"
+            }
+          ],
+          "print": "Salam Sara Ahmadi"
+        }
+      ],
+      "stdin": "Sara Ahmadi"
+    },
+    {
+      "type": "predict",
+      "question": "مشتری نوشته: Kooki shokolati",
+      "code": "string s;\ncin >> s;\ncout << s;",
+      "options": [
+        {
+          "text": "Kooki shokolati",
+          "why": "cin سر فاصله می‌ایسته."
+        },
+        {
+          "text": "Kooki",
+          "correct": true,
+          "why": "آفرین! فقط کلمه‌ی اول."
+        },
+        {
+          "text": "shokolati",
+          "why": "از اول شروع می‌کنه، نه آخر."
+        }
+      ],
+      "stdin": "Kooki shokolati"
+    },
+    {
+      "type": "fill",
+      "question": "مشتری نوشته Chai sabz. کل خط رو بگیر.",
+      "code": "string s;\n___(cin, s);\ncout << s;",
+      "choices": [
+        "cout",
+        "getline",
+        "string"
+      ],
+      "answer": [
+        "getline"
+      ],
+      "output": "Chai sabz",
+      "stdin": "Chai sabz"
+    },
+    {
+      "type": "fix",
+      "question": "پیک گم شده! از آدرس فقط Kuche مونده.",
+      "code": "string adres;\ncin >> adres;\ncout << \"Ersal be: \" << adres;",
+      "solution": "string adres;\ngetline(cin, adres);\ncout << \"Ersal be: \" << adres;",
+      "hints": [
+        "آدرس فاصله داره.",
+        "به‌جای cin >> adres; بنویس getline(cin, adres);"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Ersal be: Kuche 3"
+        },
+        {
+          "type": "output",
+          "stdin": "Meydan 7 gharbi",
+          "equals": "Ersal be: Meydan 7 gharbi"
+        }
+      ],
+      "stdin": "Kuche 3"
+    },
+    {
+      "type": "write",
+      "question": "پروژه‌ی مرحله: پیام مشتری رو کامل بگیر. خط اول خودش رو چاپ کن و خط دوم تعداد فاصله‌هاش رو.",
+      "starter": "string msg;\n\n// از اینجا بنویس\n",
+      "solution": "string msg;\n\ngetline(cin, msg);\ncout << msg << endl;\nint n = 0;\nfor (char c : msg) {\n    if (c == ' ') n++;\n}\ncout << n;",
+      "hints": [
+        "اول getline(cin, msg);",
+        "برای شمردن، حرف‌به‌حرف برو جلو.",
+        "فاصله هم یه حرفه: ' '"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Yek chai lotfan\n2"
+        },
+        {
+          "type": "output",
+          "stdin": "Salam",
+          "equals": "Salam\n0"
+        }
+      ],
+      "stdin": "Yek chai lotfan"
+    }
+  ],
+  "recap": "cin یه کلمه می‌گیره، getline کل خط."
+}

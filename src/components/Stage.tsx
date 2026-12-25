@@ -34,6 +34,7 @@ export function Shelf({ frame }: { frame?: SceneFrame }) {
 export function Chips({ frame }: { frame?: SceneFrame }) {
   return (
     <div dir="ltr" className="flex min-h-12 flex-wrap items-center justify-center gap-2 px-3 pb-3">
+      {frame?.ask && <span key={frame.ask} className="a-pop inline-flex h-9 items-center gap-1.5 rounded-xl bg-raised px-2.5 font-mono text-sm font-bold"><Thing name="person" className="size-6" />{frame.ask}</span>}
       {frame?.boxes?.map((box) => (
         <span key={box.name} className="a-pop inline-flex h-9 items-center overflow-hidden rounded-xl bg-raised font-mono text-sm font-bold">
           <span className="grid h-full place-items-center bg-crema px-2 text-[#2b1500]">{box.name}</span>

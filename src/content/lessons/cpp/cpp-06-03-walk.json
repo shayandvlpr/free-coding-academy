@@ -1,0 +1,281 @@
+{
+  "id": "cpp-06-03-walk",
+  "track": "cpp",
+  "title": "حرف‌به‌حرف: بشمار",
+  "minutes": 4,
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "چون متن لیسته، با همون حلقه‌ی لیست می‌شه حرف‌به‌حرف روش راه رفت. این‌جا می‌شمریم چند تا a توی متن هست. هر حرف از نوع char ـه، یعنی «یه حرف».",
+      "code": "string s = \"salad\";\nint n = 0;\nfor (char c : s) {\n    if (c == 'a') n++;\n}\ncout << n;",
+      "output": "2",
+      "try": "متن رو بکن \"ananas\".",
+      "scene": [
+        {
+          "line": 2,
+          "say": "شمارنده رو صفر کردم.",
+          "boxes": [
+            {
+              "name": "n",
+              "value": "0",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "s",
+              "a",
+              "l",
+              "a",
+              "d"
+            ]
+          }
+        },
+        {
+          "line": 4,
+          "say": "s؟ نه.",
+          "boxes": [
+            {
+              "name": "n",
+              "value": "0",
+              "icon": "count"
+            },
+            {
+              "name": "c",
+              "value": "s",
+              "icon": "text"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "s",
+              "a",
+              "l",
+              "a",
+              "d"
+            ],
+            "at": 0
+          }
+        },
+        {
+          "line": 4,
+          "say": "a! یکی.",
+          "boxes": [
+            {
+              "name": "n",
+              "value": "1",
+              "icon": "count"
+            },
+            {
+              "name": "c",
+              "value": "a",
+              "icon": "text"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "s",
+              "a",
+              "l",
+              "a",
+              "d"
+            ],
+            "at": 1
+          }
+        },
+        {
+          "line": 4,
+          "say": "l؟ نه.",
+          "boxes": [
+            {
+              "name": "n",
+              "value": "1",
+              "icon": "count"
+            },
+            {
+              "name": "c",
+              "value": "l",
+              "icon": "text"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "s",
+              "a",
+              "l",
+              "a",
+              "d"
+            ],
+            "at": 2
+          }
+        },
+        {
+          "line": 4,
+          "say": "یه a دیگه! شد دو تا.",
+          "boxes": [
+            {
+              "name": "n",
+              "value": "2",
+              "icon": "count"
+            },
+            {
+              "name": "c",
+              "value": "a",
+              "icon": "text"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "s",
+              "a",
+              "l",
+              "a",
+              "d"
+            ],
+            "at": 3
+          }
+        },
+        {
+          "line": 4,
+          "say": "d؟ نه.",
+          "boxes": [
+            {
+              "name": "n",
+              "value": "2",
+              "icon": "count"
+            },
+            {
+              "name": "c",
+              "value": "d",
+              "icon": "text"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "s",
+              "a",
+              "l",
+              "a",
+              "d"
+            ],
+            "at": 4
+          }
+        },
+        {
+          "line": 6,
+          "say": "تموم شد.",
+          "boxes": [
+            {
+              "name": "n",
+              "value": "2",
+              "icon": "count"
+            }
+          ],
+          "print": "2",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "s",
+              "a",
+              "l",
+              "a",
+              "d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این کد چی چاپ می‌کنه؟",
+      "code": "string s = \"cafe\";\nfor (char c : s) {\n    cout << c << \"-\";\n}",
+      "options": [
+        {
+          "text": "cafe-",
+          "why": "خط تیره داخل حلقه‌ست، بعد از هر حرف میاد."
+        },
+        {
+          "text": "c-a-f-e",
+          "why": "بعد از e هم یه خط تیره چاپ می‌شه."
+        },
+        {
+          "text": "c-a-f-e-",
+          "correct": true,
+          "why": "آفرین! هر دور: یه حرف و یه خط تیره."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "question": "متن رو برعکس کن! راز: هر حرف رو می‌چسبونیم به اول نتیجه.",
+      "lines": [
+        "string s = \"iahc\";\nstring r = \"\";",
+        "for (char c : s) {",
+        "    r = c + r;\n}",
+        "cout << r;"
+      ],
+      "output": "chai",
+      "why": "c + r یعنی حرف تازه بره جلو."
+    },
+    {
+      "type": "fix",
+      "question": "ananas سه تا a داره ولی می‌گه 6!",
+      "code": "string s = \"ananas\";\nint n = 0;\nfor (char c : s) {\n    if (c = 'a') n++;\n}\ncout << n;",
+      "solution": "string s = \"ananas\";\nint n = 0;\nfor (char c : s) {\n    if (c == 'a') n++;\n}\ncout << n;",
+      "hints": [
+        "= می‌ریزه، نمی‌پرسه! همه‌ی حرف‌ها شدن a.",
+        "= رو بکن =="
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "3"
+        },
+        {
+          "type": "source",
+          "matches": "==",
+          "message": "با == بپرس."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "شماره‌ی مشتری رو به شکل متن بگیر و بگو چند تا 0 توشه.",
+      "starter": "string tel;\ncin >> tel;\n\n// از اینجا بنویس\n",
+      "solution": "string tel;\ncin >> tel;\n\nint n = 0;\nfor (char c : tel) {\n    if (c == '0') n++;\n}\ncout << n;",
+      "hints": [
+        "یه شمارنده: int n = 0;",
+        "for (char c : tel) و داخلش if",
+        "رقم هم این‌جا یه حرفه: '0'"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "5"
+        },
+        {
+          "type": "output",
+          "stdin": "123",
+          "equals": "0"
+        },
+        {
+          "type": "output",
+          "stdin": "100",
+          "equals": "2"
+        }
+      ],
+      "stdin": "09120000"
+    }
+  ],
+  "recap": "for (char c : s) یعنی حرف‌به‌حرف برو جلو."
+}

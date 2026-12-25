@@ -1,0 +1,281 @@
+{
+  "id": "cpp-07-02-all",
+  "track": "cpp",
+  "title": "گشتن کل جدول",
+  "minutes": 5,
+  "frame": {
+    "before": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "الان چند نفر توی سالنن؟ باید سر همه‌ی میزها بری. حلقه‌ی بیرونی ردیف‌به‌ردیف می‌ره و حلقه‌ی داخلی میزهای همون ردیف رو. راستی total += x یعنی همون total = total + x.",
+      "code": "vector<vector<int>> miz = {{1, 2}, {3, 4}};\nint total = 0;\nfor (vector<int> row : miz) {\n    for (int x : row) {\n        total += x;\n    }\n}\ncout << total;",
+      "output": "10",
+      "try": "یه ردیف {5, 5} به جدول اضافه کن.",
+      "scene": [
+        {
+          "line": 2,
+          "say": "قلک خالی.",
+          "boxes": [
+            {
+              "name": "total",
+              "value": "0",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "grid",
+            "rows": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "3",
+                "4"
+              ]
+            ]
+          }
+        },
+        {
+          "line": 5,
+          "say": "ردیف 0، میز اول.",
+          "boxes": [
+            {
+              "name": "total",
+              "value": "1",
+              "icon": "count"
+            },
+            {
+              "name": "x",
+              "value": "1",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "grid",
+            "rows": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "3",
+                "4"
+              ]
+            ],
+            "at": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "line": 5,
+          "say": "ردیف 0، میز دوم.",
+          "boxes": [
+            {
+              "name": "total",
+              "value": "3",
+              "icon": "count"
+            },
+            {
+              "name": "x",
+              "value": "2",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "grid",
+            "rows": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "3",
+                "4"
+              ]
+            ],
+            "at": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "line": 5,
+          "say": "رفتم ردیف بعد.",
+          "boxes": [
+            {
+              "name": "total",
+              "value": "6",
+              "icon": "count"
+            },
+            {
+              "name": "x",
+              "value": "3",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "grid",
+            "rows": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "3",
+                "4"
+              ]
+            ],
+            "at": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "line": 5,
+          "say": "آخرین میز.",
+          "boxes": [
+            {
+              "name": "total",
+              "value": "10",
+              "icon": "count"
+            },
+            {
+              "name": "x",
+              "value": "4",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "grid",
+            "rows": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "3",
+                "4"
+              ]
+            ],
+            "at": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "line": 8,
+          "say": "10 نفر توی سالنن.",
+          "boxes": [
+            {
+              "name": "total",
+              "value": "10",
+              "icon": "count"
+            }
+          ],
+          "print": "10",
+          "show": {
+            "kind": "grid",
+            "rows": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "3",
+                "4"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "چند تا میز خالیه؟",
+      "code": "vector<vector<int>> miz = {{0, 1}, {1, 1}};\nint n = 0;\nfor (vector<int> row : miz) {\n    for (int x : row) {\n        if (x == 0) n++;\n    }\n}\ncout << n;",
+      "options": [
+        {
+          "text": "3",
+          "why": "این تعداد میزهای پره."
+        },
+        {
+          "text": "1",
+          "correct": true,
+          "why": "آفرین! فقط یه 0 داریم."
+        },
+        {
+          "text": "0",
+          "why": "n تعداد صفرهاست، نه خود صفر."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "حلقه‌ی داخلی روی چی راه می‌ره؟",
+      "code": "vector<vector<int>> miz = {{1, 2}, {3, 4}};\nfor (vector<int> row : miz) {\n    for (int x : ___) {\n        cout << x;\n    }\n}",
+      "choices": [
+        "miz",
+        "row"
+      ],
+      "answer": [
+        "row"
+      ],
+      "output": "1234",
+      "why": "بیرونی یه ردیف می‌ده دستت، داخلی روی همون راه می‌ره."
+    },
+    {
+      "type": "fix",
+      "question": "نقشه‌ی سالن باید 2 خط باشه، ولی همه توی یه خطن.",
+      "code": "vector<vector<int>> miz = {{1, 2}, {3, 4}};\nfor (vector<int> row : miz) {\n    for (int x : row) {\n        cout << x;\n    }\n}",
+      "solution": "vector<vector<int>> miz = {{1, 2}, {3, 4}};\nfor (vector<int> row : miz) {\n    for (int x : row) {\n        cout << x;\n    }\n    cout << endl;\n}",
+      "hints": [
+        "آخر هر ردیف باید بره خط بعد.",
+        "cout << endl; رو بعد از حلقه‌ی داخلی بذار."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "12\n34"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "4 تا میز داریم توی یه جدول 2 در 2. بگو چند تاشون پُره (بیشتر از 0 نفر).",
+      "starter": "int a, b, c, d;\ncin >> a >> b >> c >> d;\nvector<vector<int>> miz = {{a, b}, {c, d}};\n\n// از اینجا بنویس\n",
+      "solution": "int a, b, c, d;\ncin >> a >> b >> c >> d;\nvector<vector<int>> miz = {{a, b}, {c, d}};\n\nint n = 0;\nfor (vector<int> row : miz) {\n    for (int x : row) {\n        if (x > 0) n++;\n    }\n}\ncout << n;",
+      "hints": [
+        "یه شمارنده و دو تا حلقه.",
+        "for (vector<int> row : miz) و داخلش for (int x : row)",
+        "داخلی‌ترین: if (x > 0) n++;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "3"
+        },
+        {
+          "type": "output",
+          "stdin": "0 0 0 5",
+          "equals": "1"
+        },
+        {
+          "type": "output",
+          "stdin": "0 0 0 0",
+          "equals": "0"
+        }
+      ],
+      "stdin": "2 0 1 3"
+    }
+  ],
+  "recap": "حلقه‌ی بیرونی ردیف، حلقه‌ی داخلی خونه."
+}

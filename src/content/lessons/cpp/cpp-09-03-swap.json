@@ -1,0 +1,212 @@
+{
+  "id": "cpp-09-03-swap",
+  "track": "cpp",
+  "title": "جابه‌جایی: لیوان سوم",
+  "minutes": 4,
+  "frame": {
+    "before": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "یه لیوان چای داری، یه لیوان شربت. می‌خوای جاشون عوض بشه. مستقیم نمی‌شه، قاطی می‌شن! یه لیوان خالی سوم لازم داری. توی کد هم دقیقاً همینه.",
+      "code": "int a = 5;\nint b = 9;\nint t = a;\na = b;\nb = t;\ncout << a << \" \" << b;",
+      "output": "9 5",
+      "try": "خط سوم رو پاک کن و b = t رو بکن b = a. چی گم می‌شه؟",
+      "scene": [
+        {
+          "line": 2,
+          "say": "دو تا لیوان پر.",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "a",
+                "value": "5"
+              },
+              {
+                "name": "b",
+                "value": "9"
+              },
+              {
+                "name": "t",
+                "value": "-"
+              }
+            ]
+          }
+        },
+        {
+          "line": 3,
+          "say": "a رو ریختم توی لیوان سوم.",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "a",
+                "value": "5"
+              },
+              {
+                "name": "b",
+                "value": "9"
+              },
+              {
+                "name": "t",
+                "value": "5"
+              }
+            ],
+            "at": 2
+          }
+        },
+        {
+          "line": 4,
+          "say": "حالا a آزاده. b رو ریختم توش.",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "a",
+                "value": "9"
+              },
+              {
+                "name": "b",
+                "value": "9"
+              },
+              {
+                "name": "t",
+                "value": "5"
+              }
+            ],
+            "at": 0
+          }
+        },
+        {
+          "line": 5,
+          "say": "و از لیوان سوم توی b.",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "a",
+                "value": "9"
+              },
+              {
+                "name": "b",
+                "value": "5"
+              },
+              {
+                "name": "t",
+                "value": "5"
+              }
+            ],
+            "at": 1
+          }
+        },
+        {
+          "line": 6,
+          "say": "جاشون عوض شد!",
+          "print": "9 5",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "a",
+                "value": "9"
+              },
+              {
+                "name": "b",
+                "value": "5"
+              },
+              {
+                "name": "t",
+                "value": "5"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این بار لیوان سوم نداریم!",
+      "code": "int a = 1;\nint b = 2;\na = b;\nb = a;\ncout << a << b;",
+      "options": [
+        {
+          "text": "21",
+          "why": "مقدار a همون خط سوم از دست رفت."
+        },
+        {
+          "text": "22",
+          "correct": true,
+          "why": "آفرین! 1 برای همیشه گم شد."
+        },
+        {
+          "text": "12",
+          "why": "a عوض شد و 2 شد."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "question": "جاشون رو درست عوض کن.",
+      "lines": [
+        "int a = 1, b = 2;",
+        "int t = a;",
+        "a = b;",
+        "b = t;\ncout << a << b;"
+      ],
+      "output": "21",
+      "why": "اول a رو نجات بده، بعد روش بریز."
+    },
+    {
+      "type": "fix",
+      "question": "8 باید بره اول، ولی 3 گم می‌شه!",
+      "code": "vector<int> g = {3, 8};\nint t = g[0];\ng[0] = g[1];\ng[1] = g[0];\ncout << g[0] << \" \" << g[1];",
+      "solution": "vector<int> g = {3, 8};\nint t = g[0];\ng[0] = g[1];\ng[1] = t;\ncout << g[0] << \" \" << g[1];",
+      "hints": [
+        "3 توی لیوان سوم (t) منتظره!",
+        "خط چهارم: g[1] = t;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "8 3"
+        },
+        {
+          "type": "source",
+          "matches": "=\\s*t\\s*;|swap",
+          "message": "از t استفاده کن."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "دو تا عدد بگیر. اگه اولی بزرگ‌تر بود، جاشون رو عوض کن. بعد چاپ کن، کوچیک‌تر اول.",
+      "starter": "int a, b;\ncin >> a >> b;\n\n// از اینجا بنویس\n",
+      "solution": "int a, b;\ncin >> a >> b;\n\nif (a > b) {\n    int t = a;\n    a = b;\n    b = t;\n}\ncout << a << \" \" << b;",
+      "hints": [
+        "اول بپرس: if (a > b)",
+        "داخلش سه خط جابه‌جایی با لیوان سوم.",
+        "چاپ بیرون از if باشه."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "4 9"
+        },
+        {
+          "type": "output",
+          "stdin": "2 7",
+          "equals": "2 7"
+        },
+        {
+          "type": "output",
+          "stdin": "5 5",
+          "equals": "5 5"
+        }
+      ],
+      "stdin": "9 4"
+    }
+  ],
+  "recap": "برای جابه‌جایی، یه لیوان سوم لازم داری."
+}

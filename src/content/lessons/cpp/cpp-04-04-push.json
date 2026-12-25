@@ -1,0 +1,171 @@
+{
+  "id": "cpp-04-04-push",
+  "track": "cpp",
+  "title": "push_back: سفارش تازه رسید",
+  "minutes": 4,
+  "frame": {
+    "before": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "از اول نمی‌دونی امروز چند تا سفارش داری. پس با سینی خالی شروع می‌کنی و هر سفارش که اومد، ته سینی می‌ذاری. به این کار می‌گن push_back.",
+      "code": "vector<string> saf;\nsaf.push_back(\"Sara\");\nsaf.push_back(\"Reza\");\ncout << saf.size() << endl;\ncout << saf[1];",
+      "output": "2\nReza",
+      "try": "یه نفر دیگه هم به صف اضافه کن.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "یه صف خالی ساختم.",
+          "show": {
+            "kind": "tray",
+            "items": [],
+            "icon": "person"
+          }
+        },
+        {
+          "line": 2,
+          "say": "Sara اومد، رفت خونه‌ی 0.",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "Sara"
+            ],
+            "at": 0,
+            "icon": "person"
+          }
+        },
+        {
+          "line": 3,
+          "say": "Reza اومد، رفت ته صف: خونه‌ی 1.",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "Sara",
+              "Reza"
+            ],
+            "at": 1,
+            "icon": "person"
+          }
+        },
+        {
+          "line": 4,
+          "say": "چند نفرن؟ 2",
+          "print": "2\n",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "Sara",
+              "Reza"
+            ],
+            "icon": "person"
+          }
+        },
+        {
+          "line": 5,
+          "say": "خونه‌ی 1 کیه؟ Reza",
+          "print": "Reza",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "Sara",
+              "Reza"
+            ],
+            "at": 1,
+            "icon": "person"
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "pop_back() برعکسشه: آخری رو برمی‌داره.",
+      "code": "vector<int> sabad = {10, 20};\nsabad.push_back(30);\nsabad.pop_back();\nsabad.pop_back();\ncout << sabad.size();",
+      "options": [
+        {
+          "text": "3",
+          "why": "دو تا هم برداشتیم!"
+        },
+        {
+          "text": "1",
+          "correct": true,
+          "why": "آفرین! 2 تا بود، 1 اومد، 2 تا رفت."
+        },
+        {
+          "text": "0",
+          "why": "هنوز 10 توی سینیه."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "کیک رو بذار توی سبد.",
+      "code": "vector<string> sabad;\nsabad.___(\"Cake\");\ncout << sabad[0];",
+      "choices": [
+        "size",
+        "add",
+        "push_back"
+      ],
+      "answer": [
+        "push_back"
+      ],
+      "output": "Cake"
+    },
+    {
+      "type": "fix",
+      "question": "باید 2 تا سفارش داشته باشیم ولی می‌گه 1. سفارش دوم کجا رفت؟",
+      "code": "vector<int> sefaresh = {80000};\nsefaresh[1] = 50000;\ncout << sefaresh.size();",
+      "solution": "vector<int> sefaresh = {80000};\nsefaresh.push_back(50000);\ncout << sefaresh.size();",
+      "hints": [
+        "خونه‌ی 1 هنوز وجود نداره!",
+        "با push_back یه خونه‌ی جدید بساز."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "2"
+        },
+        {
+          "type": "source",
+          "matches": "push_back",
+          "message": "با push_back اضافه‌ش کن."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "قیمت‌ها یکی‌یکی میان تا 0. همه رو (به‌جز 0) بریز توی لیست sabad و آخرش تعدادشون رو چاپ کن.",
+      "starter": "vector<int> sabad;\nint x;\n\n// از اینجا بنویس\n",
+      "solution": "vector<int> sabad;\nint x;\n\nwhile (true) {\n    cin >> x;\n    if (x == 0) break;\n    sabad.push_back(x);\n}\ncout << sabad.size();",
+      "hints": [
+        "مثل جمع زدن تا 0 ـه: while (true) و break",
+        "به‌جای قلک: sabad.push_back(x);",
+        "بیرون حلقه: cout << sabad.size();"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "3"
+        },
+        {
+          "type": "output",
+          "stdin": "7 0",
+          "equals": "1"
+        },
+        {
+          "type": "output",
+          "stdin": "0",
+          "equals": "0"
+        },
+        {
+          "type": "source",
+          "matches": "push_back",
+          "message": "قیمت‌ها رو با push_back توی لیست بذار."
+        }
+      ],
+      "stdin": "50 80 120 0"
+    }
+  ],
+  "recap": "push_back یه خونه‌ی جدید ته لیست می‌سازه."
+}

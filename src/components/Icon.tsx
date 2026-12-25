@@ -16,6 +16,11 @@ const UI = {
   reset: <path d="M5 12a7 7 0 1 0 2.3-5.2M5 4v4h4" {...line} />,
   save: <path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" {...line} />,
   upload: <path d="M12 15V4m0 0L8 8m4-4l4 4M5 20h14" {...line} />,
+  user: <g {...line}><circle cx="12" cy="8" r="4" /><path d="M4.500 20a7.500 7 0 0 1 15 0" /></g>,
+  mail: <g {...line}><rect x="3.500" y="5.500" width="17" height="13" rx="3" /><path d="M4.500 8l7.500 5.500L19.500 8" /></g>,
+  star: <path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1.100 5.900-5.300-2.900-5.300 2.900 1.100-5.900L3.500 9.700l5.900-.8z" fill="currentColor" stroke="currentColor" strokeWidth="1.500" strokeLinejoin="round" />,
+  cards: <g {...line}><rect x="4" y="8" width="16" height="11" rx="2.500" /><path d="M6.500 5h11" /></g>,
+  cup: <g><path d="M17 10h1.500a2.700 2.700 0 0 1 0 5.400H16" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M5 8.500h12.500v5a6 6 0 0 1-6 6h-.5a6 6 0 0 1-6-6z" fill="currentColor" /><path d="M9 5.500c-1-1.200 1-1.800 0-3M13 5.500c-1-1.200 1-1.800 0-3" fill="none" stroke="currentColor" strokeWidth="1.700" strokeLinecap="round" /></g>,
   grip: <g fill="currentColor"><circle cx="9" cy="7" r="1.6" /><circle cx="15" cy="7" r="1.6" /><circle cx="9" cy="12" r="1.6" /><circle cx="15" cy="12" r="1.6" /><circle cx="9" cy="17" r="1.6" /><circle cx="15" cy="17" r="1.6" /></g>,
   bean: <g><ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(35 12 12)" fill="#a0592b" /><path d="M16.5 5.5c-1.5 4-7.500 7-8.500 13" fill="none" stroke="#5c2f12" strokeWidth="1.8" strokeLinecap="round" /></g>,
 } satisfies Record<string, ReactNode>;

@@ -1,0 +1,178 @@
+{
+  "id": "cpp-09-06-recursion",
+  "track": "cpp",
+  "title": "بازگشتی: جعبه توی جعبه",
+  "minutes": 5,
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n",
+    "after": ""
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "یه جعبه باز می‌کنی، توش یه جعبه‌ی کوچیک‌تره. تا آخر که کوکی پیدا می‌شه! تابعی که خودش رو با یه چیز کوچیک‌تر صدا بزنه می‌شه بازگشتی. فقط باید بدونه کِی بس کنه.",
+      "code": "void baz(int n) {\n    if (n == 0) {\n        cout << \"Kooki!\";\n        return;\n    }\n    cout << \"Jabe \" << n << endl;\n    baz(n - 1);\n}\n\nint main() {\n    baz(2);\n}",
+      "output": "Jabe 2\nJabe 1\nKooki!",
+      "try": "baz(2) رو بکن baz(5).",
+      "scene": [
+        {
+          "line": 11,
+          "say": "جعبه‌ی 2 رو باز کن.",
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main"
+            ]
+          }
+        },
+        {
+          "line": 6,
+          "say": "توش یه جعبه‌ی دیگه‌ست!",
+          "print": "Jabe 2\n",
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main",
+              "baz(2)"
+            ]
+          }
+        },
+        {
+          "line": 6,
+          "say": "اینم باز کردم. بازم یکی دیگه!",
+          "print": "Jabe 1\n",
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main",
+              "baz(2)",
+              "baz(1)"
+            ]
+          }
+        },
+        {
+          "line": 3,
+          "say": "n شد 0: کوکی! دیگه جعبه‌ای نیست.",
+          "print": "Kooki!",
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main",
+              "baz(2)",
+              "baz(1)",
+              "baz(0)"
+            ]
+          }
+        },
+        {
+          "line": 4,
+          "say": "حالا یکی‌یکی برمی‌گردیم.",
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main",
+              "baz(2)",
+              "baz(1)"
+            ],
+            "back": true
+          }
+        },
+        {
+          "line": 12,
+          "say": "رسیدیم خونه.",
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این کد چی چاپ می‌کنه؟",
+      "code": "void f(int n) {\n    if (n == 0) return;\n    cout << n;\n    f(n - 1);\n}\n\nint main() {\n    f(3);\n}",
+      "options": [
+        {
+          "text": "123",
+          "why": "اول خودش رو چاپ می‌کنه، بعد کوچیک‌تر رو."
+        },
+        {
+          "text": "3210",
+          "why": "0 که شد، قبل از چاپ برمی‌گرده."
+        },
+        {
+          "text": "321",
+          "correct": true,
+          "why": "آفرین!"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "جمع 1 تا n. به بعدی چی رو بسپریم؟",
+      "code": "int jam(int n) {\n    if (n == 0) return 0;\n    return n + jam(___);\n}\n\nint main() {\n    cout << jam(4);\n}",
+      "choices": [
+        "0",
+        "n - 1",
+        "n / 2"
+      ],
+      "answer": [
+        "n - 1"
+      ],
+      "output": "10",
+      "why": "4 + 3 + 2 + 1"
+    },
+    {
+      "type": "fix",
+      "question": "جعبه‌ها تموم نمی‌شن! کسی نگفته کِی بس کنه. باید بشه 3 2 1",
+      "code": "void f(int n) {\n    cout << n << \" \";\n    f(n - 1);\n}\n\nint main() {\n    f(3);\n}",
+      "solution": "void f(int n) {\n    if (n == 0) return;\n    cout << n << \" \";\n    f(n - 1);\n}\n\nint main() {\n    f(3);\n}",
+      "hints": [
+        "بعد از 1 می‌ره 0 و -1 و -2 و…",
+        "اول تابع بنویس: if (n == 0) return;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "3 2 1"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "n تا کیک رو چند جور می‌شه کنار هم چید؟ جوابش n × (n-1) × … × 1 ـه. تابع chand رو بازگشتی بنویس.",
+      "starter": "// اینجا تابع chand رو بساز\n\n\nint main() {\n    int n;\n    cin >> n;\n    cout << chand(n);\n}",
+      "solution": "int chand(int n) {\n    if (n <= 1) return 1;\n    return n * chand(n - 1);\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << chand(n);\n}",
+      "hints": [
+        "کِی بس کنه؟ if (n <= 1) return 1;",
+        "بقیه رو بسپر به خودش: chand(n - 1)",
+        "return n * chand(n - 1);"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "6"
+        },
+        {
+          "type": "output",
+          "stdin": "5",
+          "equals": "120"
+        },
+        {
+          "type": "output",
+          "stdin": "1",
+          "equals": "1"
+        },
+        {
+          "type": "source",
+          "matches": "chand[\\s\\S]*n\\s*\\*\\s*chand|chand[\\s\\S]*chand\\s*\\([^)]*\\)\\s*\\*",
+          "message": "بذار تابع خودش رو صدا بزنه."
+        }
+      ],
+      "stdin": "3"
+    }
+  ],
+  "recap": "بازگشتی = خودش رو با کوچیک‌تر صدا بزن + بدون کِی بس کنی."
+}

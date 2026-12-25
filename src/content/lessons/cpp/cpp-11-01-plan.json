@@ -1,0 +1,217 @@
+{
+  "id": "cpp-11-01-plan",
+  "track": "cpp",
+  "title": "مسئله‌ی گنده؟ خردش کن",
+  "minutes": 5,
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n",
+    "after": ""
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "می‌خوایم یه صندوق کامل بسازیم. حرفه‌ای‌ها یک‌جا نمی‌نویسن! اول می‌پرسن «کوچیک‌ترین تیکه‌ش چیه؟». مثلاً: یه تابع که فقط از روی کد کالا، قیمت رو بگه. بعد بقیه رو روی اون می‌سازن.",
+      "code": "int price(int code) {\n    if (code == 1) return 80;\n    return 50;\n}\n\nint main() {\n    int total = 0;\n    total += price(1);\n    total += price(2);\n    cout << total;\n}",
+      "output": "130",
+      "try": "یه total += price(1); دیگه اضافه کن.",
+      "scene": [
+        {
+          "line": 7,
+          "say": "قلک خالی.",
+          "boxes": [
+            {
+              "name": "total",
+              "value": "0",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main"
+            ]
+          }
+        },
+        {
+          "line": 8,
+          "say": "قیمت کالای 1 رو از price می‌پرسم.",
+          "boxes": [
+            {
+              "name": "total",
+              "value": "0",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main",
+              "price(1)"
+            ]
+          }
+        },
+        {
+          "line": 2,
+          "say": "80 تومن.",
+          "boxes": [
+            {
+              "name": "total",
+              "value": "80",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main",
+              "price = 80"
+            ],
+            "back": true
+          }
+        },
+        {
+          "line": 9,
+          "say": "حالا کالای 2.",
+          "boxes": [
+            {
+              "name": "total",
+              "value": "80",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main",
+              "price(2)"
+            ]
+          }
+        },
+        {
+          "line": 3,
+          "say": "50 تومن.",
+          "boxes": [
+            {
+              "name": "total",
+              "value": "130",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main",
+              "price = 50"
+            ],
+            "back": true
+          }
+        },
+        {
+          "line": 10,
+          "say": "دو تیکه‌ی کوچیک، یه جواب بزرگ.",
+          "boxes": [
+            {
+              "name": "total",
+              "value": "130",
+              "icon": "count"
+            }
+          ],
+          "print": "130",
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این کد چی چاپ می‌کنه؟",
+      "code": "int price(int code) {\n    if (code == 1) return 80;\n    return 50;\n}\n\nint main() {\n    cout << price(7);\n}",
+      "options": [
+        {
+          "text": "80",
+          "why": "این فقط مال کد 1 ـه."
+        },
+        {
+          "text": "50",
+          "correct": true,
+          "why": "آفرین! هر کدی جز 1 می‌ره سراغ خط آخر."
+        },
+        {
+          "text": "7",
+          "why": "کد رو پس نمی‌ده، قیمت رو می‌ده."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "question": "تیکه‌ها رو بچین.",
+      "lines": [
+        "int price(int code) {",
+        "    if (code == 1) return 80;",
+        "    return 50;\n}",
+        "int main() {\n    cout << price(1);\n}"
+      ],
+      "output": "80"
+    },
+    {
+      "type": "fix",
+      "question": "کد 9 نداریم، ولی 50 تومن حساب می‌کنه! باید 0 بده.",
+      "code": "int price(int code) {\n    if (code == 1) return 80;\n    return 50;\n}\n\nint main() {\n    int c;\n    cin >> c;\n    cout << price(c);\n}",
+      "solution": "int price(int code) {\n    if (code == 1) return 80;\n    if (code == 2) return 50;\n    return 0;\n}\n\nint main() {\n    int c;\n    cin >> c;\n    cout << price(c);\n}",
+      "hints": [
+        "50 باید فقط مال کد 2 باشه.",
+        "if (code == 2) return 50; و آخرش return 0;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "0"
+        },
+        {
+          "type": "output",
+          "stdin": "2",
+          "equals": "50"
+        },
+        {
+          "type": "output",
+          "stdin": "1",
+          "equals": "80"
+        }
+      ],
+      "stdin": "9"
+    },
+    {
+      "type": "write",
+      "question": "تیکه‌ی بعدی: تابع takhfif. مبلغ 300 یا بیشتر بود، 30 تا کم کنه. وگرنه همون رو پس بده.",
+      "starter": "// اینجا تابع takhfif رو بساز\n\n\nint main() {\n    int x;\n    cin >> x;\n    cout << takhfif(x);\n}",
+      "solution": "int takhfif(int total) {\n    if (total >= 300) return total - 30;\n    return total;\n}\n\nint main() {\n    int x;\n    cin >> x;\n    cout << takhfif(x);\n}",
+      "hints": [
+        "int takhfif(int total) { ... }",
+        "if (total >= 300) return total - 30;",
+        "آخرش return total;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "370"
+        },
+        {
+          "type": "output",
+          "stdin": "299",
+          "equals": "299"
+        },
+        {
+          "type": "output",
+          "stdin": "300",
+          "equals": "270"
+        }
+      ],
+      "stdin": "400"
+    }
+  ],
+  "recap": "مسئله رو خرد کن، هر تیکه یه تابع."
+}

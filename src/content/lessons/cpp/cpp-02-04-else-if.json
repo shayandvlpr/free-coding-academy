@@ -1,0 +1,199 @@
+{
+  "id": "cpp-02-04-else-if",
+  "track": "cpp",
+  "title": "else if: چند تا در پشت هم",
+  "minutes": 4,
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "صبح صبحانه می‌دیم، ظهر ناهار، شب شام. دو تا در کافی نیست! با else if یه در دیگه اضافه می‌کنی. از بالا یکی‌یکی می‌پرسه و اولین دری که باز شد، همون.",
+      "code": "int hour = 15;\nif (hour < 12) {\n    cout << \"Sobhane\";\n} else if (hour < 17) {\n    cout << \"Nahar\";\n} else {\n    cout << \"Sham\";\n}",
+      "output": "Nahar",
+      "try": "15 رو بکن 20، بعد بکن 9. هر بار کدوم در باز می‌شه؟",
+      "scene": [
+        {
+          "line": 1,
+          "say": "ساعت 15 ـه و سه تا در داریم.",
+          "boxes": [
+            {
+              "name": "hour",
+              "value": "15",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "doors",
+            "value": "hour = 15",
+            "options": [
+              "hour < 12",
+              "hour < 17",
+              "else"
+            ],
+            "no": 0
+          }
+        },
+        {
+          "line": 2,
+          "say": "در اول: 15 کمتر از 12 ـه؟ نه. برو بعدی.",
+          "boxes": [
+            {
+              "name": "hour",
+              "value": "15",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "doors",
+            "value": "hour = 15",
+            "options": [
+              "hour < 12",
+              "hour < 17",
+              "else"
+            ],
+            "no": 1
+          }
+        },
+        {
+          "line": 4,
+          "say": "در دوم: 15 کمتر از 17 ـه؟ آره!",
+          "boxes": [
+            {
+              "name": "hour",
+              "value": "15",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "doors",
+            "value": "hour = 15",
+            "options": [
+              "hour < 12",
+              "hour < 17",
+              "else"
+            ],
+            "no": 1,
+            "open": 1
+          }
+        },
+        {
+          "line": 5,
+          "say": "ناهار! در سوم رو دیگه اصلاً نپرسیدم.",
+          "boxes": [
+            {
+              "name": "hour",
+              "value": "15",
+              "icon": "count"
+            }
+          ],
+          "print": "Nahar",
+          "show": {
+            "kind": "doors",
+            "value": "hour = 15",
+            "options": [
+              "hour < 12",
+              "hour < 17",
+              "else"
+            ],
+            "no": 1,
+            "open": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "حواست باشه: اولین در درست برنده‌ست!",
+      "code": "int total = 300000;\nif (total > 100000) {\n    cout << \"Kooki\";\n} else if (total > 200000) {\n    cout << \"Cake\";\n}",
+      "options": [
+        {
+          "text": "Cake",
+          "why": "درسته که از 200000 هم بیشتره، ولی نوبت بهش نرسید."
+        },
+        {
+          "text": "Kooki",
+          "correct": true,
+          "why": "آفرین! در اول باز شد و بقیه پرسیده نشدن."
+        },
+        {
+          "text": "KookiCake",
+          "why": "فقط یه در باز می‌شه."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "جای خالی چی باشه تا فقط یه جواب چاپ بشه؟",
+      "code": "int cups = 8;\nif (cups > 5) {\n    cout << \"Ziad\";\n} ___ (cups > 0) {\n    cout << \"Kam\";\n}",
+      "choices": [
+        "if",
+        "else if",
+        "else"
+      ],
+      "answer": [
+        "else if"
+      ],
+      "output": "Ziad",
+      "why": "اگه if تنها بذاری، سؤال جدا می‌شه و هر دو چاپ می‌شن."
+    },
+    {
+      "type": "fix",
+      "question": "خرید بالای 200000 باید Cake بگیره، ولی همه Kooki می‌گیرن!",
+      "code": "int total;\ncin >> total;\nif (total > 100000) {\n    cout << \"Kooki\";\n} else if (total > 200000) {\n    cout << \"Cake\";\n}",
+      "solution": "int total;\ncin >> total;\nif (total > 200000) {\n    cout << \"Cake\";\n} else if (total > 100000) {\n    cout << \"Kooki\";\n}",
+      "hints": [
+        "300000 از 100000 هم بیشتره، پس در اول باز می‌شه.",
+        "شرط سخت‌تر رو بذار اول."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Cake"
+        },
+        {
+          "type": "output",
+          "stdin": "150000",
+          "equals": "Kooki"
+        }
+      ],
+      "stdin": "300000"
+    },
+    {
+      "type": "write",
+      "question": "امتیاز مشتری رو بگیر. 5 بود Ali، 3 یا 4 بود Khoob، کمتر بود Bad چاپ کن.",
+      "starter": "int star;\ncin >> star;\n\n// از اینجا بنویس\n",
+      "solution": "int star;\ncin >> star;\n\nif (star == 5) {\n    cout << \"Ali\";\n} else if (star >= 3) {\n    cout << \"Khoob\";\n} else {\n    cout << \"Bad\";\n}",
+      "hints": [
+        "سه تا در لازم داری: if، بعد else if، بعد else.",
+        "در اول star == 5 و در دوم star >= 3",
+        "آخری فقط else ـه و سؤال نداره."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Khoob"
+        },
+        {
+          "type": "output",
+          "stdin": "5",
+          "equals": "Ali"
+        },
+        {
+          "type": "output",
+          "stdin": "3",
+          "equals": "Khoob"
+        },
+        {
+          "type": "output",
+          "stdin": "1",
+          "equals": "Bad"
+        }
+      ],
+      "stdin": "4"
+    }
+  ],
+  "recap": "درها از بالا پرسیده می‌شن و فقط اولین در درست باز می‌شه."
+}

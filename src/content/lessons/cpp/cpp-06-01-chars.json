@@ -1,0 +1,169 @@
+{
+  "id": "cpp-06-01-chars",
+  "track": "cpp",
+  "title": "متن: یه سینی پر از حرف",
+  "minutes": 4,
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "متن هم یه لیسته، لیست حرف‌ها! خونه‌هاش از 0 شماره دارن و size داره. فقط یادت باشه: متن با \" \" نوشته می‌شه، ولی یه حرف تنها با ' '.",
+      "code": "string s = \"Cafe\";\ncout << s.size() << endl;\ncout << s[0] << endl;\ns[0] = 'S';\ncout << s;",
+      "output": "4\nC\nSafe",
+      "try": "s[0] رو بکن s[3] و اجرا کن.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "4 تا حرف توی 4 تا خونه.",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "C",
+              "a",
+              "f",
+              "e"
+            ]
+          }
+        },
+        {
+          "line": 2,
+          "say": "چند تا حرفه؟",
+          "print": "4\n",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "C",
+              "a",
+              "f",
+              "e"
+            ]
+          }
+        },
+        {
+          "line": 3,
+          "say": "خونه‌ی 0 حرف اوله.",
+          "print": "C\n",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "C",
+              "a",
+              "f",
+              "e"
+            ],
+            "at": 0
+          }
+        },
+        {
+          "line": 4,
+          "say": "حرف اول رو عوض کردم!",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "S",
+              "a",
+              "f",
+              "e"
+            ],
+            "at": 0
+          }
+        },
+        {
+          "line": 5,
+          "say": "حالا کل متن.",
+          "print": "Safe",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "S",
+              "a",
+              "f",
+              "e"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "size() می‌شه 4. پس آخری کدومه؟",
+      "code": "string s = \"Chai\";\ncout << s[s.size() - 1];",
+      "options": [
+        {
+          "text": "i",
+          "correct": true,
+          "why": "آفرین! 4 منهای 1 می‌شه خونه‌ی 3، یعنی آخری."
+        },
+        {
+          "text": "C",
+          "why": "این خونه‌ی 0 ـه."
+        },
+        {
+          "text": "a",
+          "why": "این خونه‌ی 2 ـه."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "یه حرف تنها رو چطور می‌نویسیم؟",
+      "code": "string esm = \"Sara\";\nif (esm[0] == ___) {\n    cout << \"Ba S shoroo mishe\";\n}",
+      "choices": [
+        "\"S\"",
+        "'S'",
+        "S"
+      ],
+      "answer": [
+        "'S'"
+      ],
+      "output": "Ba S shoroo mishe"
+    },
+    {
+      "type": "fix",
+      "question": "حرف آخر Cafe رو می‌خوایم، ولی هیچی چاپ نمی‌شه!",
+      "code": "string s = \"Cafe\";\ncout << s[4];",
+      "solution": "string s = \"Cafe\";\ncout << s[3];",
+      "hints": [
+        "4 تا حرف داریم، ولی شماره‌ها از 0 شروع می‌شن.",
+        "آخری خونه‌ی 3 ـه."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "e"
+        },
+        {
+          "type": "source",
+          "matches": "s\\s*\\[",
+          "message": "از خود متن بخونش."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "اسم مشتری رو بگیر. حرف اولش رو چاپ کن و خط بعد، تعداد حرف‌هاش رو.",
+      "starter": "string esm;\ncin >> esm;\n\n// از اینجا بنویس\n",
+      "solution": "string esm;\ncin >> esm;\n\ncout << esm[0] << endl;\ncout << esm.size();",
+      "hints": [
+        "حرف اول: esm[0]",
+        "تعداد: esm.size()"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "S\n4"
+        },
+        {
+          "type": "output",
+          "stdin": "Ali",
+          "equals": "A\n3"
+        }
+      ],
+      "stdin": "Sara"
+    }
+  ],
+  "recap": "متن = لیست حرف‌ها. از 0 شماره داره."
+}

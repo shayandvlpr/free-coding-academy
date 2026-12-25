@@ -1,0 +1,192 @@
+{
+  "id": "cpp-05-04-scope",
+  "track": "cpp",
+  "title": "اتاق خصوصی: هر تابع ظرف خودش",
+  "minutes": 4,
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n",
+    "after": ""
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "هر دستگاه اتاق خودش رو داره. ظرفی که داخل یه تابع بسازی، فقط همون‌جا دیده می‌شه. حتی اگه دو تا ظرف توی دو تا تابع هم‌اسم باشن، کاری به هم ندارن.",
+      "code": "void cake() {\n    int price = 120;\n    cout << price << endl;\n}\n\nint main() {\n    int price = 80;\n    cake();\n    cout << price;\n}",
+      "output": "120\n80",
+      "try": "توی cake مقدار 120 رو عوض کن. price توی main تکون می‌خوره؟",
+      "scene": [
+        {
+          "line": 7,
+          "say": "توی اتاق main یه price ساختم: 80",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "main",
+                "value": "80"
+              },
+              {
+                "name": "cake",
+                "value": "-"
+              }
+            ],
+            "at": 0
+          }
+        },
+        {
+          "line": 8,
+          "say": "رفتم توی اتاق cake…",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "main",
+                "value": "80"
+              },
+              {
+                "name": "cake",
+                "value": "-"
+              }
+            ],
+            "at": 1
+          }
+        },
+        {
+          "line": 2,
+          "say": "این‌جا یه price دیگه‌ست، مال خود cake.",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "main",
+                "value": "80"
+              },
+              {
+                "name": "cake",
+                "value": "120"
+              }
+            ],
+            "at": 1
+          }
+        },
+        {
+          "line": 3,
+          "say": "price همین اتاق رو چاپ کردم.",
+          "print": "120\n",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "main",
+                "value": "80"
+              },
+              {
+                "name": "cake",
+                "value": "120"
+              }
+            ],
+            "at": 1
+          }
+        },
+        {
+          "line": 9,
+          "say": "برگشتم توی main. price من هنوز 80 ـه!",
+          "print": "80",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "main",
+                "value": "80"
+              },
+              {
+                "name": "cake",
+                "value": "-"
+              }
+            ],
+            "at": 0
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "به تابع یه کپی می‌رسه، نه خود ظرف.",
+      "code": "void f(int x) {\n    x = x + 10;\n}\n\nint main() {\n    int a = 5;\n    f(a);\n    cout << a;\n}",
+      "options": [
+        {
+          "text": "15",
+          "why": "فقط کپی عوض شد. a توی main دست نخورد."
+        },
+        {
+          "text": "10",
+          "why": "x از 5 شروع شد، ولی به هر حال به a نمی‌رسه."
+        },
+        {
+          "text": "5",
+          "correct": true,
+          "why": "آفرین! f با کپی کار کرد."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "توی main کدوم ظرف رو می‌شناسیم؟",
+      "code": "void f() {\n    int chai = 1;\n}\n\nint main() {\n    int cake = 2;\n    f();\n    cout << ___;\n}",
+      "choices": [
+        "chai",
+        "cake"
+      ],
+      "answer": [
+        "cake"
+      ],
+      "output": "2",
+      "why": "chai فقط توی اتاق f ـه."
+    },
+    {
+      "type": "fix",
+      "question": "قلک هر دور از نو ساخته می‌شه و همیشه 10 می‌مونه! باید 10 و 20 و 30 بشه.",
+      "code": "int main() {\n    for (int i = 1; i <= 3; i++) {\n        int total = 0;\n        total = total + 10;\n        cout << total << endl;\n    }\n}",
+      "solution": "int main() {\n    int total = 0;\n    for (int i = 1; i <= 3; i++) {\n        total = total + 10;\n        cout << total << endl;\n    }\n}",
+      "hints": [
+        "هر { } هم یه اتاقه. total هر دور ساخته و خراب می‌شه.",
+        "خط int total = 0; رو ببر بالای for."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "10\n20\n30"
+        },
+        {
+          "type": "source",
+          "matches": "total\\s*\\+|\\+=",
+          "message": "بذار قلک خودش جمع بشه."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "تابع khosh رو بساز که یه اسم (string) بگیره و Salam و اسم رو چاپ کنه.",
+      "starter": "// اینجا تابع khosh رو بساز\n\n\nint main() {\n    string esm;\n    cin >> esm;\n    khosh(esm);\n}",
+      "solution": "void khosh(string esm) {\n    cout << \"Salam \" << esm;\n}\n\nint main() {\n    string esm;\n    cin >> esm;\n    khosh(esm);\n}",
+      "hints": [
+        "چیزی پس نمی‌ده، پس void.",
+        "void khosh(string esm) { ... }",
+        "داخلش: cout << \"Salam \" << esm;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Salam Sara"
+        },
+        {
+          "type": "output",
+          "stdin": "Reza",
+          "equals": "Salam Reza"
+        }
+      ],
+      "stdin": "Sara"
+    }
+  ],
+  "recap": "هر { } یه اتاقه. ظرفی که توش ساختی، بیرونش دیده نمی‌شه."
+}

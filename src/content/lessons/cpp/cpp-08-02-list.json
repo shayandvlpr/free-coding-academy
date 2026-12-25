@@ -1,0 +1,281 @@
+{
+  "id": "cpp-08-02-list",
+  "track": "cpp",
+  "title": "دسته‌ی فیش‌ها: منوی واقعی",
+  "minutes": 5,
+  "frame": {
+    "before": "#include <iostream>\n#include <vector>\nusing namespace std;\n",
+    "after": ""
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "حالا جادو: لیستی از فیش‌ها! هر خونه‌ی لیست یه فیش کامله با اسم و قیمت. با همون حلقه‌ی همیشگی ورق می‌زنی و از هر فیش هر چی خواستی برمی‌داری.",
+      "code": "struct Item {\n    string name;\n    int price;\n};\n\nint main() {\n    vector<Item> menu = {{\"Chai\", 50}, {\"Cake\", 120}};\n    for (Item m : menu) {\n        cout << m.name << \" \" << m.price << endl;\n    }\n}",
+      "output": "Chai 50\nCake 120",
+      "try": "یه چیز دیگه به منو اضافه کن: {\"Kooki\", 30}",
+      "scene": [
+        {
+          "line": 7,
+          "say": "دو تا فیش توی یه لیست.",
+          "show": {
+            "kind": "cards",
+            "items": [
+              {
+                "title": "menu[0]",
+                "fields": [
+                  [
+                    "name",
+                    "Chai"
+                  ],
+                  [
+                    "price",
+                    "50"
+                  ]
+                ]
+              },
+              {
+                "title": "menu[1]",
+                "fields": [
+                  [
+                    "name",
+                    "Cake"
+                  ],
+                  [
+                    "price",
+                    "120"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "line": 8,
+          "say": "فیش اول اومد توی m",
+          "show": {
+            "kind": "cards",
+            "items": [
+              {
+                "title": "menu[0]",
+                "fields": [
+                  [
+                    "name",
+                    "Chai"
+                  ],
+                  [
+                    "price",
+                    "50"
+                  ]
+                ]
+              },
+              {
+                "title": "menu[1]",
+                "fields": [
+                  [
+                    "name",
+                    "Cake"
+                  ],
+                  [
+                    "price",
+                    "120"
+                  ]
+                ]
+              }
+            ],
+            "at": 0
+          }
+        },
+        {
+          "line": 9,
+          "say": "اسم و قیمتش چاپ شد.",
+          "print": "Chai 50\n",
+          "show": {
+            "kind": "cards",
+            "items": [
+              {
+                "title": "menu[0]",
+                "fields": [
+                  [
+                    "name",
+                    "Chai"
+                  ],
+                  [
+                    "price",
+                    "50"
+                  ]
+                ]
+              },
+              {
+                "title": "menu[1]",
+                "fields": [
+                  [
+                    "name",
+                    "Cake"
+                  ],
+                  [
+                    "price",
+                    "120"
+                  ]
+                ]
+              }
+            ],
+            "at": 0
+          }
+        },
+        {
+          "line": 8,
+          "say": "فیش بعدی.",
+          "show": {
+            "kind": "cards",
+            "items": [
+              {
+                "title": "menu[0]",
+                "fields": [
+                  [
+                    "name",
+                    "Chai"
+                  ],
+                  [
+                    "price",
+                    "50"
+                  ]
+                ]
+              },
+              {
+                "title": "menu[1]",
+                "fields": [
+                  [
+                    "name",
+                    "Cake"
+                  ],
+                  [
+                    "price",
+                    "120"
+                  ]
+                ]
+              }
+            ],
+            "at": 1
+          }
+        },
+        {
+          "line": 9,
+          "say": "اینم از کیک.",
+          "print": "Cake 120\n",
+          "show": {
+            "kind": "cards",
+            "items": [
+              {
+                "title": "menu[0]",
+                "fields": [
+                  [
+                    "name",
+                    "Chai"
+                  ],
+                  [
+                    "price",
+                    "50"
+                  ]
+                ]
+              },
+              {
+                "title": "menu[1]",
+                "fields": [
+                  [
+                    "name",
+                    "Cake"
+                  ],
+                  [
+                    "price",
+                    "120"
+                  ]
+                ]
+              }
+            ],
+            "at": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "اول شماره‌ی فیش، بعد خونه‌ش.",
+      "code": "struct Item {\n    string name;\n    int price;\n};\n\nint main() {\n    vector<Item> menu = {{\"Chai\", 50}, {\"Cake\", 120}};\n    cout << menu[1].name;\n}",
+      "options": [
+        {
+          "text": "Chai",
+          "why": "این فیش 0 ـه."
+        },
+        {
+          "text": "120",
+          "why": "این price ـه، نه name."
+        },
+        {
+          "text": "Cake",
+          "correct": true,
+          "why": "آفرین! فیش 1، خونه‌ی name."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "جمع کل منو رو می‌خوایم.",
+      "code": "struct Item {\n    string name;\n    int price;\n};\n\nint main() {\n    vector<Item> menu = {{\"Chai\", 50}, {\"Cake\", 120}};\n    int total = 0;\n    for (Item m : menu) total += m.___;\n    cout << total;\n}",
+      "choices": [
+        "name",
+        "menu",
+        "price"
+      ],
+      "answer": [
+        "price"
+      ],
+      "output": "170"
+    },
+    {
+      "type": "fix",
+      "question": "اسم فیش رو از خود دسته می‌پرسه! باید از فیشی بپرسه که الان دستشه.",
+      "code": "struct Item {\n    string name;\n    int price;\n};\n\nint main() {\n    vector<Item> menu = {{\"Chai\", 50}, {\"Cake\", 120}};\n    for (Item m : menu) {\n        cout << menu.name << endl;\n    }\n}",
+      "solution": "struct Item {\n    string name;\n    int price;\n};\n\nint main() {\n    vector<Item> menu = {{\"Chai\", 50}, {\"Cake\", 120}};\n    for (Item m : menu) {\n        cout << m.name << endl;\n    }\n}",
+      "hints": [
+        "menu کل دسته‌ست و name نداره.",
+        "فیشی که دستته اسمش m ـه."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Chai\nCake"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "مشتری می‌گه چقدر پول داره. اسم چیزهایی که با اون پول می‌تونه بخره رو چاپ کن، هر کدوم یه خط.",
+      "starter": "struct Item {\n    string name;\n    int price;\n};\n\nint main() {\n    vector<Item> menu = {{\"Chai\", 50}, {\"Cake\", 120}, {\"Kooki\", 30}};\n    int pool;\n    cin >> pool;\n\n    // از اینجا بنویس\n}",
+      "solution": "struct Item {\n    string name;\n    int price;\n};\n\nint main() {\n    vector<Item> menu = {{\"Chai\", 50}, {\"Cake\", 120}, {\"Kooki\", 30}};\n    int pool;\n    cin >> pool;\n\n    for (Item m : menu) {\n        if (m.price <= pool) cout << m.name << endl;\n    }\n}",
+      "hints": [
+        "همه‌ی فیش‌ها رو ورق بزن.",
+        "بپرس: if (m.price <= pool)",
+        "اگه آره، m.name رو چاپ کن."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Chai\nKooki"
+        },
+        {
+          "type": "output",
+          "stdin": "30",
+          "equals": "Kooki"
+        },
+        {
+          "type": "output",
+          "stdin": "500",
+          "equals": "Chai\nCake\nKooki"
+        }
+      ],
+      "stdin": "100"
+    }
+  ],
+  "recap": "vector<Item> یعنی یه دسته فیش. با m.name از هر فیش می‌خونی."
+}

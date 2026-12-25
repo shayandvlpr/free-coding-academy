@@ -1,0 +1,191 @@
+{
+  "id": "cpp-06-04-find",
+  "track": "cpp",
+  "title": "پیدا کن و ببُر",
+  "minutes": 5,
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "روی فیش نوشته Cake-01 و تو فقط اسمش رو می‌خوای. find می‌گه یه تیکه توی کدوم خونه‌ست. substr هم می‌بُره: از کدوم خونه، چند تا حرف.",
+      "code": "string s = \"Cake-01\";\nint p = s.find(\"-\");\ncout << p << endl;\ncout << s.substr(0, p);",
+      "output": "4\nCake",
+      "try": "متن رو بکن \"Latte-12\".",
+      "scene": [
+        {
+          "line": 1,
+          "say": "این نوشته‌ی روی فیشه.",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "C",
+              "a",
+              "k",
+              "e",
+              "-",
+              "0",
+              "1"
+            ]
+          }
+        },
+        {
+          "line": 2,
+          "say": "خط تیره کجاست؟ خونه‌ی 4.",
+          "boxes": [
+            {
+              "name": "p",
+              "value": "4",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "C",
+              "a",
+              "k",
+              "e",
+              "-",
+              "0",
+              "1"
+            ],
+            "at": 4
+          }
+        },
+        {
+          "line": 3,
+          "say": "همین رو چاپ کردم.",
+          "boxes": [
+            {
+              "name": "p",
+              "value": "4",
+              "icon": "count"
+            }
+          ],
+          "print": "4\n",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "C",
+              "a",
+              "k",
+              "e",
+              "-",
+              "0",
+              "1"
+            ],
+            "at": 4
+          }
+        },
+        {
+          "line": 4,
+          "say": "از خونه‌ی 0، چهار تا حرف بریدم.",
+          "boxes": [
+            {
+              "name": "p",
+              "value": "4",
+              "icon": "count"
+            }
+          ],
+          "print": "Cake",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "C",
+              "a",
+              "k",
+              "e",
+              "-",
+              "0",
+              "1"
+            ],
+            "from": 0,
+            "to": 3
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "از خونه‌ی 1، سه تا حرف.",
+      "code": "string s = \"Qahve\";\ncout << s.substr(1, 3);",
+      "options": [
+        {
+          "text": "Qah",
+          "why": "این از خونه‌ی 0 ـه."
+        },
+        {
+          "text": "ahv",
+          "correct": true,
+          "why": "آفرین! خونه‌های 1 و 2 و 3."
+        },
+        {
+          "text": "ahve",
+          "why": "این چهار تا حرفه."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "اگه پیدا نشه، find جواب می‌ده npos، یعنی «هیچ‌جا».",
+      "code": "string s = \"yek chai\";\nif (s.find(\"chai\") != string::___) {\n    cout << \"Darim\";\n}",
+      "choices": [
+        "end",
+        "npos",
+        "zero"
+      ],
+      "answer": [
+        "npos"
+      ],
+      "output": "Darim"
+    },
+    {
+      "type": "fix",
+      "question": "کیک رو داریم ولی می‌گه Nadarim! چون توی خونه‌ی 0 پیدا شده و 0 یعنی «نه».",
+      "code": "string s = \"Cake shokolati\";\nif (s.find(\"Cake\")) {\n    cout << \"Darim\";\n} else {\n    cout << \"Nadarim\";\n}",
+      "solution": "string s = \"Cake shokolati\";\nif (s.find(\"Cake\") != string::npos) {\n    cout << \"Darim\";\n} else {\n    cout << \"Nadarim\";\n}",
+      "hints": [
+        "باید بپرسی «هیچ‌جا نبود؟»، نه خود شماره رو.",
+        "s.find(\"Cake\") != string::npos"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Darim"
+        },
+        {
+          "type": "source",
+          "matches": "npos",
+          "message": "با string::npos مقایسه کن."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "کد کالا مثل Latte-90 میاد. فقط اسمش (قبل از خط تیره) رو چاپ کن.",
+      "starter": "string s;\ncin >> s;\n\n// از اینجا بنویس\n",
+      "solution": "string s;\ncin >> s;\n\nint p = s.find(\"-\");\ncout << s.substr(0, p);",
+      "hints": [
+        "اول جای خط تیره رو پیدا کن.",
+        "int p = s.find(\"-\");",
+        "بعد از 0 به تعداد p حرف ببُر: s.substr(0, p)"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Latte"
+        },
+        {
+          "type": "output",
+          "stdin": "Chai-50",
+          "equals": "Chai"
+        }
+      ],
+      "stdin": "Latte-90"
+    }
+  ],
+  "recap": "find می‌گه کجاست، substr می‌بُره."
+}

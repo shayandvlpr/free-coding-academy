@@ -1,0 +1,160 @@
+{
+  "id": "cpp-07-03-map",
+  "track": "cpp",
+  "title": "نقشه‌ی سالن: رزرو میز",
+  "minutes": 5,
+  "frame": {
+    "before": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "یه نقشه بکشیم: نقطه یعنی خالی، # یعنی رزرو. چون متن خودش لیست حرف‌هاست، لیستِ متن‌ها می‌شه یه جدول! برای رزرو، فقط یه خونه رو عوض می‌کنی.",
+      "code": "vector<string> salon = {\n    \"#..\",\n    \".#.\"\n};\nsalon[0][2] = '#';\nfor (string row : salon) {\n    cout << row << endl;\n}",
+      "output": "#.#\n.#.",
+      "try": "میز ردیف 1، ستون 0 رو هم رزرو کن.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "نقشه‌ی الان سالن.",
+          "show": {
+            "kind": "grid",
+            "rows": [
+              [
+                "#",
+                ".",
+                "."
+              ],
+              [
+                ".",
+                "#",
+                "."
+              ]
+            ]
+          }
+        },
+        {
+          "line": 5,
+          "say": "ردیف 0، ستون 2 رزرو شد!",
+          "show": {
+            "kind": "grid",
+            "rows": [
+              [
+                "#",
+                ".",
+                "#"
+              ],
+              [
+                ".",
+                "#",
+                "."
+              ]
+            ],
+            "at": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "line": 7,
+          "say": "حالا کل نقشه رو چاپ می‌کنم.",
+          "print": "#.#\n.#.",
+          "show": {
+            "kind": "grid",
+            "rows": [
+              [
+                "#",
+                ".",
+                "#"
+              ],
+              [
+                ".",
+                "#",
+                "."
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "چند تا میز رزروه؟",
+      "code": "vector<string> salon = {\"##\", \"#.\"};\nint n = 0;\nfor (string row : salon) {\n    for (char c : row) {\n        if (c == '#') n++;\n    }\n}\ncout << n;",
+      "options": [
+        {
+          "text": "4",
+          "why": "یکی‌شون نقطه‌ست، یعنی خالی."
+        },
+        {
+          "text": "2",
+          "why": "ردیف دوم هم یه # داره."
+        },
+        {
+          "text": "3",
+          "correct": true,
+          "why": "آفرین!"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "یه خونه، یه حرفه. کدوم کارت درسته؟",
+      "code": "vector<string> salon = {\"..\", \"..\"};\nsalon[1][0] = ___;\ncout << salon[1];",
+      "choices": [
+        "\"#\"",
+        "'#'"
+      ],
+      "answer": [
+        "'#'"
+      ],
+      "output": "#."
+    },
+    {
+      "type": "fix",
+      "question": "مشتری ردیف 1، ستون 0 رو خواست، ولی یه میز دیگه رزرو شد!",
+      "code": "vector<string> salon = {\"..\", \"..\"};\nsalon[0][1] = '#';\ncout << salon[0] << endl;\ncout << salon[1];",
+      "solution": "vector<string> salon = {\"..\", \"..\"};\nsalon[1][0] = '#';\ncout << salon[0] << endl;\ncout << salon[1];",
+      "hints": [
+        "اول ردیف، بعد ستون.",
+        "salon[1][0] = '#';"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "..\n#."
+        },
+        {
+          "type": "source",
+          "matches": "salon\\s*\\[\\s*1\\s*\\]\\s*\\[\\s*0\\s*\\]\\s*=",
+          "message": "خود خونه‌ی [1][0] رو عوض کن."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "پروژه‌ی مرحله: ردیف و ستون رو بگیر، اون میز رو با # رزرو کن و کل نقشه رو چاپ کن.",
+      "starter": "vector<string> salon = {\"...\", \"...\"};\nint r, c;\ncin >> r >> c;\n\n// از اینجا بنویس\n",
+      "solution": "vector<string> salon = {\"...\", \"...\"};\nint r, c;\ncin >> r >> c;\n\nsalon[r][c] = '#';\nfor (string row : salon) {\n    cout << row << endl;\n}",
+      "hints": [
+        "رزرو: salon[r][c] = '#';",
+        "چاپ: برای هر row توی salon، یه خط."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "...\n.#."
+        },
+        {
+          "type": "output",
+          "stdin": "0 2",
+          "equals": "..#\n..."
+        }
+      ],
+      "stdin": "1 1"
+    }
+  ],
+  "recap": "لیستِ متن‌ها یه نقشه‌ست که می‌شه خونه‌به‌خونه عوضش کرد."
+}

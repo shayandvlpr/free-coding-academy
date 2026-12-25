@@ -1,6 +1,7 @@
 [
   {
     "id": "cpp",
+    "course": "basics",
     "short": "مبانی",
     "name": "مبانی برنامه‌نویسی",
     "about": "فکر کردن مثل یه برنامه‌نویس، با ++C. مثل دانشگاه، ولی شیرین!",
@@ -8,6 +9,7 @@
       {
         "title": "شروع",
         "project": "فاکتور قهوه",
+        "goal": "اولین برنامه‌ت رو می‌نویسی",
         "lessons": [
           "cpp-01-01-print",
           "cpp-01-02-variable",
@@ -20,45 +22,127 @@
       {
         "title": "تصمیم",
         "project": "تخفیف مشتری",
+        "goal": "برنامه‌ت یاد می‌گیره انتخاب کنه",
         "lessons": [
           "cpp-02-01-if",
           "cpp-02-02-compare",
-          "cpp-02-03-and-or"
+          "cpp-02-04-else-if",
+          "cpp-02-05-switch",
+          "cpp-02-03-and-or",
+          "cpp-02-06-bool"
         ]
       },
       {
         "title": "تکرار",
-        "project": "کارت وفاداری",
+        "project": "چیدن میزهای کافه",
+        "goal": "کارهای تکراری رو می‌سپری به کامپیوتر",
         "lessons": [
           "cpp-03-01-for",
           "cpp-03-02-while",
           "cpp-03-03-endless",
-          "cpp-03-04-sum"
+          "cpp-03-04-sum",
+          "cpp-03-05-break",
+          "cpp-03-06-nested"
         ]
       },
       {
         "title": "لیست",
-        "project": "منوی کافه",
+        "project": "ارزون‌ترین چیز منو",
+        "goal": "صد تا چیز رو با یه اسم نگه می‌داری",
         "lessons": [
           "cpp-04-01-list",
           "cpp-04-02-each",
-          "cpp-04-03-total"
+          "cpp-04-03-total",
+          "cpp-04-04-push",
+          "cpp-04-05-index",
+          "cpp-04-06-max"
         ]
       },
       {
         "title": "تابع",
         "project": "ماشین‌حساب صندوق",
+        "goal": "کدت رو تیکه‌تیکه و مرتب می‌کنی",
         "lessons": [
           "cpp-05-01-function",
           "cpp-05-02-return",
+          "cpp-05-04-scope",
+          "cpp-05-05-helper",
+          "cpp-05-06-ref",
           "cpp-05-03-cashier"
+        ]
+      },
+      {
+        "title": "متن",
+        "project": "پیام مشتری",
+        "goal": "متن‌ها رو می‌سازی، می‌گردی و می‌بُری",
+        "lessons": [
+          "cpp-06-01-chars",
+          "cpp-06-02-join",
+          "cpp-06-03-walk",
+          "cpp-06-04-find",
+          "cpp-06-05-getline"
+        ]
+      },
+      {
+        "title": "جدول",
+        "project": "نقشه‌ی رزرو سالن",
+        "goal": "ردیف و ستون رو می‌فهمی، مثل بازی‌ها",
+        "lessons": [
+          "cpp-07-01-grid",
+          "cpp-07-02-all",
+          "cpp-07-03-map"
+        ]
+      },
+      {
+        "title": "فیش (struct)",
+        "project": "سبد خرید واقعی",
+        "goal": "چیزهای واقعی رو توی کد مدل می‌کنی",
+        "lessons": [
+          "cpp-08-01-struct",
+          "cpp-08-02-list",
+          "cpp-08-03-func"
+        ]
+      },
+      {
+        "title": "الگوریتم",
+        "project": "بازی حدس عدد",
+        "goal": "مثل یه برنامه‌نویس فکر می‌کنی",
+        "lessons": [
+          "cpp-09-01-search",
+          "cpp-09-02-binary",
+          "cpp-09-03-swap",
+          "cpp-09-04-bubble",
+          "cpp-09-05-sort",
+          "cpp-09-06-recursion"
+        ]
+      },
+      {
+        "title": "پشت صحنه",
+        "project": "اولین برنامه‌ی بدون قاب",
+        "goal": "می‌فهمی توی حافظه چه خبره",
+        "lessons": [
+          "cpp-10-01-address",
+          "cpp-10-02-pointer",
+          "cpp-10-03-locked"
+        ]
+      },
+      {
+        "title": "پروژه‌ی آخر",
+        "project": "صندوق کامل کافه",
+        "goal": "همه‌چی رو کنار هم می‌ذاری",
+        "lessons": [
+          "cpp-11-01-plan",
+          "cpp-11-02-menu",
+          "cpp-11-03-orders",
+          "cpp-11-04-final"
         ]
       }
     ]
   },
   {
     "id": "php",
-    "short": "و وردپرس",
+    "course": "web",
+    "short": "PHP و وردپرس",
     "name": "PHP و وردپرس",
     "about": "پشت صحنه‌ی سایت‌ها، با تمرکز روی وردپرس",
     "chapters": [
@@ -71,7 +155,8 @@
           "php-01-03-dot",
           "php-01-04-if",
           "php-01-05-loop"
-        ]
+        ],
+        "goal": "زبان پشت‌صحنه‌ی سایت‌ها رو شروع می‌کنی"
       },
       {
         "title": "هوک‌های وردپرس",
@@ -81,65 +166,77 @@
           "php-02-02-filter",
           "php-02-03-order",
           "php-02-04-shortcode"
-        ]
+        ],
+        "goal": "وردپرس رو بدون دست زدن به خودش عوض می‌کنی"
       },
       {
         "title": "آرایه",
         "project": "سبد خرید",
-        "lessons": []
+        "lessons": [],
+        "goal": "سبد خرید"
       },
       {
         "title": "تابع",
         "project": "توابع آماده‌ی پرکاربرد",
-        "lessons": []
+        "lessons": [],
+        "goal": "توابع آماده‌ی پرکاربرد"
       },
       {
         "title": "PHP و وب",
         "project": "فرم سفارش",
-        "lessons": []
+        "lessons": [],
+        "goal": "فرم سفارش"
       },
       {
         "title": "دیتابیس",
         "project": "ثبت سفارش",
-        "lessons": []
+        "lessons": [],
+        "goal": "ثبت سفارش"
       },
       {
         "title": "شیءگرایی",
         "project": "کلاس سفارش",
-        "lessons": []
+        "lessons": [],
+        "goal": "کلاس سفارش"
       },
       {
         "title": "افزونه‌ی وردپرس",
         "project": "افزونه‌ی سفارش قهوه، از صفر",
-        "lessons": []
+        "lessons": [],
+        "goal": "افزونه‌ی سفارش قهوه، از صفر"
       }
     ]
   },
   {
     "id": "js",
-    "short": "فرانت",
+    "course": "web",
+    "short": "React",
     "name": "فرانت با React",
     "about": "چیزی که مشتری می‌بینه و لمس می‌کنه",
     "chapters": [
       {
         "title": "JavaScript",
         "project": "دکمه‌ی سفارش",
-        "lessons": []
+        "lessons": [],
+        "goal": "دکمه‌ی سفارش"
       },
       {
         "title": "React",
         "project": "منوی زنده با سبد خرید",
-        "lessons": []
+        "lessons": [],
+        "goal": "منوی زنده با سبد خرید"
       },
       {
         "title": "وصل شدن به API",
         "project": "منو از سرور",
-        "lessons": []
+        "lessons": [],
+        "goal": "منو از سرور"
       },
       {
         "title": "نقشه‌ی فریم‌ورک‌ها",
         "project": "Vue، Next.js، Svelte، Angular",
-        "lessons": []
+        "lessons": [],
+        "goal": "Vue، Next.js، Svelte، Angular"
       }
     ]
   }

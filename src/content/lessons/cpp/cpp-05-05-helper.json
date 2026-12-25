@@ -1,0 +1,168 @@
+{
+  "id": "cpp-05-05-helper",
+  "track": "cpp",
+  "title": "تیمی: تابع‌ها به هم کمک می‌کنن",
+  "minutes": 5,
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n",
+    "after": ""
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "صندوق‌دار برای حساب کردن، از ماشین‌حساب کمک می‌گیره. تابع هم می‌تونه تابع دیگه‌ای رو صدا بزنه. مثل بشقاب روی هم: آخری که اومده، اول کارش تموم می‌شه و برمی‌گرده.",
+      "code": "int jam(int a, int b) {\n    return a + b;\n}\n\nint hesab(int a, int b) {\n    return jam(a, b) + 10;\n}\n\nint main() {\n    cout << hesab(50, 20);\n}",
+      "output": "80",
+      "try": "50 رو بکن 90 و قبلش حدس بزن.",
+      "scene": [
+        {
+          "line": 10,
+          "say": "main از hesab کمک می‌خواد.",
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main"
+            ]
+          }
+        },
+        {
+          "line": 6,
+          "say": "hesab هم از jam کمک می‌خواد!",
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main",
+              "hesab(50, 20)"
+            ]
+          }
+        },
+        {
+          "line": 2,
+          "say": "jam کار رو انجام می‌ده: 70",
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main",
+              "hesab(50, 20)",
+              "jam(50, 20)"
+            ]
+          }
+        },
+        {
+          "line": 2,
+          "say": "jam برگشت با 70",
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main",
+              "hesab(50, 20)",
+              "jam = 70"
+            ],
+            "back": true
+          }
+        },
+        {
+          "line": 6,
+          "say": "hesab هم 10 اضافه کرد و برگشت.",
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main",
+              "hesab = 80"
+            ],
+            "back": true
+          }
+        },
+        {
+          "line": 10,
+          "say": "رسید دست main. چاپ!",
+          "print": "80",
+          "show": {
+            "kind": "stack",
+            "plates": [
+              "main"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "از داخلی‌ترین پرانتز شروع کن.",
+      "code": "int dobl(int x) {\n    return x * 2;\n}\n\nint main() {\n    cout << dobl(dobl(3));\n}",
+      "options": [
+        {
+          "text": "6",
+          "why": "این فقط dobl داخلیه. یکی دیگه هم مونده."
+        },
+        {
+          "text": "12",
+          "correct": true,
+          "why": "آفرین! اول 3 شد 6، بعد 6 شد 12."
+        },
+        {
+          "text": "9",
+          "why": "دو برابر می‌کنه، سه برابر نه."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "کدوم دستگاه جواب 9 رو می‌سازه؟",
+      "code": "int dobl(int x) {\n    return x * 2;\n}\n\nint nesf(int x) {\n    return x / 2;\n}\n\nint main() {\n    cout << ___(4) + 1;\n}",
+      "choices": [
+        "nesf",
+        "dobl"
+      ],
+      "answer": [
+        "dobl"
+      ],
+      "output": "9"
+    },
+    {
+      "type": "fix",
+      "question": "کامپیوتر می‌گه jam رو نمی‌شناسم! ولی هست که…",
+      "code": "int main() {\n    cout << jam(2, 3);\n}\n\nint jam(int a, int b) {\n    return a + b;\n}",
+      "solution": "int jam(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    cout << jam(2, 3);\n}",
+      "hints": [
+        "کامپیوتر از بالا به پایین می‌خونه.",
+        "تابع jam رو ببر بالای main."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "5"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "دو تا تابع بساز: maliat که یک‌دهم مبلغ رو پس بده، و koll که با کمک maliat، مبلغ به‌اضافه‌ی مالیات رو پس بده.",
+      "starter": "// اینجا maliat و koll رو بساز\n\n\nint main() {\n    int x;\n    cin >> x;\n    cout << koll(x);\n}",
+      "solution": "int maliat(int x) {\n    return x / 10;\n}\n\nint koll(int x) {\n    return x + maliat(x);\n}\n\nint main() {\n    int x;\n    cin >> x;\n    cout << koll(x);\n}",
+      "hints": [
+        "int maliat(int x) که x / 10 رو return می‌کنه.",
+        "int koll(int x) که x + maliat(x) رو return می‌کنه.",
+        "maliat باید بالاتر از koll باشه."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "110000"
+        },
+        {
+          "type": "output",
+          "stdin": "50000",
+          "equals": "55000"
+        },
+        {
+          "type": "source",
+          "matches": "maliat[\\s\\S]*maliat\\s*\\(",
+          "message": "توی koll از maliat کمک بگیر."
+        }
+      ],
+      "stdin": "100000"
+    }
+  ],
+  "recap": "تابع‌ها می‌تونن همدیگه رو صدا بزنن. هر کدوم بالاتر از جایی که لازمه."
+}

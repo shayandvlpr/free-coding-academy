@@ -1,0 +1,152 @@
+{
+  "id": "cpp-09-05-sort",
+  "track": "cpp",
+  "title": "sort: یه خط، تموم",
+  "minutes": 4,
+  "frame": {
+    "before": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "حالا که فهمیدی مرتب‌سازی چطور کار می‌کنه، راز رو بگم: ابزار آماده‌ش هست! sort از اول (begin) تا آخر (end) لیست رو مرتب می‌کنه. حرفه‌ای‌ها هم از همین استفاده می‌کنن.",
+      "code": "vector<int> g = {80, 50, 120};\nsort(g.begin(), g.end());\ncout << g[0] << endl;\ncout << g[2];",
+      "output": "50\n120",
+      "try": "چند تا قیمت دیگه بریز توش.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "قاطی.",
+          "show": {
+            "kind": "bars",
+            "values": [
+              80,
+              50,
+              120
+            ]
+          }
+        },
+        {
+          "line": 2,
+          "say": "sort همه رو یک‌جا چید!",
+          "show": {
+            "kind": "bars",
+            "values": [
+              50,
+              80,
+              120
+            ],
+            "done": 3
+          }
+        },
+        {
+          "line": 3,
+          "say": "اولی، ارزون‌ترینه.",
+          "print": "50\n",
+          "show": {
+            "kind": "bars",
+            "values": [
+              50,
+              80,
+              120
+            ],
+            "done": 3
+          }
+        },
+        {
+          "line": 4,
+          "say": "آخری، گرون‌ترین.",
+          "print": "120",
+          "show": {
+            "kind": "bars",
+            "values": [
+              50,
+              80,
+              120
+            ],
+            "done": 3
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "متن‌ها هم مرتب می‌شن، به ترتیب الفبا.",
+      "code": "vector<string> menu = {\"Kooki\", \"Chai\", \"Latte\"};\nsort(menu.begin(), menu.end());\ncout << menu[0];",
+      "options": [
+        {
+          "text": "Kooki",
+          "why": "K بعد از C میاد."
+        },
+        {
+          "text": "Latte",
+          "why": "L از همه عقب‌تره."
+        },
+        {
+          "text": "Chai",
+          "correct": true,
+          "why": "آفرین! C قبل از K و L ـه."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "sort باید تا کجا بره؟",
+      "code": "vector<int> g = {3, 1, 2};\nsort(g.begin(), g.___());\ncout << g[0] << g[1] << g[2];",
+      "choices": [
+        "size",
+        "end",
+        "last"
+      ],
+      "answer": [
+        "end"
+      ],
+      "output": "123"
+    },
+    {
+      "type": "fix",
+      "question": "ارزون‌ترین رو می‌خوایم، ولی همون اولی رو نشون می‌ده.",
+      "code": "vector<int> g = {80, 50, 120};\ncout << \"Arzoon: \" << g[0];",
+      "solution": "vector<int> g = {80, 50, 120};\nsort(g.begin(), g.end());\ncout << \"Arzoon: \" << g[0];",
+      "hints": [
+        "لیست هنوز مرتب نیست.",
+        "قبل از چاپ: sort(g.begin(), g.end());"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Arzoon: 50"
+        },
+        {
+          "type": "source",
+          "matches": "sort\\s*\\(",
+          "message": "با sort مرتبش کن."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "سه تا قیمت بگیر. ارزون‌ترین و گرون‌ترین رو با یه فاصله بینشون چاپ کن.",
+      "starter": "int a, b, c;\ncin >> a >> b >> c;\nvector<int> g = {a, b, c};\n\n// از اینجا بنویس\n",
+      "solution": "int a, b, c;\ncin >> a >> b >> c;\nvector<int> g = {a, b, c};\n\nsort(g.begin(), g.end());\ncout << g[0] << \" \" << g[2];",
+      "hints": [
+        "اول مرتبش کن.",
+        "بعد اولی g[0] و آخری g[2]"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "50 120"
+        },
+        {
+          "type": "output",
+          "stdin": "9 1 5",
+          "equals": "1 9"
+        }
+      ],
+      "stdin": "80 120 50"
+    }
+  ],
+  "recap": "sort(g.begin(), g.end()) و تموم."
+}

@@ -24,8 +24,20 @@ const show = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('loop'), at: z.enum(['start', 'check', 'work', 'step', 'end']), check: text, step: text, total: z.number().int().max(5), done: z.number().int(), answer: z.boolean().optional() }),
   /** while: پر کردن لیوان */
   z.strictObject({ kind: z.literal('pour'), level: z.number(), max: z.number(), question: text, pouring: z.boolean().optional(), answer: z.boolean().optional() }),
-  /** لیست: سینی با خانه‌های شماره‌دار */
-  z.strictObject({ kind: z.literal('tray'), items: z.array(text).min(1).max(4), icon, at: z.number().int().optional() }),
+  /** لیست و متن: سینی با خانه‌های شماره‌دار. from و to بازه‌ای است که هنوز می‌گردیم */
+  z.strictObject({ kind: z.literal('tray'), items: z.array(text).max(8), icon: icon.optional(), at: z.number().int().optional(), from: z.number().int().optional(), to: z.number().int().optional(), plain: z.boolean().optional() }),
+  /** else if و switch: چند در پشت هم. no درهایی که رد شدند */
+  z.strictObject({ kind: z.literal('doors'), value: text, options: z.array(text).min(2).max(4), no: z.number().int(), open: z.number().int().optional() }),
+  /** جدول و حلقه‌ی تو در تو */
+  z.strictObject({ kind: z.literal('grid'), rows: z.array(z.array(z.string()).min(1).max(5)).min(1).max(3), at: z.tuple([z.number().int(), z.number().int()]).optional() }),
+  /** مرتب‌سازی: میله‌ها. look دو تایی که مقایسه می‌شوند، done چند تا از آخر سر جایشان هستند */
+  z.strictObject({ kind: z.literal('bars'), values: z.array(z.number()).min(2).max(6), look: z.tuple([z.number().int(), z.number().int()]).optional(), done: z.number().int().optional() }),
+  /** struct: فیش‌ها با چند خانه */
+  z.strictObject({ kind: z.literal('cards'), items: z.array(z.strictObject({ title: text, fields: z.array(z.tuple([text, z.string()])).min(1).max(3) })).min(1).max(3), at: z.number().int().optional(), field: text.optional() }),
+  /** تابع داخل تابع و بازگشتی: بشقاب‌های روی هم */
+  z.strictObject({ kind: z.literal('stack'), plates: z.array(text).min(1).max(5), back: z.boolean().optional() }),
+  /** حافظه و اشاره‌گر: کمدهای شماره‌دار */
+  z.strictObject({ kind: z.literal('memory'), cells: z.array(z.strictObject({ name: text, value: text, address: text.optional() })).min(2).max(4), arrow: z.tuple([z.number().int(), z.number().int()]).optional(), at: z.number().int().optional() }),
   /** تابع و filter: دستگاه */
   z.strictObject({ kind: z.literal('machine'), name: text, input: text.optional(), output: text.optional(), at: z.enum(['idle', 'in', 'work', 'out']) }),
   /** هوک‌های وردپرس: ایستگاه‌های ساخته شدن صفحه */
@@ -79,8 +91,8 @@ export const lessonSchema = z.strictObject({
   track: z.enum(['cpp', 'php', 'js']),
   title: text,
   minutes: z.number().min(2).max(5),
-  /** چیزی که بعد از این درس به کافه اضافه می‌شود */
-  reward: z.strictObject({ item: text, name: text }),
+  /** وسیله‌ای که بعد از این درس به کافه اضافه می‌شود. مُهر کارت را همه‌ی درس‌ها دارند. */
+  reward: z.strictObject({ item: text, name: text }).optional(),
   /** wordpress: توابع هوک و شورت‌کد وردپرس از قبل آماده باشند */
   frame: z.strictObject({ before: z.string(), after: z.string(), with: z.literal('wordpress').optional() }),
   steps: z.array(step).min(4).max(6),

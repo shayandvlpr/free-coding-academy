@@ -1,0 +1,239 @@
+{
+  "id": "cpp-09-04-bubble",
+  "track": "cpp",
+  "title": "حباب‌ها: مرتب کردن",
+  "minutes": 5,
+  "frame": {
+    "before": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "قیمت‌ها قاطی‌ان و می‌خوای از ارزون به گرون بچینی. هر دو تا همسایه رو مقایسه کن و اگه برعکس بودن، جاشون رو عوض کن. بزرگ‌ترها مثل حباب می‌رن ته صف. swap همون جابه‌جایی آماده‌ست.",
+      "code": "vector<int> g = {5, 3, 8, 1};\nfor (int r = 0; r < 3; r++) {\n    for (int i = 0; i < 3; i++) {\n        if (g[i] > g[i + 1]) {\n            swap(g[i], g[i + 1]);\n        }\n    }\n}\nfor (int x : g) cout << x << \" \";",
+      "output": "1 3 5 8",
+      "try": "عددها رو عوض کن. همیشه مرتب می‌شن؟",
+      "scene": [
+        {
+          "line": 1,
+          "say": "قاطی‌پاتی!",
+          "show": {
+            "kind": "bars",
+            "values": [
+              5,
+              3,
+              8,
+              1
+            ]
+          }
+        },
+        {
+          "line": 4,
+          "say": "5 و 3: برعکسن!",
+          "show": {
+            "kind": "bars",
+            "values": [
+              5,
+              3,
+              8,
+              1
+            ],
+            "look": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "line": 5,
+          "say": "جابه‌جا شدن.",
+          "show": {
+            "kind": "bars",
+            "values": [
+              3,
+              5,
+              8,
+              1
+            ],
+            "look": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "line": 4,
+          "say": "5 و 8: خوبن، دست نمی‌زنم.",
+          "show": {
+            "kind": "bars",
+            "values": [
+              3,
+              5,
+              8,
+              1
+            ],
+            "look": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "line": 5,
+          "say": "8 و 1 برعکس بودن. حباب 8 رسید ته!",
+          "show": {
+            "kind": "bars",
+            "values": [
+              3,
+              5,
+              1,
+              8
+            ],
+            "look": [
+              2,
+              3
+            ],
+            "done": 1
+          }
+        },
+        {
+          "line": 5,
+          "say": "دور دوم: 5 و 1 جابه‌جا شدن.",
+          "show": {
+            "kind": "bars",
+            "values": [
+              3,
+              1,
+              5,
+              8
+            ],
+            "look": [
+              1,
+              2
+            ],
+            "done": 2
+          }
+        },
+        {
+          "line": 5,
+          "say": "دور سوم: 3 و 1 هم.",
+          "show": {
+            "kind": "bars",
+            "values": [
+              1,
+              3,
+              5,
+              8
+            ],
+            "look": [
+              0,
+              1
+            ],
+            "done": 3
+          }
+        },
+        {
+          "line": 9,
+          "say": "همه سر جاشونن!",
+          "print": "1 3 5 8 ",
+          "show": {
+            "kind": "bars",
+            "values": [
+              1,
+              3,
+              5,
+              8
+            ],
+            "done": 4
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این بار فقط یه دور می‌زنیم.",
+      "code": "vector<int> g = {3, 2, 1};\nfor (int i = 0; i < 2; i++) {\n    if (g[i] > g[i + 1]) swap(g[i], g[i + 1]);\n}\ncout << g[0] << g[1] << g[2];",
+      "options": [
+        {
+          "text": "123",
+          "why": "برای این باید یه دور دیگه هم بزنیم."
+        },
+        {
+          "text": "213",
+          "correct": true,
+          "why": "آفرین! فقط 3 به ته رسید."
+        },
+        {
+          "text": "321",
+          "why": "دو تا جابه‌جایی انجام شد."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "این بار از گرون به ارزون بچین.",
+      "code": "vector<int> g = {2, 9, 4};\nfor (int r = 0; r < 2; r++) {\n    for (int i = 0; i < 2; i++) {\n        if (g[i] ___ g[i + 1]) swap(g[i], g[i + 1]);\n    }\n}\ncout << g[0] << g[1] << g[2];",
+      "choices": [
+        ">",
+        "==",
+        "<"
+      ],
+      "answer": [
+        "<"
+      ],
+      "output": "942",
+      "why": "حالا وقتی اولی کوچیک‌تره باید بره عقب."
+    },
+    {
+      "type": "fix",
+      "question": "هنوز مرتب نشده! انگار کم دور زدیم.",
+      "code": "vector<int> g = {4, 3, 2};\nfor (int r = 0; r < 1; r++) {\n    for (int i = 0; i < 2; i++) {\n        if (g[i] > g[i + 1]) swap(g[i], g[i + 1]);\n    }\n}\ncout << g[0] << g[1] << g[2];",
+      "solution": "vector<int> g = {4, 3, 2};\nfor (int r = 0; r < 2; r++) {\n    for (int i = 0; i < 2; i++) {\n        if (g[i] > g[i + 1]) swap(g[i], g[i + 1]);\n    }\n}\ncout << g[0] << g[1] << g[2];",
+      "hints": [
+        "هر دور فقط یه حباب رو می‌بره ته.",
+        "r < 1 رو بکن r < 2"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "234"
+        },
+        {
+          "type": "source",
+          "matches": "swap",
+          "message": "بذار حلقه‌ها مرتبش کنن."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "سه تا قیمت می‌گیری. با حباب‌ها از ارزون به گرون مرتبشون کن. چاپ آخرش آماده‌ست.",
+      "starter": "int a, b, c;\ncin >> a >> b >> c;\nvector<int> g = {a, b, c};\n\n// اینجا مرتبش کن\n\n\nfor (int x : g) cout << x << \" \";",
+      "solution": "int a, b, c;\ncin >> a >> b >> c;\nvector<int> g = {a, b, c};\n\nfor (int r = 0; r < 2; r++) {\n    for (int i = 0; i < 2; i++) {\n        if (g[i] > g[i + 1]) swap(g[i], g[i + 1]);\n    }\n}\n\nfor (int x : g) cout << x << \" \";",
+      "hints": [
+        "دو تا حلقه‌ی تو در تو، هر کدوم 2 بار.",
+        "همسایه‌ها: g[i] و g[i + 1]",
+        "if (g[i] > g[i + 1]) swap(g[i], g[i + 1]);"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "1 2 3"
+        },
+        {
+          "type": "output",
+          "stdin": "9 8 7",
+          "equals": "7 8 9"
+        },
+        {
+          "type": "output",
+          "stdin": "1 5 2",
+          "equals": "1 2 5"
+        }
+      ],
+      "stdin": "3 1 2"
+    }
+  ],
+  "recap": "همسایه‌ها رو مقایسه کن، برعکس بودن جابه‌جا کن، دوباره بگرد."
+}

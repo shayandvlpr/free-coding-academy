@@ -1,0 +1,264 @@
+{
+  "id": "cpp-09-02-binary",
+  "track": "cpp",
+  "title": "نصف کن: حدس باهوش",
+  "minutes": 5,
+  "frame": {
+    "before": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "یه عدد بین 1 تا 100 توی ذهنمه. تو می‌گی 50، من می‌گم «بیشتر». نصف عددها پرید! توی لیست مرتب هم همین کار رو کن: وسط رو نگاه کن و نصف بی‌خودی رو دور بریز.",
+      "code": "vector<int> g = {10, 20, 30, 40, 50, 60, 70};\nint lo = 0, hi = 6;\nwhile (lo <= hi) {\n    int mid = (lo + hi) / 2;\n    if (g[mid] == 60) {\n        cout << mid;\n        break;\n    }\n    if (g[mid] < 60) lo = mid + 1;\n    else hi = mid - 1;\n}",
+      "output": "5",
+      "try": "هر دو تا 60 رو بکن 20.",
+      "scene": [
+        {
+          "line": 2,
+          "say": "دنبال 60 می‌گردم. کل لیست: از 0 تا 6",
+          "boxes": [
+            {
+              "name": "lo",
+              "value": "0",
+              "icon": "count"
+            },
+            {
+              "name": "hi",
+              "value": "6",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "10",
+              "20",
+              "30",
+              "40",
+              "50",
+              "60",
+              "70"
+            ],
+            "from": 0,
+            "to": 6
+          }
+        },
+        {
+          "line": 4,
+          "say": "وسط: خونه‌ی 3، یعنی 40",
+          "boxes": [
+            {
+              "name": "lo",
+              "value": "0",
+              "icon": "count"
+            },
+            {
+              "name": "hi",
+              "value": "6",
+              "icon": "count"
+            },
+            {
+              "name": "mid",
+              "value": "3",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "10",
+              "20",
+              "30",
+              "40",
+              "50",
+              "60",
+              "70"
+            ],
+            "at": 3,
+            "from": 0,
+            "to": 6
+          }
+        },
+        {
+          "line": 9,
+          "say": "40 کمه! پس چپی‌ها همه پریدن.",
+          "boxes": [
+            {
+              "name": "lo",
+              "value": "4",
+              "icon": "count"
+            },
+            {
+              "name": "hi",
+              "value": "6",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "10",
+              "20",
+              "30",
+              "40",
+              "50",
+              "60",
+              "70"
+            ],
+            "from": 4,
+            "to": 6
+          }
+        },
+        {
+          "line": 4,
+          "say": "وسط جدید: خونه‌ی 5",
+          "boxes": [
+            {
+              "name": "lo",
+              "value": "4",
+              "icon": "count"
+            },
+            {
+              "name": "hi",
+              "value": "6",
+              "icon": "count"
+            },
+            {
+              "name": "mid",
+              "value": "5",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "10",
+              "20",
+              "30",
+              "40",
+              "50",
+              "60",
+              "70"
+            ],
+            "at": 5,
+            "from": 4,
+            "to": 6
+          }
+        },
+        {
+          "line": 6,
+          "say": "60! فقط با 2 تا نگاه پیدا شد.",
+          "boxes": [
+            {
+              "name": "mid",
+              "value": "5",
+              "icon": "count"
+            }
+          ],
+          "print": "5",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "10",
+              "20",
+              "30",
+              "40",
+              "50",
+              "60",
+              "70"
+            ],
+            "at": 5,
+            "from": 5,
+            "to": 5
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "از 1000 تا چیز، هر بار نصفش رو دور می‌ریزیم. چند بار تا به 1 برسیم؟",
+      "code": "int n = 1000;\nint k = 0;\nwhile (n > 1) {\n    n = n / 2;\n    k++;\n}\ncout << k;",
+      "options": [
+        {
+          "text": "500",
+          "why": "این مال یکی‌یکی گشتنه. نصف کردن خیلی سریع‌تره!"
+        },
+        {
+          "text": "9",
+          "correct": true,
+          "why": "آفرین! 1000 تا چیز، فقط 9 قدم."
+        },
+        {
+          "text": "1000",
+          "why": "هر بار نصف می‌شه، نه یکی کم."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "وسط دو تا شماره رو چطور پیدا می‌کنیم؟",
+      "code": "int lo = 4, hi = 10;\nint mid = (lo + hi) / ___;\ncout << mid;",
+      "choices": [
+        "10",
+        "1",
+        "2"
+      ],
+      "answer": [
+        "2"
+      ],
+      "output": "7"
+    },
+    {
+      "type": "fix",
+      "question": "دنبال 10 می‌گرده، ولی گیر کرده و تموم نمی‌شه! وقتی عدد وسط زیادیه، باید بیای عقب.",
+      "code": "vector<int> g = {10, 20, 30};\nint lo = 0, hi = 2;\nwhile (lo <= hi) {\n    int mid = (lo + hi) / 2;\n    if (g[mid] == 10) {\n        cout << mid;\n        break;\n    }\n    if (g[mid] < 10) lo = mid + 1;\n    else hi = mid + 1;\n}",
+      "solution": "vector<int> g = {10, 20, 30};\nint lo = 0, hi = 2;\nwhile (lo <= hi) {\n    int mid = (lo + hi) / 2;\n    if (g[mid] == 10) {\n        cout << mid;\n        break;\n    }\n    if (g[mid] < 10) lo = mid + 1;\n    else hi = mid - 1;\n}",
+      "hints": [
+        "hi باید کوچیک‌تر بشه تا نصف راست بپره.",
+        "hi = mid - 1;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "0"
+        },
+        {
+          "type": "source",
+          "matches": "mid\\s*-\\s*1",
+          "message": "hi رو ببر قبل از وسط: mid - 1"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "بازی حدس! x بین 1 تا 100 ـه. هر بار وسط رو حدس بزن و بگو با چند حدس پیداش کردی.",
+      "starter": "int x;\ncin >> x;\nint lo = 1, hi = 100;\nint n = 0;\n\n// از اینجا بنویس\n",
+      "solution": "int x;\ncin >> x;\nint lo = 1, hi = 100;\nint n = 0;\n\nwhile (true) {\n    int mid = (lo + hi) / 2;\n    n++;\n    if (mid == x) break;\n    if (mid < x) lo = mid + 1;\n    else hi = mid - 1;\n}\ncout << n;",
+      "hints": [
+        "حلقه: int mid = (lo + hi) / 2; و n++;",
+        "اگه mid == x بود، break.",
+        "کم بود lo = mid + 1; زیاد بود hi = mid - 1;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "2"
+        },
+        {
+          "type": "output",
+          "stdin": "50",
+          "equals": "1"
+        },
+        {
+          "type": "output",
+          "stdin": "75",
+          "equals": "2"
+        }
+      ],
+      "stdin": "25"
+    }
+  ],
+  "recap": "لیست مرتبه؟ وسط رو نگاه کن و نصفش رو دور بریز."
+}

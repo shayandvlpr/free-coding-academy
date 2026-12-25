@@ -163,21 +163,154 @@ function Pour({ level, max, question, pouring, answer }: Of<'pour'>) {
   );
 }
 
-function Tray({ items, icon, at }: Of<'tray'>) {
-  const width = 84;
-  const start = 180 - (items.length * width) / 2;
+function Tray({ items, icon, at, from = 0, to = 99, plain }: Of<'tray'>) {
+  const width = Math.min(84, 336 / Math.max(items.length, 3));
+  const span = Math.max(items.length, 3) * width;
+  const start = 180 - (items.length || 3) * width / 2;
+  const tall = icon ? 64 : 48;
   return (
     <>
-      <rect x={start - 8} y="106" width={items.length * width + 16} height="14" rx="7" fill="var(--wood)" />
+      <rect x={180 - span / 2 - 8} y="106" width={span + 16} height="14" rx="7" fill="var(--wood)" />
+      {items.length === 0 && <Text x={180} y={90} fill="var(--muted)">خالیه</Text>}
       {items.map((item, i) => (
-        <g key={i} opacity={at === undefined || at === i ? 1 : 0.5} style={{ ...FADE }}>
-          <rect x={start + i * width + 4} y="42" width={width - 8} height="64" rx="12" fill={at === i ? CREMA : 'var(--raised)'} stroke="var(--line)" strokeWidth={at === i ? 0 : 2} style={FADE} />
-          <svg x={start + i * width + width / 2 - 14} y="46" width="28" height="28"><Thing name={icon} className="" /></svg>
-          <Text x={start + i * width + width / 2} y={95} size={12} mono fill={at === i ? INK : 'var(--ink)'}>{item}</Text>
-          <circle cx={start + i * width + width / 2} cy="133" r="12" fill={NAVY} /><Text x={start + i * width + width / 2} y={138} mono fill="#fff">{i}</Text>
+        <g key={i} opacity={i < from || i > to ? 0.22 : at === undefined || at === i ? 1 : 0.55} style={FADE}>
+          <g className="a-pop" style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
+            <rect x={start + i * width + 3} y={106 - tall} width={width - 6} height={tall} rx="11" fill={at === i ? CREMA : 'var(--raised)'} stroke="var(--line)" strokeWidth={at === i ? 0 : 2} style={FADE} />
+            {icon && <svg x={start + i * width + width / 2 - 14} y="46" width="28" height="28"><Thing name={icon} className="" /></svg>}
+            <Text x={start + i * width + width / 2} y={icon ? 95 : 88} size={icon ? Math.min(12, width / 6) : 17} mono fill={at === i ? INK : 'var(--ink)'}>{item}</Text>
+          </g>
+          {!plain && <><circle cx={start + i * width + width / 2} cy="134" r="11" fill={NAVY} /><Text x={start + i * width + width / 2} y={139} mono fill="#fff">{i}</Text></>}
         </g>
       ))}
-      {at !== undefined && <g style={{ ...MOVE, transform: `translate(${start + at * width + width / 2}px, 26px)` }}><path className="a-hop" d="M-10-10H10L0 8z" fill="var(--crema-text)" /></g>}
+      {at !== undefined && <g style={{ ...MOVE, transform: `translate(${start + at * width + width / 2}px, ${98 - tall}px)` }}><path className="a-hop" d="M-10-10H10L0 6z" fill="var(--crema-text)" /></g>}
+    </>
+  );
+}
+
+/** ردیف درها: مشتری از اولی می‌پرسد تا یکی باز شود. */
+function Doors({ value, options, no, open }: Of<'doors'>) {
+  const width = 344 / options.length;
+  const at = open ?? Math.min(no, options.length - 1);
+  return (
+    <>
+      <Ask x={180} y={20} text={value} />
+      {options.map((option, i) => {
+        const x = 8 + i * width + width / 2;
+        const color = open === i ? GREEN : i < no ? RED : 'var(--raised)';
+        return (
+          <g key={option} opacity={open !== undefined && open !== i ? 0.45 : 1} style={FADE}>
+            <rect x={x - 25} y="46" width="50" height="62" rx="7" fill={open === i ? '#ffe6a8' : 'var(--line)'} style={FADE} />
+            <rect x={x - 21} y="50" width="42" height="58" rx="5" fill="#8f5c38" style={{ ...MOVE, transformBox: 'fill-box', transformOrigin: 'left', transform: open === i ? 'scaleX(.22)' : 'none' }} />
+            <rect x={x - width / 2 + 4} y="116" width={width - 8} height="28" rx="10" fill={color} stroke="var(--line)" strokeWidth={color === 'var(--raised)' ? 2 : 0} style={FADE} />
+            <Text x={x} y={134} size={option.length > 9 ? 10 : 12} mono fill={color === 'var(--raised)' ? 'var(--ink)' : INK}>{option}</Text>
+          </g>
+        );
+      })}
+      <Customer x={8 + at * width + width / 2 - 13} y={62} />
+    </>
+  );
+}
+
+function Grid({ rows, at }: Of<'grid'>) {
+  const [w, h] = [46, 36];
+  const left = 196 - (rows[0].length * w) / 2, top = 84 - (rows.length * h) / 2;
+  return (
+    <>
+      {rows[0].map((_, c) => <Text key={c} x={left + c * w + w / 2} y={top - 8} mono fill={at?.[1] === c ? 'var(--crema-text)' : 'var(--muted)'}>{c}</Text>)}
+      {rows.map((row, r) => (
+        <g key={r}>
+          <Text x={left - 16} y={top + r * h + 23} mono fill={at?.[0] === r ? 'var(--crema-text)' : 'var(--muted)'}>{r}</Text>
+          {row.map((cell, c) => {
+            const here = at?.[0] === r && at[1] === c;
+            return (
+              <g key={c}>
+                <rect x={left + c * w + 2} y={top + r * h + 2} width={w - 4} height={h - 4} rx="9" fill={here ? CREMA : 'var(--raised)'} stroke={at && (at[0] === r || at[1] === c) && !here ? CREMA : 'var(--line)'} strokeWidth={here ? 0 : 2} style={FADE} />
+                {cell && <g key={cell} className="a-pop" style={{ transformBox: 'fill-box', transformOrigin: 'center' }}><Text x={left + c * w + w / 2} y={top + r * h + 24} size={16} mono fill={here ? INK : 'var(--ink)'}>{cell}</Text></g>}
+              </g>
+            );
+          })}
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** میله‌ها با مقدارشان شناخته می‌شوند، پس جابه‌جایی‌شان دیده می‌شود. */
+function Bars({ values, look, done = 0 }: Of<'bars'>) {
+  const gap = Math.min(62, 330 / values.length), start = 180 - (values.length * gap) / 2, max = Math.max(...values);
+  return (
+    <>
+      <path d="M20 134h320" stroke="var(--wood)" strokeWidth="8" strokeLinecap="round" />
+      {[...values].sort((a, b) => a - b).map((value) => {
+        const i = values.indexOf(value), height = 26 + (value / max) * 72;
+        return (
+          <g key={value} style={{ ...MOVE, transform: `translateX(${start + i * gap}px)` }}>
+            <rect x="6" y={130 - height} width={gap - 12} height={height} rx="9" fill={look?.includes(i) ? CREMA : i >= values.length - done ? GREEN : '#7fb0ff'} style={FADE} />
+            <Text x={gap / 2} y={122} size={16} mono fill={INK}>{value}</Text>
+          </g>
+        );
+      })}
+      {look && <g style={{ ...MOVE, transform: `translateX(${start + look[0] * gap + gap}px)` }}><path d="M-26 14q26-14 52 0M-26 14l3-9M-26 14l9 1M26 14l-3-9M26 14l-9 1" fill="none" stroke="var(--crema-text)" strokeWidth="3" strokeLinecap="round" /></g>}
+    </>
+  );
+}
+
+function Cards({ items, at, field }: Of<'cards'>) {
+  const width = Math.min(150, 344 / items.length), start = 180 - (items.length * width) / 2;
+  return items.map(({ title, fields }, i) => {
+    const x = start + i * width, lit = at === i;
+    return (
+      <g key={i} opacity={at === undefined || lit ? 1 : 0.5} style={{ ...MOVE, transition: 'transform .5s, opacity .35s', transform: lit ? 'translateY(-4px)' : 'none' }}>
+        <rect x={x + 5} y="20" width={width - 10} height={34 + fields.length * 31} rx="14" fill="#fffdf6" stroke={lit ? CREMA : '#d5d9ef'} strokeWidth={lit ? 3.500 : 2} style={FADE} />
+        <Text x={x + width / 2} y={41} mono fill="#8a4a12">{title}</Text>
+        {fields.map(([name, value], k) => {
+          const here = lit && field === name;
+          return (
+            <g key={name}>
+              <rect x={x + 12} y={50 + k * 31} width={width - 24} height="26" rx="8" fill={here ? CREMA : '#eceefa'} style={FADE} />
+              <text x={x + 19} y={67 + k * 31} fontSize="10.500" fill="#4a4e78" style={{ fontFamily: 'var(--font-mono)', direction: 'ltr' }}>{name}</text>
+              <text key={value} x={x + width - 19} y={68 + k * 31} textAnchor="end" fontSize="12.500" fontWeight="700" fill={INK} style={{ fontFamily: 'var(--font-mono)', direction: 'ltr' }}>{value}</text>
+            </g>
+          );
+        })}
+      </g>
+    );
+  });
+}
+
+function Stack({ plates, back }: Of<'stack'>) {
+  return (
+    <>
+      <path d="M70 146h220" stroke="var(--wood)" strokeWidth="8" strokeLinecap="round" />
+      {plates.map((plate, i) => {
+        const top = i === plates.length - 1, y = 116 - i * 27;
+        return (
+          <g key={i + plate} className={top && !back ? 'a-drop' : ''}>
+            <rect x="96" y={y} width="168" height="25" rx="11" fill={top ? (back ? GREEN : CREMA) : 'var(--raised)'} stroke="var(--line)" strokeWidth={top ? 0 : 2} style={FADE} />
+            <Text x={180} y={y + 17} mono fill={top ? INK : 'var(--muted)'}>{plate}</Text>
+          </g>
+        );
+      })}
+      <Text x={312} y={126 - (plates.length - 1) * 27 + 8} size={12} fill="var(--muted)">{back ? 'برگشت' : plates.length > 1 ? 'رفت بالا' : ''}</Text>
+    </>
+  );
+}
+
+function Memory({ cells, arrow, at }: Of<'memory'>) {
+  const width = 344 / cells.length, x = (i: number) => 8 + i * width + width / 2;
+  return (
+    <>
+      {cells.map((cell, i) => (
+        <g key={i}>
+          <rect x={x(i) - 36} y="62" width="72" height="56" rx="12" fill={at === i ? CREMA : 'var(--raised)'} stroke="var(--line)" strokeWidth={at === i ? 0 : 2.500} style={FADE} />
+          <g key={cell.value} className="a-pop" style={{ transformBox: 'fill-box', transformOrigin: 'center' }}><Text x={x(i)} y={96} size={cell.value.length > 5 ? 12 : 18} mono fill={at === i ? INK : 'var(--ink)'}>{cell.value}</Text></g>
+          <Text x={x(i)} y={138} mono fill="var(--crema-text)">{cell.name}</Text>
+          {cell.address && <Text x={x(i)} y={154} size={10.500} mono fill="var(--muted)">{cell.address}</Text>}
+        </g>
+      ))}
+      {arrow && <g key={arrow.join()} className="a-pop" style={{ transformBox: 'fill-box', transformOrigin: 'center' }} fill="none" stroke="var(--crema-text)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+        <path d={`M${x(arrow[0])} 54C${x(arrow[0])} 12 ${x(arrow[1])} 12 ${x(arrow[1])} 52`} /><path d={`M${x(arrow[1]) - 8} 44l8 10 8-10`} />
+      </g>}
     </>
   );
 }
@@ -231,10 +364,10 @@ function Hooks({ stations, hung, at }: Of<'hooks'>) {
   );
 }
 
-const DRAW: { [K in Show['kind']]: (show: Of<K>) => ReactNode } = { fork: Fork, scale: Scale, locks: Locks, loop: Loop, pour: Pour, tray: Tray, machine: Machine, hooks: Hooks };
+const DRAW: { [K in Show['kind']]: (show: Of<K>) => ReactNode } = { fork: Fork, scale: Scale, locks: Locks, loop: Loop, pour: Pour, tray: Tray, machine: Machine, hooks: Hooks, doors: Doors, grid: Grid, bars: Bars, cards: Cards, stack: Stack, memory: Memory };
 
 /** تصویر داستانی یک فریم. بین فریم‌ها همان عنصرها می‌مانند، پس حرکت‌ها نرم است. */
 export function Story({ show }: { show: Show }) {
   const Draw = DRAW[show.kind] as (show: Show) => ReactNode;
-  return <svg viewBox="0 0 360 156" className="block w-full select-none px-2 pt-3" direction="ltr" aria-hidden="true"><Draw {...show} /></svg>;
+  return <svg viewBox="0 0 360 160" className="block w-full select-none px-2 pt-3" direction="ltr" aria-hidden="true"><Draw {...show} /></svg>;
 }

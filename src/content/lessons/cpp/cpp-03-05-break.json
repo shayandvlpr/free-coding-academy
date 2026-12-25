@@ -1,0 +1,219 @@
+{
+  "id": "cpp-03-05-break",
+  "track": "cpp",
+  "title": "break و continue: بسه! بعدی!",
+  "minutes": 4,
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "توی صف، نفر 2 رفته تلفن جواب بده: ازش رد شو، برو نفر بعد. این می‌شه continue. نفر 4 که رسید، قهوه تموم شد: کل صف تعطیل. این می‌شه break.",
+      "code": "for (int i = 1; i <= 5; i++) {\n    if (i == 2) continue;\n    if (i == 4) break;\n    cout << \"Moshtari \" << i << endl;\n}",
+      "output": "Moshtari 1\nMoshtari 3",
+      "try": "خط break رو پاک کن و اجرا کن.",
+      "scene": [
+        {
+          "line": 4,
+          "say": "نفر 1: قهوه‌ش رو گرفت.",
+          "boxes": [
+            {
+              "name": "i",
+              "value": "1",
+              "icon": "count"
+            }
+          ],
+          "print": "Moshtari 1\n",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "at": 0,
+            "icon": "person",
+            "plain": true
+          }
+        },
+        {
+          "line": 2,
+          "say": "نفر 2: continue! بقیه‌ی این دور رو ول کن، برو بعدی.",
+          "boxes": [
+            {
+              "name": "i",
+              "value": "2",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "at": 1,
+            "icon": "person",
+            "plain": true
+          }
+        },
+        {
+          "line": 4,
+          "say": "نفر 3: گرفت.",
+          "boxes": [
+            {
+              "name": "i",
+              "value": "3",
+              "icon": "count"
+            }
+          ],
+          "print": "Moshtari 3\n",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "at": 2,
+            "icon": "person",
+            "plain": true
+          }
+        },
+        {
+          "line": 3,
+          "say": "نفر 4: break! کل حلقه تموم.",
+          "boxes": [
+            {
+              "name": "i",
+              "value": "4",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "at": 3,
+            "icon": "person",
+            "plain": true
+          }
+        },
+        {
+          "line": 5,
+          "say": "به نفر 5 اصلاً نرسیدیم.",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "icon": "person",
+            "plain": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این کد چی چاپ می‌کنه؟",
+      "code": "for (int i = 1; i <= 5; i++) {\n    if (i == 3) break;\n    cout << i;\n}",
+      "options": [
+        {
+          "text": "123",
+          "why": "break قبل از چاپ 3 اومد."
+        },
+        {
+          "text": "1245",
+          "why": "این کار continue ـه. break کلاً تموم می‌کنه."
+        },
+        {
+          "text": "12",
+          "correct": true,
+          "why": "آفرین! به 3 که رسید، از حلقه پرید بیرون."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "فقط از 3 رد شو، ولی بقیه رو چاپ کن.",
+      "code": "for (int i = 1; i <= 4; i++) {\n    if (i == 3) ___;\n    cout << i;\n}",
+      "choices": [
+        "break",
+        "return",
+        "continue"
+      ],
+      "answer": [
+        "continue"
+      ],
+      "output": "124"
+    },
+    {
+      "type": "fix",
+      "question": "قهوه برای نفر 3 نمونده. ولی باز هم صداش می‌زنه!",
+      "code": "for (int i = 1; i <= 5; i++) {\n    cout << \"Nafar \" << i << endl;\n    if (i == 3) break;\n}",
+      "solution": "for (int i = 1; i <= 5; i++) {\n    if (i == 3) break;\n    cout << \"Nafar \" << i << endl;\n}",
+      "hints": [
+        "کامپیوتر از بالا به پایین می‌ره. اول چاپ کرد، بعد پرسید.",
+        "خط if رو ببر بالای cout."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Nafar 1\nNafar 2"
+        },
+        {
+          "type": "source",
+          "matches": "break",
+          "message": "break رو نگه دار، فقط جاش رو عوض کن."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "قیمت‌ها یکی‌یکی میان. هر وقت 0 اومد یعنی «تموم». جمعشون رو چاپ کن.",
+      "starter": "int total = 0;\nint x;\n\n// از اینجا بنویس\n",
+      "solution": "int total = 0;\nint x;\n\nwhile (true) {\n    cin >> x;\n    if (x == 0) break;\n    total = total + x;\n}\ncout << total;",
+      "hints": [
+        "while (true) یعنی تا ابد، مگه break بیاد.",
+        "داخل حلقه: cin >> x; بعد if (x == 0) break;",
+        "بعدش x رو بنداز توی قلک، و بیرون حلقه چاپ کن."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "80000"
+        },
+        {
+          "type": "output",
+          "stdin": "10 0",
+          "equals": "10"
+        },
+        {
+          "type": "output",
+          "stdin": "1 2 3 4 0",
+          "equals": "10"
+        }
+      ],
+      "stdin": "50000 30000 0"
+    }
+  ],
+  "recap": "continue یعنی «این یکی نه، بعدی». break یعنی «کلاً بسه»."
+}

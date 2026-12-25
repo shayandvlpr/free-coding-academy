@@ -1,0 +1,212 @@
+{
+  "id": "cpp-08-01-struct",
+  "track": "cpp",
+  "title": "struct: فیش سفارش",
+  "minutes": 5,
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n",
+    "after": ""
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "یه سفارش هم اسم داره، هم قیمت. به‌جای دو تا ظرف جدا، یه فیش طراحی می‌کنی که هر دو رو کنار هم نگه داره. به طرح فیش می‌گن struct. با نقطه به خونه‌های فیش می‌رسی.",
+      "code": "struct Order {\n    string name;\n    int price;\n};\n\nint main() {\n    Order o;\n    o.name = \"Latte\";\n    o.price = 90;\n    cout << o.name << \" \" << o.price;\n}",
+      "output": "Latte 90",
+      "try": "یه خونه‌ی دیگه به فیش اضافه کن: int count;",
+      "scene": [
+        {
+          "line": 1,
+          "say": "این فقط طرح فیشه، هنوز فیشی چاپ نشده.",
+          "show": {
+            "kind": "cards",
+            "items": [
+              {
+                "title": "Order",
+                "fields": [
+                  [
+                    "name",
+                    ""
+                  ],
+                  [
+                    "price",
+                    ""
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "line": 7,
+          "say": "یه فیش واقعی ساختم به اسم o",
+          "show": {
+            "kind": "cards",
+            "items": [
+              {
+                "title": "o",
+                "fields": [
+                  [
+                    "name",
+                    ""
+                  ],
+                  [
+                    "price",
+                    ""
+                  ]
+                ]
+              }
+            ],
+            "at": 0
+          }
+        },
+        {
+          "line": 8,
+          "say": "خونه‌ی name رو پر کردم.",
+          "show": {
+            "kind": "cards",
+            "items": [
+              {
+                "title": "o",
+                "fields": [
+                  [
+                    "name",
+                    "Latte"
+                  ],
+                  [
+                    "price",
+                    ""
+                  ]
+                ]
+              }
+            ],
+            "at": 0,
+            "field": "name"
+          }
+        },
+        {
+          "line": 9,
+          "say": "خونه‌ی price رو هم.",
+          "show": {
+            "kind": "cards",
+            "items": [
+              {
+                "title": "o",
+                "fields": [
+                  [
+                    "name",
+                    "Latte"
+                  ],
+                  [
+                    "price",
+                    "90"
+                  ]
+                ]
+              }
+            ],
+            "at": 0,
+            "field": "price"
+          }
+        },
+        {
+          "line": 10,
+          "say": "هر دو کنار همن، گم نمی‌شن.",
+          "print": "Latte 90",
+          "show": {
+            "kind": "cards",
+            "items": [
+              {
+                "title": "o",
+                "fields": [
+                  [
+                    "name",
+                    "Latte"
+                  ],
+                  [
+                    "price",
+                    "90"
+                  ]
+                ]
+              }
+            ],
+            "at": 0
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "از روی فیش a کپی گرفتیم.",
+      "code": "struct Order {\n    string name;\n    int price;\n};\n\nint main() {\n    Order a = {\"Chai\", 50};\n    Order b = a;\n    b.price = 70;\n    cout << a.price;\n}",
+      "options": [
+        {
+          "text": "70",
+          "why": "فقط کپی عوض شد."
+        },
+        {
+          "text": "50",
+          "correct": true,
+          "why": "آفرین! فیش a دست نخورد."
+        },
+        {
+          "text": "120",
+          "why": "جمعی در کار نیست."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "با چی به خونه‌ی فیش می‌رسیم؟",
+      "code": "struct Order {\n    string name;\n    int price;\n};\n\nint main() {\n    Order o = {\"Cake\", 120};\n    cout << o___price;\n}",
+      "choices": [
+        ",",
+        ".",
+        "::"
+      ],
+      "answer": [
+        "."
+      ],
+      "output": "120"
+    },
+    {
+      "type": "fix",
+      "question": "طرح فیش یه چیز کوچیک آخرش کم داره.",
+      "code": "struct Order {\n    int price;\n}\n\nint main() {\n    Order o = {90};\n    cout << o.price;\n}",
+      "solution": "struct Order {\n    int price;\n};\n\nint main() {\n    Order o = {90};\n    cout << o.price;\n}",
+      "hints": [
+        "آخر struct رو نگاه کن.",
+        "بعد از } یه ; لازمه."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "90"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "طرح کارت مشتری رو بساز: Customer با یه string به اسم name و یه int به اسم cups.",
+      "starter": "// اینجا struct Customer رو بساز\n\n\nint main() {\n    Customer c;\n    cin >> c.name >> c.cups;\n    cout << c.name << \": \" << c.cups;\n}",
+      "solution": "struct Customer {\n    string name;\n    int cups;\n};\n\nint main() {\n    Customer c;\n    cin >> c.name >> c.cups;\n    cout << c.name << \": \" << c.cups;\n}",
+      "hints": [
+        "struct Customer { ... };",
+        "داخلش: string name; و int cups;",
+        "; آخر } یادت نره."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Sara: 7"
+        },
+        {
+          "type": "output",
+          "stdin": "Reza 2",
+          "equals": "Reza: 2"
+        }
+      ],
+      "stdin": "Sara 7"
+    }
+  ],
+  "recap": "struct طرح فیشه: چند تا ظرف کنار هم با یه اسم."
+}

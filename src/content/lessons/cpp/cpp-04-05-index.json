@@ -1,0 +1,185 @@
+{
+  "id": "cpp-04-05-index",
+  "track": "cpp",
+  "title": "با شماره برو: همه‌چی گرون شد",
+  "minutes": 5,
+  "frame": {
+    "before": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "قیمت همه‌چی 10 تومن رفت بالا. باید سر هر خونه بری و خودش رو عوض کنی. پس با شماره می‌ری: i از 0 تا قبل از size. توی حلقه، g[i] یعنی «خونه‌ای که الان جلوشم».",
+      "code": "vector<int> g = {50, 80, 120};\nfor (int i = 0; i < g.size(); i++) {\n    g[i] = g[i] + 10;\n}\ncout << g[0] << \" \" << g[2];",
+      "output": "60 130",
+      "try": "10 رو بکن 100.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "قیمت‌های دیروز",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "50",
+              "80",
+              "120"
+            ],
+            "icon": "money"
+          }
+        },
+        {
+          "line": 3,
+          "say": "خونه‌ی 0: 50 شد 60",
+          "boxes": [
+            {
+              "name": "i",
+              "value": "0",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "60",
+              "80",
+              "120"
+            ],
+            "at": 0,
+            "icon": "money"
+          }
+        },
+        {
+          "line": 3,
+          "say": "خونه‌ی 1: 80 شد 90",
+          "boxes": [
+            {
+              "name": "i",
+              "value": "1",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "60",
+              "90",
+              "120"
+            ],
+            "at": 1,
+            "icon": "money"
+          }
+        },
+        {
+          "line": 3,
+          "say": "خونه‌ی 2: 120 شد 130",
+          "boxes": [
+            {
+              "name": "i",
+              "value": "2",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "tray",
+            "items": [
+              "60",
+              "90",
+              "130"
+            ],
+            "at": 2,
+            "icon": "money"
+          }
+        },
+        {
+          "line": 5,
+          "say": "i شد 3، ولی خونه‌ی 3 نداریم. تموم!",
+          "print": "60 130",
+          "show": {
+            "kind": "tray",
+            "items": [
+              "60",
+              "90",
+              "130"
+            ],
+            "icon": "money"
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "شماره‌ی خونه‌ها رو چاپ می‌کنه.",
+      "code": "for (int i = 0; i < 3; i++) {\n    cout << i;\n}",
+      "options": [
+        {
+          "text": "123",
+          "why": "از 0 شروع کردیم."
+        },
+        {
+          "text": "012",
+          "correct": true,
+          "why": "آفرین! سه تا خونه: 0 و 1 و 2."
+        },
+        {
+          "text": "0123",
+          "why": "i < 3 یعنی خود 3 نه."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "از کدوم خونه شروع کنیم تا هیچی جا نمونه؟",
+      "code": "vector<string> menu = {\"Qahve \", \"Chai \"};\nfor (int i = ___; i < menu.size(); i++) {\n    cout << menu[i];\n}",
+      "choices": [
+        "1",
+        "2",
+        "0"
+      ],
+      "answer": [
+        "0"
+      ],
+      "output": "Qahve Chai"
+    },
+    {
+      "type": "fix",
+      "question": "آخرش یه عدد عجیب چاپ می‌شه! از سینی افتادیم بیرون.",
+      "code": "vector<int> g = {50, 80};\nfor (int i = 0; i <= g.size(); i++) {\n    cout << g[i] << endl;\n}",
+      "solution": "vector<int> g = {50, 80};\nfor (int i = 0; i < g.size(); i++) {\n    cout << g[i] << endl;\n}",
+      "hints": [
+        "2 تا خونه داریم: 0 و 1. خونه‌ی 2 وجود نداره.",
+        "<= رو بکن <"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "50\n80"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "مبلغ گرونی رو از ورودی بگیر، به همه‌ی قیمت‌ها اضافه کن و هر قیمت رو توی یه خط چاپ کن.",
+      "starter": "vector<int> g = {80000, 50000, 120000};\nint ezafe;\ncin >> ezafe;\n\n// از اینجا بنویس\n",
+      "solution": "vector<int> g = {80000, 50000, 120000};\nint ezafe;\ncin >> ezafe;\n\nfor (int i = 0; i < g.size(); i++) {\n    g[i] = g[i] + ezafe;\n    cout << g[i] << endl;\n}",
+      "hints": [
+        "حلقه‌ی شماره‌ای: for (int i = 0; i < g.size(); i++)",
+        "داخلش: g[i] = g[i] + ezafe;",
+        "بعد همون‌جا چاپش کن."
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "85000\n55000\n125000"
+        },
+        {
+          "type": "output",
+          "stdin": "1000",
+          "equals": "81000\n51000\n121000"
+        }
+      ],
+      "stdin": "5000"
+    }
+  ],
+  "recap": "برای عوض کردن خونه‌ها با شماره برو: از 0 تا i < size."
+}

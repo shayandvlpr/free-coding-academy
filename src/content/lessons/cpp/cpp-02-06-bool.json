@@ -1,0 +1,187 @@
+{
+  "id": "cpp-02-06-bool",
+  "track": "cpp",
+  "title": "bool: کلید روشن و خاموش",
+  "minutes": 4,
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "کافه یا بازه یا بسته. برای جواب‌های آره و نه یه ظرف مخصوص داریم به اسم bool. فقط true (آره) یا false (نه) توش جا می‌شه. علامت ! هم برعکسش می‌کنه.",
+      "code": "bool baz = true;\nif (baz) {\n    cout << \"Befarmaid\" << endl;\n}\nbaz = false;\nif (!baz) {\n    cout << \"Bastim\";\n}",
+      "output": "Befarmaid\nBastim",
+      "try": "خط اول رو بکن false و اجرا کن.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "کلید رو روشن کردم: baz شد true",
+          "boxes": [
+            {
+              "name": "baz",
+              "value": "true",
+              "icon": "text"
+            }
+          ],
+          "show": {
+            "kind": "fork",
+            "question": "baz",
+            "yes": "Befarmaid",
+            "no": "-"
+          }
+        },
+        {
+          "line": 3,
+          "say": "بازیم؟ آره!",
+          "boxes": [
+            {
+              "name": "baz",
+              "value": "true",
+              "icon": "text"
+            }
+          ],
+          "print": "Befarmaid\n",
+          "show": {
+            "kind": "fork",
+            "question": "baz",
+            "yes": "Befarmaid",
+            "no": "-",
+            "answer": true
+          }
+        },
+        {
+          "line": 5,
+          "say": "شب شد. کلید خاموش: false",
+          "boxes": [
+            {
+              "name": "baz",
+              "value": "false",
+              "icon": "text"
+            }
+          ],
+          "show": {
+            "kind": "fork",
+            "question": "!baz",
+            "yes": "Bastim",
+            "no": "-"
+          }
+        },
+        {
+          "line": 7,
+          "say": "!baz یعنی «باز نیستیم؟». آره، درسته!",
+          "boxes": [
+            {
+              "name": "baz",
+              "value": "false",
+              "icon": "text"
+            }
+          ],
+          "print": "Bastim",
+          "show": {
+            "kind": "fork",
+            "question": "!baz",
+            "yes": "Bastim",
+            "no": "-",
+            "answer": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "یادته؟ آره می‌شه 1 و نه می‌شه 0",
+      "code": "bool baz = true;\nbool shologh = true;\ncout << (baz && !shologh);",
+      "options": [
+        {
+          "text": "1",
+          "why": "!shologh یعنی «شلوغ نیست»، ولی شلوغه."
+        },
+        {
+          "text": "0",
+          "correct": true,
+          "why": "آفرین! بازه، ولی خلوت نیست. پس هر دو با هم نه."
+        },
+        {
+          "text": "true",
+          "why": "موقع چاپ، true می‌شه 1 و false می‌شه 0."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "شیر نداریم. شرط چی باشه تا یادمون بندازه؟",
+      "code": "bool shir = false;\nif (___shir) {\n    cout << \"Shir bekhar!\";\n}",
+      "choices": [
+        "&&",
+        "!",
+        "=="
+      ],
+      "answer": [
+        "!"
+      ],
+      "output": "Shir bekhar!"
+    },
+    {
+      "type": "fix",
+      "question": "کافه بسته‌ست ولی تابلو می‌گه Baz! به کوتیشن‌ها شک کن.",
+      "code": "bool baz = \"false\";\nif (baz) {\n    cout << \"Baz\";\n} else {\n    cout << \"Baste\";\n}",
+      "solution": "bool baz = false;\nif (baz) {\n    cout << \"Baz\";\n} else {\n    cout << \"Baste\";\n}",
+      "hints": [
+        "\"false\" یه متنه، نه یه جواب نه.",
+        "کوتیشن‌ها رو بردار: false"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Baste"
+        },
+        {
+          "type": "source",
+          "matches": "bool\\s+baz\\s*=\\s*false",
+          "message": "مقدار baz رو false بذار، بدون کوتیشن."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "از 8 تا قبل از 23 بازیم. یه bool به اسم baz بساز که جواب این سؤال توش باشه. بعد باهاش Baz یا Baste چاپ کن.",
+      "starter": "int hour;\ncin >> hour;\n\n// از اینجا بنویس\n",
+      "solution": "int hour;\ncin >> hour;\n\nbool baz = hour >= 8 && hour < 23;\nif (baz) {\n    cout << \"Baz\";\n} else {\n    cout << \"Baste\";\n}",
+      "hints": [
+        "جواب مقایسه رو می‌شه مستقیم ریخت توی bool.",
+        "bool baz = hour >= 8 && hour < 23;",
+        "بعد: if (baz) { ... } else { ... }"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Baz"
+        },
+        {
+          "type": "output",
+          "stdin": "23",
+          "equals": "Baste"
+        },
+        {
+          "type": "output",
+          "stdin": "8",
+          "equals": "Baz"
+        },
+        {
+          "type": "output",
+          "stdin": "3",
+          "equals": "Baste"
+        },
+        {
+          "type": "source",
+          "matches": "bool\\s+baz",
+          "message": "جواب رو توی bool baz نگه دار."
+        }
+      ],
+      "stdin": "10"
+    }
+  ],
+  "recap": "bool فقط true یا false ـه. ! برعکسش می‌کنه."
+}

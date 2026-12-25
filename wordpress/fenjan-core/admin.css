@@ -21,5 +21,21 @@
 .fenjan .fj-key { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border: 0; border-radius: 16px; font: inherit; font-size: 17px; font-weight: 800; text-decoration: none; cursor: pointer; transition: transform .12s, box-shadow .12s; }
 .fenjan .fj-main { background: #ffa24a; color: #2b1500; box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .3), 0 5px 0 #d9771d; }
 .fenjan .fj-key:active { transform: translateY(4px); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .2), 0 1px 0 #d9771d; }
+.fenjan .fj-dark { background: #1c1e42; color: #f1f2ff; box-shadow: 0 5px 0 #0c0d26; }
+.fenjan .fj-dark:active { box-shadow: 0 1px 0 #0c0d26; }
+.fenjan form + .fj-card { margin-top: 26px; }
+.fenjan .fj-card form + form { margin-top: 22px; }
+.fenjan .fj-badge { display: inline-block; margin-inline-start: 6px; padding: 1px 12px; border-radius: 99px; background: #eceefa; font-size: 13px; font-weight: 700; }
+.fenjan .fj-note { padding: 10px 16px; border-radius: 14px; font-weight: 700; overflow-wrap: anywhere; }
+.fenjan .fj-ok { background: #d8f7e8; color: #0c5c3b; }
+.fenjan .fj-bad { background: #ffe1e1; color: #97202b; }
+.fenjan .fj-pick { display: flex; gap: 10px; margin-top: 6px; }
+.fenjan .fj-pick input { position: absolute; opacity: 0; }
+.fenjan .fj-pick span { display: grid; place-items: center; min-width: 84px; min-height: 46px; border-radius: 14px; background: #eceefa; cursor: pointer; }
+.fenjan .fj-pick input:checked + span { background: #1c1e42; color: #fff; }
+.fenjan .fj-pick input:focus-visible + span { outline: 3px solid #ffa24a; outline-offset: 3px; }
+.fenjan .fj-member { cursor: default; padding: 8px 0; }
+.fenjan .fj-member > span { min-width: 0; overflow-wrap: anywhere; }
+.fenjan .fj-quiet { min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: #ffe1e1; color: #97202b; font: inherit; font-weight: 700; cursor: pointer; }
 .fenjan :focus-visible { outline: 3px solid #ffa24a; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .fenjan * { transition: none !important; } }

@@ -1,0 +1,180 @@
+{
+  "id": "cpp-02-05-switch",
+  "track": "cpp",
+  "title": "switch: منوی شماره‌ای",
+  "minutes": 4,
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "مشتری شماره‌ی منو رو می‌گه: 1 قهوه، 2 چای. switch مستقیم می‌ره سراغ همون شماره. break یعنی «کارم تموم شد، برو بیرون». default هم مال شماره‌هاییه که نداریم.",
+      "code": "int code = 2;\nswitch (code) {\n    case 1: cout << \"Qahve\"; break;\n    case 2: cout << \"Chai\"; break;\n    default: cout << \"Nadarim\";\n}",
+      "output": "Chai",
+      "try": "2 رو بکن 7. می‌ره سراغ default!",
+      "scene": [
+        {
+          "line": 1,
+          "say": "مشتری گفت: شماره 2",
+          "boxes": [
+            {
+              "name": "code",
+              "value": "2",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "doors",
+            "value": "code = 2",
+            "options": [
+              "case 1",
+              "case 2",
+              "default"
+            ],
+            "no": 0
+          }
+        },
+        {
+          "line": 2,
+          "say": "switch دنبال در شماره 2 می‌گرده.",
+          "boxes": [
+            {
+              "name": "code",
+              "value": "2",
+              "icon": "count"
+            }
+          ],
+          "show": {
+            "kind": "doors",
+            "value": "code = 2",
+            "options": [
+              "case 1",
+              "case 2",
+              "default"
+            ],
+            "no": 1
+          }
+        },
+        {
+          "line": 4,
+          "say": "پیداش کردم: چای! بعد break اومد و رفتم بیرون.",
+          "boxes": [
+            {
+              "name": "code",
+              "value": "2",
+              "icon": "count"
+            }
+          ],
+          "print": "Chai",
+          "show": {
+            "kind": "doors",
+            "value": "code = 2",
+            "options": [
+              "case 1",
+              "case 2",
+              "default"
+            ],
+            "no": 1,
+            "open": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "case 1 این‌جا break نداره! چی می‌شه؟",
+      "code": "int code = 1;\nswitch (code) {\n    case 1: cout << \"Qahve \";\n    case 2: cout << \"Chai \"; break;\n    default: cout << \"Nadarim\";\n}",
+      "options": [
+        {
+          "text": "Qahve",
+          "why": "بدون break نمی‌ایسته و می‌ره خط بعد."
+        },
+        {
+          "text": "Qahve Chai",
+          "correct": true,
+          "why": "آفرین! سر خورد توی case بعدی، تا رسید به break."
+        },
+        {
+          "text": "Nadarim",
+          "why": "شماره 1 رو داریم."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "شماره‌ی 9 توی منو نیست. کدوم کارت این حالت رو می‌گیره؟",
+      "code": "int code = 9;\nswitch (code) {\n    case 1: cout << \"Qahve\"; break;\n    ___: cout << \"Nadarim\";\n}",
+      "choices": [
+        "else",
+        "default",
+        "case"
+      ],
+      "answer": [
+        "default"
+      ],
+      "output": "Nadarim"
+    },
+    {
+      "type": "fix",
+      "question": "مشتری فقط قهوه خواست، ولی چای هم براش اومد!",
+      "code": "int code = 1;\nswitch (code) {\n    case 1: cout << \"Qahve\";\n    case 2: cout << \"Chai\"; break;\n}",
+      "solution": "int code = 1;\nswitch (code) {\n    case 1: cout << \"Qahve\"; break;\n    case 2: cout << \"Chai\"; break;\n}",
+      "hints": [
+        "بعد از قهوه کسی نگفت «بسه».",
+        "آخر خط case 1 بنویس break;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Qahve"
+        },
+        {
+          "type": "source",
+          "matches": "case\\s*1\\s*:[^:]*break",
+          "message": "مشکل رو با break حل کن."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "اندازه‌ی لیوان: 1 بشه Kuchik، 2 بشه Vasat، 3 بشه Bozorg، بقیه Nadarim. با switch بنویس.",
+      "starter": "int size;\ncin >> size;\n\n// از اینجا بنویس\n",
+      "solution": "int size;\ncin >> size;\n\nswitch (size) {\n    case 1: cout << \"Kuchik\"; break;\n    case 2: cout << \"Vasat\"; break;\n    case 3: cout << \"Bozorg\"; break;\n    default: cout << \"Nadarim\";\n}",
+      "hints": [
+        "switch (size) { ... }",
+        "هر حالت: case 1: cout << \"Kuchik\"; break;",
+        "آخرش default: cout << \"Nadarim\";"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Vasat"
+        },
+        {
+          "type": "output",
+          "stdin": "1",
+          "equals": "Kuchik"
+        },
+        {
+          "type": "output",
+          "stdin": "3",
+          "equals": "Bozorg"
+        },
+        {
+          "type": "output",
+          "stdin": "8",
+          "equals": "Nadarim"
+        },
+        {
+          "type": "source",
+          "matches": "switch",
+          "message": "این بار با switch بنویسش."
+        }
+      ],
+      "stdin": "2"
+    }
+  ],
+  "recap": "switch برای انتخاب از روی شماره‌ست. break یادت نره!"
+}

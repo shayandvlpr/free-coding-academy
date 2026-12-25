@@ -1,0 +1,180 @@
+{
+  "id": "cpp-05-06-ref",
+  "track": "cpp",
+  "title": "&: خود ظرف رو بده، نه کپی",
+  "minutes": 4,
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n",
+    "after": ""
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "دیدی که به تابع کپی می‌رسه؟ ولی گاهی می‌خوای خود فنجون شیرین بشه! کنار اسم ورودی یه & بذار. اون‌وقت shekar یه اسم دیگه برای همون ظرف s می‌شه.",
+      "code": "void shirin(int &shekar) {\n    shekar = shekar + 2;\n}\n\nint main() {\n    int s = 1;\n    shirin(s);\n    cout << s;\n}",
+      "output": "3",
+      "try": "& رو پاک کن و اجرا کن. فنجون شیرین نمی‌شه!",
+      "scene": [
+        {
+          "line": 6,
+          "say": "یه فنجون با 1 قند.",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "shekar",
+                "value": "-"
+              },
+              {
+                "name": "s",
+                "value": "1"
+              }
+            ],
+            "at": 1
+          }
+        },
+        {
+          "line": 1,
+          "say": "با &، shekar به خود s وصل شد.",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "shekar",
+                "value": "&"
+              },
+              {
+                "name": "s",
+                "value": "1"
+              }
+            ],
+            "arrow": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "line": 2,
+          "say": "2 تا قند ریختم توی shekar، یعنی توی s!",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "shekar",
+                "value": "&"
+              },
+              {
+                "name": "s",
+                "value": "3"
+              }
+            ],
+            "arrow": [
+              0,
+              1
+            ],
+            "at": 1
+          }
+        },
+        {
+          "line": 8,
+          "say": "s واقعاً عوض شده.",
+          "print": "3",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "shekar",
+                "value": "-"
+              },
+              {
+                "name": "s",
+                "value": "3"
+              }
+            ],
+            "at": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "یکی & داره، یکی نداره.",
+      "code": "void f(int a, int &b) {\n    a = 9;\n    b = 9;\n}\n\nint main() {\n    int x = 1, y = 1;\n    f(x, y);\n    cout << x << y;\n}",
+      "options": [
+        {
+          "text": "99",
+          "why": "a فقط کپی x بود."
+        },
+        {
+          "text": "19",
+          "correct": true,
+          "why": "آفرین! فقط y به خودش وصل بود."
+        },
+        {
+          "text": "11",
+          "why": "b به خود y وصله، پس y عوض شد."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "این تابع باید خود قلک رو خالی کنه.",
+      "code": "void khali(int ___pool) {\n    pool = 0;\n}\n\nint main() {\n    int p = 50;\n    khali(p);\n    cout << p;\n}",
+      "choices": [
+        "*",
+        "&",
+        "-"
+      ],
+      "answer": [
+        "&"
+      ],
+      "output": "0"
+    },
+    {
+      "type": "fix",
+      "question": "پول می‌ریزیم ولی قلک خالی می‌مونه!",
+      "code": "void beriz(int pool) {\n    pool = pool + 100;\n}\n\nint main() {\n    int p = 0;\n    beriz(p);\n    cout << p;\n}",
+      "solution": "void beriz(int &pool) {\n    pool = pool + 100;\n}\n\nint main() {\n    int p = 0;\n    beriz(p);\n    cout << p;\n}",
+      "hints": [
+        "پول رفت توی یه قلک کپی!",
+        "بنویس int &pool"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "100"
+        },
+        {
+          "type": "source",
+          "matches": "beriz\\s*\\(\\s*int\\s*&",
+          "message": "با & خود قلک رو بگیر."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "دو تا مشتری جاشون رو عوض کنن! تابع ja رو بساز که مقدار a و b رو جابه‌جا کنه.",
+      "starter": "// اینجا تابع ja رو بساز\n\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    ja(a, b);\n    cout << a << \" \" << b;\n}",
+      "solution": "void ja(int &a, int &b) {\n    int t = a;\n    a = b;\n    b = t;\n}\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    ja(a, b);\n    cout << a << \" \" << b;\n}",
+      "hints": [
+        "هر دو ورودی & لازم دارن.",
+        "یه ظرف کمکی: int t = a;",
+        "بعد a = b; و آخر b = t;"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "2 1"
+        },
+        {
+          "type": "output",
+          "stdin": "7 9",
+          "equals": "9 7"
+        }
+      ],
+      "stdin": "1 2"
+    }
+  ],
+  "recap": "بدون & کپی می‌ره. با & خود ظرف."
+}

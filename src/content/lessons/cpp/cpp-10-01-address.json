@@ -1,0 +1,185 @@
+{
+  "id": "cpp-10-01-address",
+  "track": "cpp",
+  "title": "آدرس: هر ظرف یه کمد",
+  "minutes": 4,
+  "frame": {
+    "before": "#include <iostream>\nusing namespace std;\n\nint main() {",
+    "after": "}"
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "حافظه مثل یه ردیف کمد شماره‌داره. هر ظرف توی یه کمده و کمدش آدرس داره. &coffee یعنی «آدرس coffee». sizeof هم می‌گه ظرف چند تا خونه‌ی کوچیک (بایت) جا گرفته.",
+      "code": "int coffee = 80;\nint tea = 50;\ncout << sizeof(coffee) << endl;\ncout << (&coffee == &tea);",
+      "output": "4\n0",
+      "try": "یه خط اضافه کن: cout << endl << &coffee; این آدرس واقعیشه!",
+      "scene": [
+        {
+          "line": 1,
+          "say": "80 رفت توی یه کمد. آدرسش مثلاً 1000 ـه.",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "coffee",
+                "value": "80",
+                "address": "1000"
+              },
+              {
+                "name": "tea",
+                "value": "-",
+                "address": "1004"
+              }
+            ],
+            "at": 0
+          }
+        },
+        {
+          "line": 2,
+          "say": "50 رفت توی کمد بعدی.",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "coffee",
+                "value": "80",
+                "address": "1000"
+              },
+              {
+                "name": "tea",
+                "value": "50",
+                "address": "1004"
+              }
+            ],
+            "at": 1
+          }
+        },
+        {
+          "line": 3,
+          "say": "هر int چهار بایت جا می‌گیره.",
+          "print": "4\n",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "coffee",
+                "value": "80",
+                "address": "1000"
+              },
+              {
+                "name": "tea",
+                "value": "50",
+                "address": "1004"
+              }
+            ]
+          }
+        },
+        {
+          "line": 4,
+          "say": "آدرس‌هاشون یکیه؟ نه، دو تا کمد جدان.",
+          "print": "0",
+          "show": {
+            "kind": "memory",
+            "cells": [
+              {
+                "name": "coffee",
+                "value": "80",
+                "address": "1000"
+              },
+              {
+                "name": "tea",
+                "value": "50",
+                "address": "1004"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "مقدارها یکی‌ان. آدرس‌ها چی؟",
+      "code": "int a = 5;\nint b = 5;\ncout << (a == b) << (&a == &b);",
+      "options": [
+        {
+          "text": "11",
+          "why": "مقدار یکیه، ولی دو تا کمد جدان."
+        },
+        {
+          "text": "10",
+          "correct": true,
+          "why": "آفرین! مقدار مساوی، آدرس متفاوت."
+        },
+        {
+          "text": "00",
+          "why": "مقدار هر دو 5 ـه."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "کدوم ظرف فقط 1 بایت جا می‌گیره؟",
+      "code": "char harf = 'a';\nint adad = 5;\ndouble ashar = 2.5;\ncout << sizeof(___);",
+      "choices": [
+        "adad",
+        "ashar",
+        "harf"
+      ],
+      "answer": [
+        "harf"
+      ],
+      "output": "1",
+      "why": "یه حرف خیلی کوچیکه."
+    },
+    {
+      "type": "fix",
+      "question": "هر دو قیمت 80 ـه ولی می‌گه Farq! کد داره آدرس‌ها رو مقایسه می‌کنه.",
+      "code": "int a = 80;\nint b = 80;\nif (&a == &b) {\n    cout << \"Barabar\";\n} else {\n    cout << \"Farq\";\n}",
+      "solution": "int a = 80;\nint b = 80;\nif (a == b) {\n    cout << \"Barabar\";\n} else {\n    cout << \"Farq\";\n}",
+      "hints": [
+        "& یعنی آدرس. ما مقدار رو می‌خوایم.",
+        "& ها رو بردار: a == b"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "Barabar"
+        },
+        {
+          "type": "source",
+          "matches": "a\\s*==\\s*b",
+          "message": "مقدار a و b رو مقایسه کن."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "n تا قیمت از نوع int چند بایت جا می‌گیره؟ با sizeof حساب کن.",
+      "starter": "int n;\ncin >> n;\n\n// از اینجا بنویس\n",
+      "solution": "int n;\ncin >> n;\n\ncout << n * sizeof(int);",
+      "hints": [
+        "هر int به اندازه‌ی sizeof(int) جا می‌گیره.",
+        "cout << n * sizeof(int);"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "12"
+        },
+        {
+          "type": "output",
+          "stdin": "10",
+          "equals": "40"
+        },
+        {
+          "type": "source",
+          "matches": "sizeof",
+          "message": "اندازه رو از خود کامپیوتر بپرس: sizeof(int)"
+        }
+      ],
+      "stdin": "3"
+    }
+  ],
+  "recap": "هر ظرف یه آدرس داره. & آدرس رو می‌ده."
+}

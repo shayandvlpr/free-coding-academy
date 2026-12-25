@@ -1,8 +1,8 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { Icon } from '../components/Icon.tsx';
 import { Key } from '../components/Key.tsx';
-import { exportBackup, importBackup, resetProgress, update, useProgress } from '../lib/progress.ts';
-import type { Remote } from '../lib/remote.ts';
+import { exportBackup, importBackup, update, useProgress } from '../lib/progress.ts';
+import { leave, removeAccount, startOver, type Remote } from '../lib/remote.ts';
 import { Page } from './Page.tsx';
 
 const THEMES = [['auto', 'خودکار'], ['light', 'روشن'], ['dark', 'تاریک']] as const;
@@ -18,10 +18,28 @@ export function Settings({ remote }: { remote: Remote }) {
   const progress = useProgress();
   const file = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState('');
-  const [sure, setSure] = useState(false);
+  const [sure, setSure] = useState<'reset' | 'remove' | null>(null);
+
+  async function act(work: Promise<{ ok: boolean; message?: string }>, success: string) {
+    setSure(null);
+    const answer = await work;
+    setMessage(answer.ok ? success : answer.message ?? 'نشد. دوباره امتحان کن.');
+  }
 
   return (
-    <Page title="تنظیمات">
+    <Page title="حساب و تنظیمات">
+      {remote.members && (
+        <section className="rounded-3xl bg-surface">
+          {remote.me ? <>
+            <Row title="عضو فنجان" note="پیشرفتت روی هر دستگاهی که وارد بشی همراهته."><bdi dir="ltr" className="font-mono text-sm font-bold">{remote.me}</bdi></Row>
+            <Row title="خروج از این دستگاه"><Key onClick={() => act(leave(), 'خارج شدی. هر وقت برگردی، همه‌چی سر جاشه.')}>خروج</Key></Row>
+            <Row title="حذف حساب" note="ایمیل و پیشرفتت برای همیشه از سایت پاک می‌شه.">
+              {sure === 'remove' ? <div className="flex gap-3"><Key tone="bad" onClick={() => act(removeAccount(), 'حسابت پاک شد.')}>آره، حذف کن</Key><Key onClick={() => setSure(null)}>نه</Key></div>
+                : <Key onClick={() => setSure('remove')}>حذف</Key>}
+            </Row>
+          </> : <Row title="هنوز عضو نیستی" note="با ایمیلت عضو شو تا مهرهات گم نشن."><Key tone="crema" onClick={() => { location.hash = '#/join'; }}>عضویت یا ورود</Key></Row>}
+        </section>
+      )}
       <section className="rounded-3xl bg-surface">
         <Row title="ظاهر">
           <div className="flex rounded-2xl bg-bg p-1" role="radiogroup" aria-label="ظاهر">
@@ -40,7 +58,7 @@ export function Settings({ remote }: { remote: Remote }) {
       </section>
 
       <section className="rounded-3xl bg-surface">
-        <Row title="نسخه‌ی پشتیبان" note="پیشرفتت فقط توی همین مرورگر ذخیره می‌شه. برای گوشی یا مرورگر دیگه، فایلش رو ببر.">
+        <Row title="نسخه‌ی پشتیبان" note={remote.me ? 'اگه دوست داری یه نسخه هم پیش خودت باشه.' : 'پیشرفتت توی همین مرورگره. برای گوشی یا مرورگر دیگه، فایلش رو ببر.'}>
           <div className="flex gap-3">
             <Key onClick={exportBackup}><Icon name="save" className="size-5" />بگیر</Key>
             <Key onClick={() => file.current?.click()}><Icon name="upload" className="size-5" />برگردون</Key>
@@ -52,8 +70,8 @@ export function Settings({ remote }: { remote: Remote }) {
           }} />
         </Row>
         <Row title="شروع از اول" note="همه‌ی درس‌ها و وسیله‌های کافه پاک می‌شن.">
-          {sure ? <div className="flex gap-3"><Key tone="bad" onClick={() => { resetProgress(); setSure(false); setMessage('از اول شروع شد.'); }}>آره، پاک کن</Key><Key onClick={() => setSure(false)}>نه</Key></div>
-            : <Key onClick={() => setSure(true)}>پاک کن</Key>}
+          {sure === 'reset' ? <div className="flex gap-3"><Key tone="bad" onClick={() => { startOver(); setSure(null); setMessage('از اول شروع شد.'); }}>آره، پاک کن</Key><Key onClick={() => setSure(null)}>نه</Key></div>
+            : <Key onClick={() => setSure('reset')}>پاک کن</Key>}
         </Row>
       </section>
       {message && <p role="status" className="a-rise rounded-2xl bg-raised px-5 py-3 font-bold">{message}</p>}

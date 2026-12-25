@@ -23,12 +23,14 @@ const ITEMS: Record<string, ReactNode> = {
 };
 
 type Props = { has: (item: string) => boolean; next?: string; yard?: boolean; className?: string };
+/** کدام وسیله‌ها جمع شده‌اند؟ */
+export const owns = (done: (id: string) => boolean) => (item: string) => Object.values(LESSONS).some((l) => l.reward?.item === item && done(l.id));
 export const inYard = (item?: string) => !!item && item in YARD_ITEMS;
 
 /** کافه‌ی کاربر: با هر درس یک وسیله اضافه می‌شود و وسیله‌ی بعدی نقطه‌چین دیده می‌شود. */
 export function Cafe({ has, next, yard, className = '' }: Props) {
   const items = yard ? YARD_ITEMS : ITEMS;
-  const names = Object.fromEntries(Object.values(LESSONS).map((l) => [l.reward.item, l.reward.name]));
+  const names = Object.fromEntries(Object.values(LESSONS).flatMap((l) => (l.reward ? [[l.reward.item, l.reward.name]] : [])));
   const owned = Object.keys(items).filter(has);
   const placed = Object.entries(items).map(([item, drawing]) => (has(item)
     ? <g key={item} className={item === 'lamps' ? '' : 'a-pop'} style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>{drawing}</g>

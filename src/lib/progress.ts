@@ -13,6 +13,7 @@ const schema = z.object({
   theme: z.enum(['auto', 'light', 'dark']),
   sound: z.boolean(),
 });
+const synced = schema.pick({ lessons: true, last: true, beans: true });
 export type Progress = z.infer<typeof schema>;
 
 const fresh = (): Progress => ({ version: 1, lessons: {}, last: null, beans: 0, lastVisit: 0, theme: 'auto', sound: true });
@@ -54,6 +55,22 @@ export function finishStep(lesson: string, step: number, isLast: boolean) {
     lessons: { ...state.lessons, [lesson]: { step: isLast ? 0 : step + 1, done: before.done || isLast } },
   });
 }
+
+/** پیشرفت روی سرور را به پیشرفت همین دستگاه اضافه می‌کند. هیچ درس تمام‌شده‌ای گم نمی‌شود. */
+export function mergeProgress(other: unknown) {
+  const saved = synced.safeParse(other);
+  if (!saved.success) return;
+  const { lessons, last, beans } = saved.data;
+  const merged = { ...lessons };
+  for (const [id, mine] of Object.entries(state.lessons)) {
+    const theirs = merged[id];
+    merged[id] = theirs ? { step: Math.max(mine.step, theirs.step), done: mine.done || theirs.done } : mine;
+  }
+  update({ lessons: merged, last: state.last ?? last, beans: Math.max(state.beans, beans) });
+}
+/** چیزی که برای عضوها روی سرور می‌رود: فقط پیشرفت، نه تنظیمات دستگاه */
+export const syncedPart = ({ lessons, last, beans }: Progress) => ({ lessons, last, beans });
+export const onProgress = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; };
 
 export function exportBackup() {
   const link = document.createElement('a');

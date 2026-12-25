@@ -1,0 +1,219 @@
+{
+  "id": "cpp-11-02-menu",
+  "track": "cpp",
+  "title": "صندوق ۱: نشون دادن منو",
+  "minutes": 5,
+  "frame": {
+    "before": "#include <iostream>\n#include <vector>\nusing namespace std;\n",
+    "after": ""
+  },
+  "steps": [
+    {
+      "type": "learn",
+      "text": "اولین تیکه‌ی صندوق: منو با شماره. مشتری دوست داره از 1 بشمره، ولی کامپیوتر از 0 می‌شمره. پس موقع نشون دادن می‌نویسیم i + 1.",
+      "code": "struct Item {\n    string name;\n    int price;\n};\n\nvoid neshan(vector<Item> menu) {\n    for (int i = 0; i < menu.size(); i++) {\n        cout << i + 1 << \". \" << menu[i].name << endl;\n    }\n}\n\nint main() {\n    neshan({{\"Qahve\", 80}, {\"Chai\", 50}});\n}",
+      "output": "1. Qahve\n2. Chai",
+      "try": "یه چیز دیگه به منو اضافه کن.",
+      "scene": [
+        {
+          "line": 13,
+          "say": "منو رو دادم به دستگاه neshan",
+          "show": {
+            "kind": "cards",
+            "items": [
+              {
+                "title": "1",
+                "fields": [
+                  [
+                    "name",
+                    "Qahve"
+                  ],
+                  [
+                    "price",
+                    "80"
+                  ]
+                ]
+              },
+              {
+                "title": "2",
+                "fields": [
+                  [
+                    "name",
+                    "Chai"
+                  ],
+                  [
+                    "price",
+                    "50"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "line": 8,
+          "say": "خونه‌ی 0، ولی برای مشتری می‌شه 1",
+          "boxes": [
+            {
+              "name": "i",
+              "value": "0",
+              "icon": "count"
+            }
+          ],
+          "print": "1. Qahve\n",
+          "show": {
+            "kind": "cards",
+            "items": [
+              {
+                "title": "1",
+                "fields": [
+                  [
+                    "name",
+                    "Qahve"
+                  ],
+                  [
+                    "price",
+                    "80"
+                  ]
+                ]
+              },
+              {
+                "title": "2",
+                "fields": [
+                  [
+                    "name",
+                    "Chai"
+                  ],
+                  [
+                    "price",
+                    "50"
+                  ]
+                ]
+              }
+            ],
+            "at": 0,
+            "field": "name"
+          }
+        },
+        {
+          "line": 8,
+          "say": "خونه‌ی 1، برای مشتری می‌شه 2",
+          "boxes": [
+            {
+              "name": "i",
+              "value": "1",
+              "icon": "count"
+            }
+          ],
+          "print": "2. Chai\n",
+          "show": {
+            "kind": "cards",
+            "items": [
+              {
+                "title": "1",
+                "fields": [
+                  [
+                    "name",
+                    "Qahve"
+                  ],
+                  [
+                    "price",
+                    "80"
+                  ]
+                ]
+              },
+              {
+                "title": "2",
+                "fields": [
+                  [
+                    "name",
+                    "Chai"
+                  ],
+                  [
+                    "price",
+                    "50"
+                  ]
+                ]
+              }
+            ],
+            "at": 1,
+            "field": "name"
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "اول جمع حساب می‌شه، بعد چاپ.",
+      "code": "int i = 4;\nint main() {\n    cout << i + 1 << i;\n}",
+      "options": [
+        {
+          "text": "54",
+          "correct": true,
+          "why": "آفرین! i + 1 فقط همون‌جا حساب شد، خود i عوض نشد."
+        },
+        {
+          "text": "55",
+          "why": "i خودش هنوز 4 ـه."
+        },
+        {
+          "text": "4+14",
+          "why": "جمع رو حساب می‌کنه، نمی‌نویسه."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "مشتری گفت شماره 1. توی لیست کدوم خونه‌ست؟",
+      "code": "int main() {\n    vector<string> menu = {\"Qahve\", \"Chai\"};\n    int code = 1;\n    cout << menu[code - ___];\n}",
+      "choices": [
+        "0",
+        "1"
+      ],
+      "answer": [
+        "1"
+      ],
+      "output": "Qahve"
+    },
+    {
+      "type": "fix",
+      "question": "منو از 0 شروع می‌شه و مشتری گیج شده.",
+      "code": "int main() {\n    vector<string> menu = {\"Qahve\", \"Chai\"};\n    for (int i = 0; i < menu.size(); i++) {\n        cout << i << \". \" << menu[i] << endl;\n    }\n}",
+      "solution": "int main() {\n    vector<string> menu = {\"Qahve\", \"Chai\"};\n    for (int i = 0; i < menu.size(); i++) {\n        cout << i + 1 << \". \" << menu[i] << endl;\n    }\n}",
+      "hints": [
+        "فقط شماره‌ای که چاپ می‌شه باید یکی بیشتر باشه.",
+        "cout << i + 1"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "1. Qahve\n2. Chai"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "تابع neshan رو کامل کن تا قیمت هم نشون بده، مثل: 1. Qahve 80",
+      "starter": "struct Item {\n    string name;\n    int price;\n};\n\nvoid neshan(vector<Item> menu) {\n    // از اینجا بنویس\n}\n\nint main() {\n    int p;\n    cin >> p;\n    neshan({{\"Qahve\", p}, {\"Chai\", 50}});\n}",
+      "solution": "struct Item {\n    string name;\n    int price;\n};\n\nvoid neshan(vector<Item> menu) {\n    for (int i = 0; i < menu.size(); i++) {\n        cout << i + 1 << \". \" << menu[i].name << \" \" << menu[i].price << endl;\n    }\n}\n\nint main() {\n    int p;\n    cin >> p;\n    neshan({{\"Qahve\", p}, {\"Chai\", 50}});\n}",
+      "hints": [
+        "حلقه‌ی شماره‌ای: for (int i = 0; i < menu.size(); i++)",
+        "اول i + 1 و \". \"",
+        "بعد menu[i].name و \" \" و menu[i].price"
+      ],
+      "checks": [
+        {
+          "type": "output",
+          "equals": "1. Qahve 80\n2. Chai 50"
+        },
+        {
+          "type": "output",
+          "stdin": "95",
+          "equals": "1. Qahve 95\n2. Chai 50"
+        }
+      ],
+      "stdin": "80"
+    }
+  ],
+  "recap": "برای آدم‌ها از 1 بشمر، توی لیست از 0."
+}
