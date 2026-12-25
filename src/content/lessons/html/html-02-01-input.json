@@ -1,0 +1,114 @@
+{
+  "id": "html-02-01-input",
+  "track": "html",
+  "title": "خونه‌ی خالی: مشتری می‌نویسه",
+  "minutes": 4,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "تا حالا فقط ما حرف می‌زدیم. input یه خونه‌ی خالیه که مشتری توش می‌نویسه. placeholder راهنمای کم‌رنگ داخلشه. button هم دکمه‌ست.",
+      "code": "<input placeholder=\"اسمت چیه؟\">\n<button>ثبت سفارش</button>",
+      "output": "",
+      "try": "توی خود صفحه، داخل خونه بنویس. بعد متن دکمه رو عوض کن.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "یه خونه‌ی خالی گذاشتم. مثل img بسته نمی‌شه."
+        },
+        {
+          "line": 2,
+          "say": "اینم دکمه. متنش وسط برچسبه."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این کد چه شکلی می‌شه؟",
+      "code": "<button>سفارش</button>\n<input placeholder=\"چند تا؟\">",
+      "options": [
+        {
+          "text": "اول خونه، بعد دکمه",
+          "why": "ترتیب نوشتن، ترتیب دیدنه.",
+          "view": "<input placeholder=\"چند تا؟\">\n<button>سفارش</button>"
+        },
+        {
+          "text": "دو تا دکمه",
+          "why": "input خونه‌ی نوشتنه، نه دکمه.",
+          "view": "<button>سفارش</button>\n<button>چند تا؟</button>"
+        },
+        {
+          "text": "اول دکمه، بعد خونه",
+          "why": "هر کدوم اول نوشته بشه، اول میاد.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "می‌خوایم داخل خونه کم‌رنگ بنویسه «شماره‌ی میز».",
+      "code": "<input ___=\"شماره‌ی میز\">",
+      "choices": [
+        "placeholder",
+        "alt",
+        "button"
+      ],
+      "answer": [
+        "placeholder"
+      ],
+      "output": "",
+      "why": "تا مشتری شروع به نوشتن کنه، این راهنما می‌ره کنار."
+    },
+    {
+      "type": "fix",
+      "question": "دکمه خراب شده.",
+      "code": "<input placeholder=\"اسمت\">\n<button>بفرست<button>",
+      "solution": "<input placeholder=\"اسمت\">\n<button>بفرست</button>",
+      "hints": [
+        "input بسته نمی‌شه، ولی button چرا.",
+        "آخر خط دوم </button> بذار."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "button",
+          "count": 1,
+          "text": "بفرست",
+          "message": "یه دکمه‌ی درست با متن «بفرست» می‌خوایم."
+        },
+        {
+          "type": "page",
+          "find": "input",
+          "count": 1,
+          "message": "خونه‌ی اسم رو نگه دار."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "یه خونه با راهنمای «چی میل داری؟» بساز و کنارش یه دکمه‌ی «بفرست».",
+      "starter": "<!-- از اینجا بنویس -->\n",
+      "solution": "<input placeholder=\"چی میل داری؟\">\n<button>بفرست</button>",
+      "hints": [
+        "خونه: <input placeholder=\"چی میل داری؟\">",
+        "دکمه: <button>بفرست</button>"
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "input",
+          "attr": {
+            "placeholder": "."
+          },
+          "message": "یه input با placeholder می‌خوایم."
+        },
+        {
+          "type": "page",
+          "find": "button",
+          "text": ".",
+          "message": "یه دکمه با متن هم بذار."
+        }
+      ]
+    }
+  ],
+  "recap": "<input> جاییه که مشتری می‌نویسه و <button> دکمه‌ست."
+}

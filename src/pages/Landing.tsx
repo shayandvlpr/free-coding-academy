@@ -78,7 +78,7 @@ export function Landing({ remote, started }: { remote: Remote; started: boolean 
           {open.includes('ai') && <Door href="#/road" picture={<Robot mark="ok" className="size-20 lg:size-32" />} title="با هوش مصنوعی یه چیزی ساختم" about="یا می‌خوام بسازم، ولی نمی‌دونم بعدش چیکار کنم. سه تا سؤال جواب بده تا راهت رو بگیم." action="راهم رو نشونم بده" />}
           <Door href="#/fit" picture={<span className="relative"><FitIcon name="puzzle" className="size-16 lg:size-28" /><FitIcon name="sparkle" className="a-sway absolute -end-3 -top-3 size-8 lg:size-12" /></span>} title="نمی‌دونم به چی می‌خورم" about="ده تا سؤال ساده جواب بده تا بگیم کدوم حوزه بیشتر بهت میاد." action="تست دو دقیقه‌ای" />
         </div>
-        {open.includes('php') && <p className="mt-5 text-muted">قبلاً کد نوشتی؟ <a href="#/map/php" className="inline-flex min-h-11 items-center font-extrabold text-ink underline decoration-crema decoration-2 underline-offset-8 active:opacity-60">برو سراغ PHP و وردپرس</a></p>}
+        {open.includes('html') && <p className="mt-5 text-muted">می‌خوای مستقیم سایت بسازی؟ <a href="#/map/html" className="inline-flex min-h-11 items-center font-extrabold text-ink underline decoration-crema decoration-2 underline-offset-8 active:opacity-60">از HTML و CSS شروع کن</a></p>}
       </Section>
 
       <Section title="هر درس این شکلیه">

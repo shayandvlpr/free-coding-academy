@@ -1,0 +1,128 @@
+{
+  "id": "html-03-03-text",
+  "track": "html",
+  "title": "نوشته: اندازه و جاش",
+  "minutes": 4,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "font-size اندازه‌ی نوشته‌ست. واحدش px یعنی نقطه‌ی صفحه. text-align می‌گه نوشته کجا وایسه: right، center یا left.",
+      "code": "h1 {\n  font-size: 44px;\n  text-align: center;\n}",
+      "output": "",
+      "try": "44px رو بکن 20px. بعد center رو بکن left.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "کی؟ تیتر."
+        },
+        {
+          "line": 2,
+          "say": "بزرگش کردم."
+        },
+        {
+          "line": 4,
+          "say": "و آوردمش وسط."
+        }
+      ],
+      "page": "<h1>کافه فنجان</h1>\n<p>از ۸ صبح بازیم</p>"
+    },
+    {
+      "type": "predict",
+      "question": "این کد چه شکلی می‌شه؟",
+      "code": "p {\n  font-size: 40px;\n}",
+      "options": [
+        {
+          "text": "بند ریز",
+          "why": "40px بزرگه. نوشته‌ی معمولی حدود 16px هست.",
+          "view": "p {\n  font-size: 10px;\n}"
+        },
+        {
+          "text": "بند وسط صفحه",
+          "why": "جای نوشته کار text-align هست.",
+          "view": "p {\n  text-align: center;\n}"
+        },
+        {
+          "text": "بند خیلی بزرگ",
+          "why": "از خود تیتر هم بزرگ‌تر شد!",
+          "correct": true
+        }
+      ],
+      "page": "<h1>کافه فنجان</h1>\n<p>از ۸ صبح بازیم</p>"
+    },
+    {
+      "type": "fill",
+      "question": "بند رو بیار وسط.",
+      "code": "p {\n  text-align: ___;\n}",
+      "choices": [
+        "middle",
+        "center",
+        "40px"
+      ],
+      "answer": [
+        "center"
+      ],
+      "output": "",
+      "why": "توی CSS، وسط می‌شه center.",
+      "page": "<h1>کافه فنجان</h1>\n<p>از ۸ صبح بازیم</p>"
+    },
+    {
+      "type": "fix",
+      "question": "عدد دادیم ولی مرورگر نمی‌فهمه ۳۰ تا چی!",
+      "code": "h1 {\n  font-size: 30;\n}",
+      "solution": "h1 {\n  font-size: 30px;\n}",
+      "hints": [
+        "عدد تنها معنی نداره. واحدش کو؟",
+        "30px رو بدون فاصله بنویس."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "h1",
+          "style": {
+            "font-size": "^30px$"
+          },
+          "message": "اندازه‌ی تیتر باید 30px باشه."
+        }
+      ],
+      "page": "<h1>کافه فنجان</h1>\n<p>از ۸ صبح بازیم</p>"
+    },
+    {
+      "type": "write",
+      "question": "تابلوی تخفیف: بند رو 32px کن، بیار وسط، و با font-weight: bold پررنگش کن.",
+      "starter": "/* از اینجا بنویس */\n",
+      "solution": "p {\n  font-size: 32px;\n  text-align: center;\n  font-weight: bold;\n}",
+      "hints": [
+        "سه تا خط داخل p { } لازم داری.",
+        "font-size: 32px; و text-align: center; و font-weight: bold;"
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "p",
+          "style": {
+            "font-size": "^32px$"
+          },
+          "message": "اندازه‌ش باید 32px باشه."
+        },
+        {
+          "type": "page",
+          "find": "p",
+          "style": {
+            "text-align": "^center$"
+          },
+          "message": "با text-align بیارش وسط."
+        },
+        {
+          "type": "page",
+          "find": "p",
+          "style": {
+            "font-weight": "^(bold|[789]00)$"
+          },
+          "message": "پررنگش کن: font-weight: bold"
+        }
+      ],
+      "page": "<p>امروز ۲۰ درصد تخفیف!</p>"
+    }
+  ],
+  "recap": "font-size اندازه‌ست و واحد می‌خواد، مثل 20px. text-align جای نوشته رو می‌گه."
+}

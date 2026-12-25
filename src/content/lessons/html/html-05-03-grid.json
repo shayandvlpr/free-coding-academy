@@ -1,0 +1,135 @@
+{
+  "id": "html-05-03-grid",
+  "track": "html",
+  "title": "grid: منو توی قفسه",
+  "minutes": 5,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "flex یه ردیف بود، grid یه قفسه‌ست با چند ستون. توی grid-template-columns می‌گی چند ستون داری. هر 1fr یه سهم مساوی از پهناست.",
+      "code": ".menu {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 12px;\n}\np {\n  background: bisque;\n}",
+      "output": "",
+      "try": "یه 1fr دیگه کنار اون دو تا بنویس.",
+      "scene": [
+        {
+          "line": 2,
+          "say": "قفسه آوردم، ولی هنوز یه ستون داره."
+        },
+        {
+          "line": 3,
+          "say": "دو تا 1fr، دو تا ستون مساوی."
+        },
+        {
+          "line": 5,
+          "say": "بین خونه‌ها فاصله گذاشتم."
+        },
+        {
+          "line": 8,
+          "say": "رنگ دادم تا خونه‌ها معلوم بشن."
+        }
+      ],
+      "page": "<div class=\"menu\">\n  <p>قهوه</p>\n  <p>چای</p>\n  <p>کیک</p>\n  <p>کوکی</p>\n</div>"
+    },
+    {
+      "type": "predict",
+      "question": "این کد چه شکلی می‌شه؟",
+      "code": ".menu {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n}",
+      "options": [
+        {
+          "text": "دو تا بالا، دو تا پایین",
+          "why": "برای این دو تا 1fr کافی بود.",
+          "view": ".menu {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n}"
+        },
+        {
+          "text": "هر چهار تا توی یه ردیف",
+          "why": "چهار تا 1fr می‌خواست.",
+          "view": ".menu {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr 1fr;\n}"
+        },
+        {
+          "text": "سه تا بالا، یکی پایین",
+          "why": "سه ستون داریم. چهارمی می‌ره ردیف بعد.",
+          "correct": true
+        }
+      ],
+      "page": "<div class=\"menu\">\n  <p>قهوه</p>\n  <p>چای</p>\n  <p>کیک</p>\n  <p>کوکی</p>\n</div>"
+    },
+    {
+      "type": "choose",
+      "question": "دوازده تا عکس محصول داری و می‌خوای مرتب توی ستون‌های مساوی بشینن. کدوم؟",
+      "options": [
+        {
+          "text": "grid",
+          "why": "ستون‌های مساوی، کار خود grid هست.",
+          "correct": true
+        },
+        {
+          "text": "flex",
+          "why": "برای یه ردیف ساده عالیه، ولی برای ستون مرتب grid راحت‌تره."
+        },
+        {
+          "text": "margin",
+          "why": "margin فقط فاصله می‌ده، چیدمان نمی‌سازه."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "question": "ستون‌ها ساخته نشدن. یه کلمه غلط املایی داره.",
+      "code": ".menu {\n  display: grid;\n  grid-template-colums: 1fr 1fr;\n}",
+      "solution": ".menu {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n}",
+      "hints": [
+        "کلمه‌ی بلند خط سوم رو با دقت بخون.",
+        "درستش columns هست، با n."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": ".menu",
+          "style": {
+            "grid-template-columns": "^1fr 1fr$"
+          },
+          "message": "باید دو ستون 1fr 1fr داشته باشیم."
+        }
+      ],
+      "page": "<div class=\"menu\">\n  <p>قهوه</p>\n  <p>چای</p>\n  <p>کیک</p>\n  <p>کوکی</p>\n</div>"
+    },
+    {
+      "type": "write",
+      "question": "منو رو سه ستونه کن و gap رو 10px بذار.",
+      "starter": "/* از اینجا بنویس */\n",
+      "solution": ".menu {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  gap: 10px;\n}",
+      "hints": [
+        "اول display: grid;",
+        "grid-template-columns: 1fr 1fr 1fr;"
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": ".menu",
+          "style": {
+            "display": "^grid$"
+          },
+          "message": "اول display: grid می‌خوایم."
+        },
+        {
+          "type": "page",
+          "find": ".menu",
+          "style": {
+            "grid-template-columns": "^(1fr 1fr 1fr|repeat\\(3, ?1fr\\))$"
+          },
+          "message": "سه تا 1fr بنویس."
+        },
+        {
+          "type": "page",
+          "find": ".menu",
+          "style": {
+            "gap": "^10px$"
+          },
+          "message": "gap رو 10px بذار."
+        }
+      ],
+      "page": "<div class=\"menu\">\n  <p>قهوه</p>\n  <p>چای</p>\n  <p>کیک</p>\n  <p>کوکی</p>\n</div>"
+    }
+  ],
+  "recap": "grid قفسه می‌سازه. توی grid-template-columns هر 1fr یه ستون مساویه."
+}

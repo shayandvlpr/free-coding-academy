@@ -1,0 +1,136 @@
+{
+  "id": "html-04-05-width",
+  "track": "html",
+  "title": "max-width: زیادی پهن نشو",
+  "minutes": 5,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "روی کامپیوتر، کارتت از این سر تا اون سر کش میاد. max-width می‌گه از این پهن‌تر نشو. margin: 0 auto فاصله‌ی دو طرف رو مساوی می‌کنه، یعنی وسط.",
+      "code": ".card {\n  background: bisque;\n  padding: 20px;\n  max-width: 320px;\n  margin: 0 auto;\n}",
+      "output": "",
+      "try": "بالای صفحه بزن روی «گوشی» و بعد «کامپیوتر». فرقش رو ببین.",
+      "scene": [
+        {
+          "line": 3,
+          "say": "این صفحه‌ی کامپیوتره. چقدر پهن!"
+        },
+        {
+          "line": 4,
+          "say": "گفتم بیشتر از 320px نشو. رفت یه گوشه."
+        },
+        {
+          "line": 6,
+          "say": "دو طرفش مساوی شد. اومد وسط."
+        }
+      ],
+      "page": "<div class=\"card\">قهوه‌ی ویژه</div>",
+      "wide": true
+    },
+    {
+      "type": "predict",
+      "question": "این کد چه شکلی می‌شه؟",
+      "code": ".card {\n  background: gold;\n  max-width: 130px;\n}",
+      "options": [
+        {
+          "text": "تا ته صفحه",
+          "why": "گفتیم بیشتر از 130px نشه.",
+          "view": ".card {\n  background: gold;\n}"
+        },
+        {
+          "text": "باریک، وسط صفحه",
+          "why": "برای وسط، margin: 0 auto هم لازمه.",
+          "view": ".card {\n  background: gold;\n  max-width: 130px;\n  margin: 0 auto;\n}"
+        },
+        {
+          "text": "باریک، کنار صفحه",
+          "why": "پهناش کم شد ولی جاش عوض نشد.",
+          "correct": true
+        }
+      ],
+      "page": "<div class=\"card\">قهوه‌ی ویژه</div>"
+    },
+    {
+      "type": "fill",
+      "question": "کارت باید بیاد وسط صفحه.",
+      "code": ".card {\n  background: gold;\n  max-width: 160px;\n  margin: 0 ___;\n}",
+      "choices": [
+        "center",
+        "auto",
+        "160px"
+      ],
+      "answer": [
+        "auto"
+      ],
+      "output": "",
+      "why": "auto یعنی خودت دو طرف رو مساوی حساب کن.",
+      "page": "<div class=\"card\">قهوه‌ی ویژه</div>"
+    },
+    {
+      "type": "choose",
+      "question": "چرا نوشتیم max-width و نه width؟",
+      "options": [
+        {
+          "text": "چون روی گوشی باریک، خودش کوچیک‌تر می‌شه",
+          "why": "width همیشه همون اندازه می‌مونه و از صفحه‌ی گوشی می‌زنه بیرون.",
+          "correct": true
+        },
+        {
+          "text": "چون قشنگ‌تره",
+          "why": "فرقشون توی صفحه‌ی کوچیک معلوم می‌شه."
+        },
+        {
+          "text": "هیچ فرقی ندارن",
+          "why": "روی گوشی فرق دارن: یکی کوچیک می‌شه، یکی نه."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "کارت محصول: پس‌زمینه‌ی bisque، پهنا حداکثر 260px، وسط صفحه و گوشه‌ی گرد 20px.",
+      "starter": "/* از اینجا بنویس */\n",
+      "solution": ".card {\n  background: bisque;\n  max-width: 260px;\n  margin: 0 auto;\n  border-radius: 20px;\n}",
+      "hints": [
+        "همه رو داخل یه .card { } بنویس.",
+        "max-width: 260px; و margin: 0 auto; و border-radius: 20px;"
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": ".card",
+          "style": {
+            "background": "^bisque$"
+          },
+          "message": "پس‌زمینه‌ی کارت bisque باشه."
+        },
+        {
+          "type": "page",
+          "find": ".card",
+          "style": {
+            "max-width": "^260px$"
+          },
+          "message": "max-width باید 260px باشه."
+        },
+        {
+          "type": "page",
+          "find": ".card",
+          "style": {
+            "margin": "^(0(px)? )?auto$"
+          },
+          "message": "با margin: 0 auto بیارش وسط."
+        },
+        {
+          "type": "page",
+          "find": ".card",
+          "style": {
+            "border-radius": "^20px$"
+          },
+          "message": "گوشه‌ها رو 20px گرد کن."
+        }
+      ],
+      "page": "<div class=\"card\">\n  <img src=\"coffee.jpg\" alt=\"قهوه\">\n  <h3>قهوه</h3>\n</div>",
+      "wide": true
+    }
+  ],
+  "recap": "max-width نمی‌ذاره زیادی پهن بشه و margin: 0 auto میاردش وسط."
+}

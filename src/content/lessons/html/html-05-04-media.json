@@ -1,0 +1,123 @@
+{
+  "id": "html-05-04-media",
+  "track": "html",
+  "title": "media@: یه لباس برای گوشی",
+  "minutes": 5,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "روی کامپیوتر چهار ستون خوبه، روی گوشی تنگه. @media یعنی «فقط وقتی صفحه این اندازه‌ست». max-width: 600px یعنی تا ۶۰۰، مثل گوشی. repeat(4, 1fr) هم یعنی چهار بار 1fr.",
+      "code": ".menu {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n}\n@media (max-width: 600px) {\n  .menu {\n    grid-template-columns: 1fr 1fr;\n  }\n}",
+      "output": "",
+      "try": "بالای صفحه «گوشی» و «کامپیوتر» رو عوض کن و ستون‌ها رو بشمر.",
+      "scene": [
+        {
+          "line": 4,
+          "say": "این مال کامپیوتره: چهار ستون."
+        },
+        {
+          "line": 5,
+          "say": "از اینجا به بعد فقط برای صفحه‌ی باریکه."
+        },
+        {
+          "line": 9,
+          "say": "روی گوشی دو ستون می‌شه. بزن روی «گوشی» تا ببینی."
+        }
+      ],
+      "page": "<div class=\"menu\">\n  <p>قهوه</p>\n  <p>چای</p>\n  <p>کیک</p>\n  <p>کوکی</p>\n</div>",
+      "wide": true
+    },
+    {
+      "type": "choose",
+      "question": "دستورهای داخل @media (max-width: 600px) کی اجرا می‌شن؟",
+      "options": [
+        {
+          "text": "وقتی صفحه از ۶۰۰ پهن‌تره",
+          "why": "max یعنی «حداکثر». پس تا ۶۰۰، نه بیشتر."
+        },
+        {
+          "text": "همیشه",
+          "why": "اگه بیرون @media بودن، همیشه بود."
+        },
+        {
+          "text": "وقتی صفحه ۶۰۰ یا باریک‌تره",
+          "why": "گوشی‌ها حدود ۴۰۰ هستن، پس شاملشون می‌شه.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "تیتر فقط روی گوشی کوچیک بشه.",
+      "code": "@media (___: 600px) {\n  h1 {\n    font-size: 22px;\n  }\n}",
+      "choices": [
+        "width",
+        "max-width",
+        "min-width"
+      ],
+      "answer": [
+        "max-width"
+      ],
+      "output": "",
+      "why": "min-width برعکسه: از ۶۰۰ به بالا.",
+      "page": "<h1>کافه فنجان</h1>"
+    },
+    {
+      "type": "fix",
+      "question": "تیتر روی گوشی کوچیک نمی‌شه. یکی از } ها جا مونده.",
+      "code": "@media (max-width: 600px) {\n  h1 {\n    font-size: 22px;\n  }\n",
+      "solution": "@media (max-width: 600px) {\n  h1 {\n    font-size: 22px;\n  }\n}",
+      "hints": [
+        "{ ها رو بشمر، بعد } ها رو.",
+        "آخر کد یه } دیگه بذار."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "h1",
+          "width": 360,
+          "style": {
+            "font-size": "^22px$"
+          },
+          "message": "روی گوشی تیتر باید 22px باشه."
+        }
+      ],
+      "page": "<h1>کافه فنجان</h1>",
+      "wide": true
+    },
+    {
+      "type": "write",
+      "question": "دکمه فقط روی گوشی (تا 600px) تمام پهنا بشه: width: 100%",
+      "starter": "button {\n  background: gold;\n  padding: 14px;\n}\n",
+      "solution": "button {\n  background: gold;\n  padding: 14px;\n}\n@media (max-width: 600px) {\n  button {\n    width: 100%;\n  }\n}",
+      "hints": [
+        "بیرونش @media (max-width: 600px) { } میاد.",
+        "داخلش یه button { width: 100%; } کامل بذار."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "button",
+          "width": 360,
+          "style": {
+            "width": "^100%$"
+          },
+          "message": "روی گوشی پهنای دکمه باید 100% باشه."
+        },
+        {
+          "type": "page",
+          "find": "button",
+          "width": 1000,
+          "count": 0,
+          "style": {
+            "width": "^100%$"
+          },
+          "message": "روی کامپیوتر نباید پهن بشه. بذارش داخل @media."
+        }
+      ],
+      "page": "<button>سفارش می‌دم</button>",
+      "wide": true
+    }
+  ],
+  "recap": "@media (max-width: 600px) یعنی «فقط وقتی صفحه باریکه، مثل گوشی»."
+}

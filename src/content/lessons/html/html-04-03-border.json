@@ -1,0 +1,147 @@
+{
+  "id": "html-04-03-border",
+  "track": "html",
+  "title": "border: دیوار و گوشه‌ی گرد",
+  "minutes": 4,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "border یه خط دور جعبه می‌کشه. سه تا چیز می‌خواد: کلفتی، نوع خط و رنگ. border-radius هم گوشه‌ها رو گرد می‌کنه.",
+      "code": ".card {\n  padding: 16px;\n  border: 3px solid chocolate;\n  border-radius: 16px;\n}",
+      "output": "",
+      "try": "solid رو بکن dashed. بعد 16px آخر رو بکن 40px.",
+      "scene": [
+        {
+          "line": 2,
+          "say": "اول جا باز کردم.",
+          "show": {
+            "kind": "box",
+            "text": "کیک",
+            "at": 1,
+            "layers": [
+              "padding",
+              "border"
+            ]
+          }
+        },
+        {
+          "line": 3,
+          "say": "بعد دیوار جعبه رو کشیدم.",
+          "show": {
+            "kind": "box",
+            "text": "کیک",
+            "at": 2,
+            "layers": [
+              "padding",
+              "border"
+            ]
+          }
+        },
+        {
+          "line": 5,
+          "say": "گوشه‌هاش هم گرد شد.",
+          "show": {
+            "kind": "box",
+            "text": "کیک",
+            "at": 2,
+            "layers": [
+              "padding",
+              "border"
+            ]
+          }
+        }
+      ],
+      "page": "<div class=\"card\">قهوه‌ی ویژه</div>"
+    },
+    {
+      "type": "predict",
+      "question": "این کد چه شکلی می‌شه؟",
+      "code": ".card {\n  border: 4px dashed teal;\n}",
+      "options": [
+        {
+          "text": "خط‌چین دور جعبه",
+          "why": "dashed یعنی تیکه‌تیکه.",
+          "correct": true
+        },
+        {
+          "text": "خط صاف دور جعبه",
+          "why": "خط صاف می‌شد solid.",
+          "view": ".card {\n  border: 4px solid teal;\n}"
+        },
+        {
+          "text": "جعبه‌ی پررنگ",
+          "why": "اون کار background هست.",
+          "view": ".card {\n  background: teal;\n}"
+        }
+      ],
+      "page": "<div class=\"card\">قهوه‌ی ویژه</div>"
+    },
+    {
+      "type": "fill",
+      "question": "نوع خط رو جا انداختیم. یه خط صاف می‌خوایم.",
+      "code": ".card {\n  border: 2px ___ black;\n}",
+      "choices": [
+        "line",
+        "gerd",
+        "solid"
+      ],
+      "answer": [
+        "solid"
+      ],
+      "output": "",
+      "why": "کلفتی، نوع خط، رنگ. هر سه تا هستن.",
+      "page": "<div class=\"card\">قهوه‌ی ویژه</div>"
+    },
+    {
+      "type": "fix",
+      "question": "گوشه‌ها گرد نمی‌شن. املای یه کلمه غلطه.",
+      "code": ".card {\n  background: gold;\n  padding: 16px;\n  boder-radius: 20px;\n}",
+      "solution": ".card {\n  background: gold;\n  padding: 16px;\n  border-radius: 20px;\n}",
+      "hints": [
+        "خط آخر رو با دقت بخون.",
+        "border یه r وسطش داره."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": ".card",
+          "style": {
+            "border-radius": "^20px$"
+          },
+          "message": "گوشه‌ها باید 20px گرد بشن."
+        }
+      ],
+      "page": "<div class=\"card\">قهوه‌ی ویژه</div>"
+    },
+    {
+      "type": "write",
+      "question": "عکس کیک رو گرد کن: border-radius برابر 50% و یه border با 4px solid gold.",
+      "starter": "/* از اینجا بنویس */\n",
+      "solution": "img {\n  border-radius: 50%;\n  border: 4px solid gold;\n}",
+      "hints": [
+        "کی؟ img",
+        "border: 4px solid gold; و border-radius: 50%;"
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "img",
+          "style": {
+            "border-radius": "^50%$"
+          },
+          "message": "border-radius عکس 50% باشه."
+        },
+        {
+          "type": "page",
+          "find": "img",
+          "style": {
+            "border": "^4px solid gold$"
+          },
+          "message": "دورش 4px solid gold بکش."
+        }
+      ],
+      "page": "<img src=\"cake.jpg\" alt=\"کیک\">"
+    }
+  ],
+  "recap": "border سه چیز می‌خواد: کلفتی، نوع خط، رنگ. border-radius گوشه رو گرد می‌کنه."
+}

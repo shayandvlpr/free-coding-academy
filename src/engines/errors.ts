@@ -1,8 +1,9 @@
 /**
  * ترجمه‌ی خطاها به فارسی ساده، فقط با الگو.
- * برای اضافه کردن خطای تازه یک خط به فهرست PHP_RULES یا CPP_RULES اضافه کن.
+ * برای اضافه کردن خطای تازه یک خط به فهرست PHP_RULES یا CPP_RULES یا HTML_RULES اضافه کن.
  */
 import type { Language } from './index.ts';
+import { COLORS, PROPS, TAGS } from './html/page.ts';
 
 export interface FriendlyError {
   message: string;
@@ -85,6 +86,30 @@ const CPP_RULES: Rule[] = [
   [/unreachable|out of bounds/, 'برنامه وسط کار ایستاد. تابعت return داره؟ شماره‌ی خونه‌ی لیست درسته؟'],
 ];
 
+const HTML_RULES: Rule[] = [
+  [/Unclosed element "(\S+)"/, (m) => `${code(`<${m[1]}>`)} رو باز کردی ولی نبستی. آخرش ${code(`</${m[1]}>`)} بذار.`],
+  [/Stray end tag "(\S+)"/, (m) => `${code(`</${m[1]}>`)} داری، ولی جایی باز نشده. اسم برچسب اول و آخر یکیه؟`],
+  [/Tag "(\S+)" is missing/, (m) => `برچسب ${code(`<${m[1]}`)} آخرش یه > کم داره.`],
+  [/Unclosed quote/, 'یه " رو باز کردی ولی نبستی.'],
+  [/Unknown tag "(\S+)"/, (m) => `برچسبی به اسم ${code(m[1])} نداریم.${guess(closest(m[1], [...TAGS]))}`],
+  [/Element "(\S+)" not allowed in "p"/, (m) => `${code(`<${m[1]}>`)} توی ${code('<p>')} جا نمی‌شه. اول ${code('</p>')} رو بذار.`],
+  [/Stray "<"/, 'یه < تنها داری. بعدش باید بدون فاصله اسم برچسب بیاد.'],
+  [/Missing ";" after "(\S+)"/, (m) => `آخر خط ${code(m[1])} یه ; کم داره.`],
+  [/Missing ":" after "(\S+)"/, (m) => `بین ${code(m[1])} و مقدارش یه : بذار.`],
+  [/Unknown property "(\S+)"/, (m) => `CSS چیزی به اسم ${code(m[1])} نداره.${guess(closest(m[1], [...PROPS]))}`],
+  [/Unknown color "(\S+)"/, (m) => `رنگی به اسم ${code(m[1])} نداریم.${guess(closest(m[1], [...COLORS]))}`],
+  [/Bad hex color "(\S+)"/, (m) => `${code(m[1])} رنگ کاملی نیست. بعد از # باید ۳ یا ۶ تا رقم بیاد.`],
+  [/Missing unit in/, 'عدد تنها کافی نیست. واحدش رو بچسبون بهش، مثلاً 20px.'],
+  [/Unknown value "(\S+)" for "(\S+)"/, (m) => `${code(m[2])} مقداری به اسم ${code(m[1])} نداره. املاش رو نگاه کن.`],
+  [/Empty value for "(\S+)"/, (m) => `جلوی ${code(m[1])} چیزی ننوشتی.`],
+  [/Unclosed "\{"/, 'یه { باز کردی ولی نبستی.'],
+  [/Extra "\}"/, 'یه } اضافه داری.'],
+  [/Missing "\{" after "(.+)"/, (m) => `بعد از ${code(m[1])} یه { بذار.`],
+  [/Missing selector/, 'قبل از { باید بگی کدوم برچسب. مثلاً h1 {'],
+  [/Bad media query/, 'شرط اندازه‌ی صفحه این شکلیه: (max-width: 600px)'],
+];
+const RULES = { cpp: CPP_RULES, php: PHP_RULES, html: HTML_RULES };
+
 const OTHER = 'یه جای کد اشتباه تایپی داره. خط رنگی رو با دقت نگاه کن.';
 
 export function explain(language: Language, raw: string, userCode: string, linesBefore: number): FriendlyError {
@@ -98,13 +123,16 @@ export function explain(language: Language, raw: string, userCode: string, lines
     // متن با " باز و بسته‌نشده فقط warning است، ولی علت اصلی همان است.
     const found = trimmed.match(/main\.cpp:(\d+):\d+: (warning: missing terminating .*|(?:fatal )?error: .*)/);
     if (found) { text = found[2]; line = Number(found[1]); }
+  } else if (language === 'html') {
+    const found = trimmed.match(/^line (\d+): (.*)$/m);
+    if (found) { text = found[2]; line = Number(found[1]); }
   } else {
     text = trimmed.split('\n').find((l) => /PHP|error|Warning/i.test(l)) ?? trimmed;
     const found = text.match(/ on line (\d+)/) ?? trimmed.match(/ on line (\d+)/) ?? text.match(/:(\d+)$/m);
     if (found) line = Number(found[1]);
   }
 
-  for (const [pattern, message, where = 0] of language === 'cpp' ? CPP_RULES : PHP_RULES) {
+  for (const [pattern, message, where = 0] of RULES[language]) {
     const match = text.match(pattern);
     if (!match) continue;
     const shift = typeof where === 'number' ? where : 0;

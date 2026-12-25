@@ -14,10 +14,10 @@ import type { Remote } from '../lib/remote.ts';
 import { fa } from '../lib/text.tsx';
 
 /** جوهر مهر هر مسیر */
-export const INK: Record<Track['id'], string> = { cpp: '#2f6fe8', php: '#7450e0', js: '#9a6a00', ai: '#0f8a6a' };
+export const INK: Record<Track['id'], string> = { cpp: '#2f6fe8', html: '#c93f22', php: '#7450e0', js: '#9a6a00', ai: '#0f8a6a' };
 export const COURSES = [
   { id: 'basics', name: 'مبانی', about: 'با ++C' },
-  { id: 'web', name: 'طراحی سایت', about: 'PHP و React' },
+  { id: 'web', name: 'طراحی سایت', about: 'از HTML تا PHP' },
   { id: 'ai', name: 'هوش مصنوعی', about: 'بدون کد' },
 ] as const;
 const DAY = 86_400_000;
@@ -103,7 +103,7 @@ export function Home({ remote }: { remote: Remote }) {
           <div className="mt-4 flex rounded-2xl bg-surface p-1" role="tablist" aria-label="مسیرهای طراحی سایت">
             {inCourse.map((t) => (
               <button key={t.id} type="button" role="tab" aria-selected={t.id === track.id} onClick={() => setTrackId(t.id)}
-                className={`min-h-11 flex-1 rounded-xl px-3 font-bold transition active:scale-95 ${t.id === track.id ? 'bg-raised shadow-[0_2px_8px_-3px_rgb(15_16_50/.4)]' : 'text-muted'}`}>{t.short}</button>
+                className={`min-h-11 flex-auto rounded-xl px-2 text-[15px] font-bold sm:text-base transition active:scale-95 ${t.id === track.id ? 'bg-raised shadow-[0_2px_8px_-3px_rgb(15_16_50/.4)]' : 'text-muted'}`}>{t.short}</button>
             ))}
           </div>
         )}

@@ -1,11 +1,11 @@
 import { Fragment, useMemo, type ReactNode } from 'react';
-import type { Language } from '../engines/index.ts';
+import type { CodeKind } from '../engines/index.ts';
 import type { Lesson } from '../lessons/schema.ts';
 import { Icon } from './Icon.tsx';
 import { tokenize } from './highlight.ts';
 
 /** یک تکه کد رنگی، بدون قاب. blank جای خالی‌ها (___) را می‌سازد. */
-export function CodeText({ language, code, blank }: { language: Language; code: string; blank?: (index: number) => ReactNode }) {
+export function CodeText({ language, code, blank }: { language: CodeKind; code: string; blank?: (index: number) => ReactNode }) {
   // جای خالی یک اسم معتبر است تا رنگ بقیه‌ی خط به هم نریزد
   const lines = useMemo(() => tokenize(language, code), [language, code]);
   let index = 0;
@@ -20,13 +20,9 @@ export function CodeText({ language, code, blank }: { language: Language; code: 
   ));
 }
 
-export function CodeBlock(props: Parameters<typeof CodeText>[0]) {
-  return (
-    <div className="screen">
-      <WindowDots />
-      <pre className="code scroll-slim overflow-x-auto px-4 pb-4 pt-1"><code><CodeText {...props} /></code></pre>
-    </div>
-  );
+export function CodeBlock({ page, ...props }: Parameters<typeof CodeText>[0] & { page?: string }) {
+  const code = <pre className="code scroll-slim overflow-x-auto px-4 pb-4 pt-1"><code><CodeText {...props} /></code></pre>;
+  return <div className="screen"><WindowDots />{page ? <PageCode page={page}>{code}</PageCode> : code}</div>;
 }
 
 export const WindowDots = ({ children }: { children?: ReactNode }) => (
@@ -52,6 +48,16 @@ function shorten(before: string) {
   const lines = before.split('\n').filter(Boolean);
   if (lines.length < 2) return before;
   return lines.at(-1)!.endsWith('{') ? `… ${lines.at(-1)}` : `${lines[0]} …`;
+}
+
+/** در درس‌های CSS: صفحه‌ی آماده بالا، CSS کاربر پایین */
+export function PageCode({ page, children }: { page: string; children: ReactNode }) {
+  const label = (name: string, note: string) => <p dir="rtl" className="flex items-center justify-between px-4 pb-1 pt-2 font-sans text-xs font-bold text-[#a9add8]"><span>{note}</span><bdi className="rounded-md bg-white/10 px-2 font-mono leading-5 text-[#e9eaff]">{name}</bdi></p>;
+  return <>
+    {label('HTML', 'صفحه، آماده‌ست')}
+    <pre className="code scroll-slim overflow-x-auto px-4 pb-3 !text-[13px] !leading-6 opacity-80"><code><CodeText language="html" code={page} /></code></pre>
+    <div className="border-t border-white/10">{label('CSS', 'ظاهرش با تو')}{children}</div>
+  </>;
 }
 
 export function Framed({ frame, compact, children }: { frame: Lesson['frame']; compact?: boolean; children: ReactNode }) {

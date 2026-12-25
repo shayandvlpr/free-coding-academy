@@ -1,0 +1,153 @@
+{
+  "id": "html-03-01-css",
+  "track": "html",
+  "title": "CSS: لباس صفحه",
+  "minutes": 4,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "HTML می‌گه چی توی صفحه هست. CSS می‌گه چه شکلی باشه. هر دستور سه تیکه داره: کی، چیش، چه‌جوری.",
+      "code": "h1 {\n  color: chocolate;\n}",
+      "output": "",
+      "try": "chocolate رو بکن teal یا tomato و رنگ رو ببین.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "کی؟ همه‌ی h1 ها.",
+          "show": {
+            "kind": "rule",
+            "who": "h1",
+            "what": "color",
+            "how": "chocolate",
+            "at": 0
+          }
+        },
+        {
+          "line": 2,
+          "say": "چیش؟ رنگ نوشته‌ش.",
+          "show": {
+            "kind": "rule",
+            "who": "h1",
+            "what": "color",
+            "how": "chocolate",
+            "at": 1
+          }
+        },
+        {
+          "line": 3,
+          "say": "چه‌جوری؟ شکلاتی!",
+          "show": {
+            "kind": "rule",
+            "who": "h1",
+            "what": "color",
+            "how": "chocolate",
+            "at": 2
+          }
+        }
+      ],
+      "page": "<h1>کافه فنجان</h1>\n<p>قهوه‌ی تازه، هر روز</p>"
+    },
+    {
+      "type": "predict",
+      "question": "چی قرمز می‌شه؟",
+      "code": "p {\n  color: red;\n}",
+      "options": [
+        {
+          "text": "تیتر",
+          "why": "اسم اول خط می‌گه کی: p یعنی بندها.",
+          "view": "h1 {\n  color: red;\n}"
+        },
+        {
+          "text": "بند",
+          "why": "p یعنی همه‌ی بندها.",
+          "correct": true
+        },
+        {
+          "text": "هر دو",
+          "why": "فقط اسم p رو آوردیم.",
+          "view": "h1, p {\n  color: red;\n}"
+        }
+      ],
+      "page": "<h1>کافه فنجان</h1>\n<p>قهوه‌ی تازه، هر روز</p>"
+    },
+    {
+      "type": "fill",
+      "question": "تیتر رو سبزآبی کن. «چیش» رو جا انداختیم.",
+      "code": "h1 {\n  ___: teal;\n}",
+      "choices": [
+        "color",
+        "text",
+        "h1"
+      ],
+      "answer": [
+        "color"
+      ],
+      "output": "",
+      "why": "color یعنی رنگ خود نوشته.",
+      "page": "<h1>کافه فنجان</h1>\n<p>قهوه‌ی تازه، هر روز</p>"
+    },
+    {
+      "type": "order",
+      "question": "دستور رو بچین.",
+      "lines": [
+        "h1 {",
+        "  color: green;",
+        "}"
+      ],
+      "output": "",
+      "why": "اول کی، بعد داخل { } بقیه‌ش.",
+      "page": "<h1>کافه فنجان</h1>\n<p>قهوه‌ی تازه، هر روز</p>"
+    },
+    {
+      "type": "fix",
+      "question": "رنگ تیتر نمیاد. یه علامت آخر خط جا افتاده.",
+      "code": "h1 {\n  color: tomato\n  text-align: center;\n}",
+      "solution": "h1 {\n  color: tomato;\n  text-align: center;\n}",
+      "hints": [
+        "دو تا دستور باید از هم جدا بشن.",
+        "آخر خط color یه ; بذار."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "h1",
+          "style": {
+            "color": "^tomato$"
+          },
+          "message": "رنگ تیتر باید tomato بشه."
+        },
+        {
+          "type": "page",
+          "find": "h1",
+          "style": {
+            "text-align": "^center$"
+          },
+          "message": "تیتر وسط هم بمونه."
+        }
+      ],
+      "page": "<h1>کافه فنجان</h1>\n<p>قهوه‌ی تازه، هر روز</p>"
+    },
+    {
+      "type": "write",
+      "question": "بند p رو سبز کن. رنگش green باشه.",
+      "starter": "/* از اینجا بنویس */\n",
+      "solution": "p {\n  color: green;\n}",
+      "hints": [
+        "اول بگو کی: p { و آخرش }",
+        "وسطش: color: green;"
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "p",
+          "style": {
+            "color": "^(green|#008000)$"
+          },
+          "message": "بند p باید green بشه."
+        }
+      ],
+      "page": "<h1>کافه فنجان</h1>\n<p>قهوه‌ی تازه، هر روز</p>"
+    }
+  ],
+  "recap": "CSS سه تیکه داره: کی، چیش، چه‌جوری. مثل h1 { color: teal; }"
+}

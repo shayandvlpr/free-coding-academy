@@ -1,0 +1,128 @@
+{
+  "id": "html-02-05-form",
+  "track": "html",
+  "title": "form: همه‌ش توی یه برگه",
+  "minutes": 5,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "form مثل برگه‌ی سفارشه: خونه‌ها و دکمه داخلشن. name اسمیه که جواب با اون به سرور می‌رسه. required یعنی نمی‌تونه خالی بمونه.",
+      "code": "<form>\n  <label for=\"n\">اسمت</label>\n  <input id=\"n\" name=\"name\" required>\n  <button>ثبت سفارش</button>\n</form>",
+      "output": "",
+      "try": "یه خونه‌ی دیگه برای «شماره‌ی میز» اضافه کن. name هم بهش بده.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "برگه‌ی سفارش رو باز کردم."
+        },
+        {
+          "line": 2,
+          "say": "اسم خونه."
+        },
+        {
+          "line": 3,
+          "say": "name برای سروره و required یعنی حتماً پرش کن."
+        },
+        {
+          "line": 4,
+          "say": "دکمه‌ی داخل form، کل برگه رو می‌فرسته."
+        },
+        {
+          "line": 5,
+          "say": "برگه تموم شد."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "question": "مشتری دکمه رو زد. کی سفارش رو می‌گیره و توی دفتر می‌نویسه؟",
+      "options": [
+        {
+          "text": "خود HTML",
+          "why": "HTML فقط برگه رو نشون می‌ده."
+        },
+        {
+          "text": "مرورگر مشتری",
+          "why": "مرورگر فقط برگه رو می‌بره می‌رسونه."
+        },
+        {
+          "text": "یه برنامه روی سرور، مثل PHP",
+          "why": "بعد از این دوره، همین رو با PHP می‌سازیم.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "question": "برگه رو بچین: اسم خونه، خود خونه، بعد دکمه.",
+      "lines": [
+        "<form>",
+        "  <label for=\"c\">چی میل داری؟</label>",
+        "  <input id=\"c\" name=\"order\">",
+        "  <button>بفرست</button>",
+        "</form>"
+      ],
+      "output": "",
+      "why": "همه‌چی بین <form> و </form> نشست."
+    },
+    {
+      "type": "fix",
+      "question": "دکمه بیرون برگه مونده و هیچی رو نمی‌فرسته!",
+      "code": "<form>\n  <input name=\"order\">\n</form>\n<button>ثبت</button>",
+      "solution": "<form>\n  <input name=\"order\">\n  <button>ثبت</button>\n</form>",
+      "hints": [
+        "برگه کجا بسته شده؟",
+        "</form> رو ببر خط آخر."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "form button",
+          "count": 1,
+          "message": "دکمه رو بیار داخل form."
+        },
+        {
+          "type": "page",
+          "find": "form input",
+          "count": 1,
+          "message": "خونه‌ی سفارش هم داخل form بمونه."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "فرم رزرو میز بساز: یه خونه با name=\"people\" و type=\"number\"، و یه دکمه. همه داخل form.",
+      "starter": "<h2>رزرو میز</h2>\n",
+      "solution": "<h2>رزرو میز</h2>\n<form>\n  <input name=\"people\" type=\"number\">\n  <button>رزرو</button>\n</form>",
+      "hints": [
+        "اول form رو باز و بسته کن، بعد وسطش رو پر کن.",
+        "<input name=\"people\" type=\"number\">"
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "form input",
+          "attr": {
+            "name": "^people$"
+          },
+          "message": "داخل form یه input با name=\"people\" می‌خوایم."
+        },
+        {
+          "type": "page",
+          "find": "form input",
+          "attr": {
+            "type": "^number$"
+          },
+          "message": "type این خونه number باشه تا فقط عدد بگیره."
+        },
+        {
+          "type": "page",
+          "find": "form button",
+          "text": ".",
+          "message": "یه دکمه با متن هم داخل form بذار."
+        }
+      ]
+    }
+  ],
+  "recap": "form برگه‌ی سفارشه. خونه‌ها و دکمه داخلشن و هر خونه یه name داره."
+}

@@ -2,13 +2,13 @@ import type { Language } from '../engines/index.ts';
 import { useEngineStatus } from '../lib/engineStatus.ts';
 import { fa } from '../lib/text.tsx';
 
-export const ENGINE_MB: Record<Language, number> = { cpp: __CPP_MB__, php: 6 };
-const NAMES: Record<Language, string> = { cpp: '++C', php: 'PHP' };
+export const ENGINE_MB: Record<Language, number> = { cpp: __CPP_MB__, php: 6, html: 0 };
+const NAMES: Record<Language, string> = { cpp: '++C', php: 'PHP', html: 'HTML' };
 
 /** نوار باریک دانلود موتور؛ وقتی آماده شد ناپدید می‌شود. */
 export function EngineChip({ language }: { language: Language }) {
   const { state, percent } = useEngineStatus(language);
-  if (state === 'ready') return null;
+  if (state === 'ready' || !ENGINE_MB[language]) return null;
   return (
     <div className="mx-auto w-full max-w-xl px-4 pb-2 text-xs text-muted">
       <p>

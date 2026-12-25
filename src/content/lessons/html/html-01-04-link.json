@@ -1,0 +1,162 @@
+{
+  "id": "html-01-04-link",
+  "track": "html",
+  "title": "لینک: یه در به جای دیگه",
+  "minutes": 4,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "لینک یعنی در. بزنی روش، می‌ری یه جای دیگه. برچسبش a هست و آدرس رو توی href می‌نویسی. به چیزهای داخل برچسب می‌گن «مشخصات».",
+      "code": "<p>گرسنه‌ای؟</p>\n<a href=\"menu.html\">منو رو ببین</a>",
+      "output": "",
+      "try": "متن لینک رو عوض کن. اینجا لینک‌ها جایی نمی‌رن، فقط شکلشون رو می‌بینی.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "اول یه بند ساده."
+        },
+        {
+          "line": 2,
+          "say": "برچسب a یعنی اینجا یه دره.",
+          "show": {
+            "kind": "tag",
+            "tag": "a",
+            "text": "منو رو ببین",
+            "at": 0,
+            "attr": [
+              "href",
+              "menu.html"
+            ]
+          }
+        },
+        {
+          "line": 2,
+          "say": "آدرس پشت در رو توی href می‌نویسم.",
+          "show": {
+            "kind": "tag",
+            "tag": "a",
+            "text": "منو رو ببین",
+            "at": 1,
+            "attr": [
+              "href",
+              "menu.html"
+            ]
+          }
+        },
+        {
+          "line": 2,
+          "say": "این متن رو مشتری می‌بینه و روش می‌زنه.",
+          "show": {
+            "kind": "tag",
+            "tag": "a",
+            "text": "منو رو ببین",
+            "at": 2,
+            "attr": [
+              "href",
+              "menu.html"
+            ]
+          }
+        },
+        {
+          "line": 2,
+          "say": "با </a> می‌بندمش.",
+          "show": {
+            "kind": "tag",
+            "tag": "a",
+            "text": "منو رو ببین",
+            "at": 3,
+            "attr": [
+              "href",
+              "menu.html"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "مشتری چی می‌بینه؟",
+      "code": "<a href=\"cake.html\">کیک‌ها</a>",
+      "options": [
+        {
+          "text": "کیک‌ها، به شکل لینک",
+          "why": "آدرس پشت دره. فقط متن وسط دیده می‌شه.",
+          "correct": true
+        },
+        {
+          "text": "آدرس صفحه",
+          "why": "آدرس توی href قایم شده و دیده نمی‌شه.",
+          "view": "<a href=\"cake.html\">cake.html</a>"
+        },
+        {
+          "text": "کیک‌ها، ولی بدون لینک",
+          "why": "a دورشه، پس لینکه.",
+          "view": "<p>کیک‌ها</p>"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "مشتری می‌خواد با یه لمس زنگ بزنه. آدرس رو کجا می‌نویسیم؟",
+      "code": "<a ___=\"tel:0211234\">زنگ بزن</a>",
+      "choices": [
+        "link",
+        "href",
+        "text"
+      ],
+      "answer": [
+        "href"
+      ],
+      "output": "",
+      "why": "آدرسی که با tel: شروع بشه، روی گوشی شماره رو می‌گیره."
+    },
+    {
+      "type": "fix",
+      "question": "لینک غیبش زده! یه علامت کوچیک جا افتاده.",
+      "code": "<a href=\"menu.html>منو</a>",
+      "solution": "<a href=\"menu.html\">منو</a>",
+      "hints": [
+        "آدرس با \" شروع شده. تموم هم شده؟",
+        "بعد از menu.html یه \" بذار."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "a",
+          "attr": {
+            "href": "^menu\\.html$"
+          },
+          "text": "منو",
+          "message": "لینک باید به menu.html بره."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "یه لینک به https://instagram.com بساز با متن «اینستاگرام».",
+      "starter": "<h2>ما رو دنبال کن</h2>\n",
+      "solution": "<h2>ما رو دنبال کن</h2>\n<a href=\"https://instagram.com\">اینستاگرام</a>",
+      "hints": [
+        "برچسب a و مشخصه‌ی href رو لازم داری.",
+        "<a href=\"https://instagram.com\">اینستاگرام</a>"
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "a",
+          "text": ".",
+          "message": "یه لینک a با متن می‌خوایم."
+        },
+        {
+          "type": "page",
+          "find": "a",
+          "attr": {
+            "href": "^https://(www\\.)?instagram\\.com"
+          },
+          "message": "آدرس سایت‌های دیگه با https:// شروع می‌شه."
+        }
+      ]
+    }
+  ],
+  "recap": "<a> یه دره. آدرس پشت در رو توی href می‌نویسی و متن وسط همونیه که دیده می‌شه."
+}

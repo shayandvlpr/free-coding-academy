@@ -1,0 +1,130 @@
+{
+  "id": "html-02-03-select",
+  "track": "html",
+  "title": "select: از بین این‌ها انتخاب کن",
+  "minutes": 4,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "بعضی وقت‌ها نمی‌خوای مشتری هر چیزی بنویسه. select یه لیست بازشوئه. هر option یه انتخاب داخلشه. درست مثل ul و li.",
+      "code": "<label for=\"size\">اندازه</label>\n<select id=\"size\">\n  <option>کوچیک</option>\n  <option>بزرگ</option>\n</select>",
+      "output": "",
+      "try": "یه option با اسم «متوسط» بذار بین اون دو تا.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "اول اسم خونه."
+        },
+        {
+          "line": 2,
+          "say": "یه لیست بازشو که هنوز خالیه."
+        },
+        {
+          "line": 3,
+          "say": "انتخاب اول."
+        },
+        {
+          "line": 4,
+          "say": "انتخاب دوم."
+        },
+        {
+          "line": 5,
+          "say": "لیست رو بستم. حالا فقط یکی از این دو تا رو می‌شه زد."
+        }
+      ]
+    },
+    {
+      "type": "sort",
+      "question": "بنویسه یا انتخاب کنه؟",
+      "buckets": [
+        "بنویسه (input)",
+        "انتخاب کنه (select)"
+      ],
+      "items": [
+        {
+          "text": "اسم مشتری",
+          "to": 0,
+          "why": "هر کسی یه اسمی داره، پس باید بنویسه."
+        },
+        {
+          "text": "اندازه‌ی لیوان",
+          "to": 1,
+          "why": "دو سه تا اندازه بیشتر نداریم."
+        },
+        {
+          "text": "توضیح برای آشپز",
+          "to": 0,
+          "why": "نمی‌شه حدس زد چی می‌خواد بگه."
+        },
+        {
+          "text": "کدوم شعبه؟",
+          "to": 1,
+          "why": "شعبه‌ها معلومن."
+        },
+        {
+          "text": "نوع شیر",
+          "to": 1,
+          "why": "چند نوع بیشتر نداریم."
+        },
+        {
+          "text": "شماره‌ی موبایل",
+          "to": 0,
+          "why": "باید خودش بنویسه."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "question": "یه لیست بازشو بساز: اول قهوه، بعد چای.",
+      "lines": [
+        "<select>",
+        "  <option>قهوه</option>",
+        "  <option>چای</option>",
+        "</select>"
+      ],
+      "output": "",
+      "why": "اولین option خودش انتخاب شده میاد."
+    },
+    {
+      "type": "fill",
+      "question": "داغ هم باید یکی از انتخاب‌ها باشه.",
+      "code": "<select>\n  <___>داغ</option>\n  <option>سرد</option>\n</select>",
+      "choices": [
+        "option",
+        "li",
+        "select"
+      ],
+      "answer": [
+        "option"
+      ],
+      "output": "",
+      "why": "li مال ul بود. توی select فقط option میاد."
+    },
+    {
+      "type": "write",
+      "question": "برای نوع شیر یه select بساز با دو تا انتخاب: «معمولی» و «بادام».",
+      "starter": "<h2>چه شیری؟</h2>\n",
+      "solution": "<h2>چه شیری؟</h2>\n<select>\n  <option>معمولی</option>\n  <option>بادام</option>\n</select>",
+      "hints": [
+        "اول <select> و آخر </select>",
+        "وسطش دو تا option، هر کدوم با متن خودش."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "select",
+          "count": 1,
+          "message": "یه select می‌خوایم."
+        },
+        {
+          "type": "page",
+          "find": "select > option",
+          "count": 2,
+          "text": ".",
+          "message": "داخل select دو تا option پر بذار."
+        }
+      ]
+    }
+  ],
+  "recap": "<select> لیست بازشوئه و هر <option> یه انتخاب."
+}

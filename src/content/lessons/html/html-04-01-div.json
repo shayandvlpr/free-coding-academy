@@ -1,0 +1,118 @@
+{
+  "id": "html-04-01-div",
+  "track": "html",
+  "title": "div: جعبه‌ی خالی",
+  "minutes": 4,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "div یه جعبه‌ی خالیه و خودش شکلی نداره. چند تا چیز رو می‌ذاری توش تا یکی بشن. حالا می‌شه به کل جعبه رنگ داد.",
+      "code": ".card {\n  background: bisque;\n}",
+      "output": "",
+      "try": "bisque رو بکن lavender.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "کارت قهوه رو صدا زدم."
+        },
+        {
+          "line": 3,
+          "say": "اسم و قیمت با هم رنگ گرفتن، چون توی یه جعبه‌ان."
+        }
+      ],
+      "page": "<div class=\"card\">\n  <h3>قهوه</h3>\n  <p>۸۰ هزار</p>\n</div>"
+    },
+    {
+      "type": "predict",
+      "question": "چی سبزآبی می‌شه؟",
+      "code": ".card {\n  color: teal;\n}",
+      "options": [
+        {
+          "text": "فقط قیمت",
+          "why": "به کل جعبه گفتیم، نه به p.",
+          "view": ".card p {\n  color: teal;\n}"
+        },
+        {
+          "text": "همه‌چی",
+          "why": "«تماس با ما» بیرون جعبه‌ست.",
+          "view": "body {\n  color: teal;\n}"
+        },
+        {
+          "text": "قهوه و قیمتش",
+          "why": "رنگ جعبه به هر چیزی که توشه می‌رسه.",
+          "correct": true
+        }
+      ],
+      "page": "<div class=\"card\">\n  <h3>قهوه</h3>\n  <p>۸۰ هزار</p>\n</div>\n<p>تماس با ما</p>"
+    },
+    {
+      "type": "order",
+      "question": "یه کارت برای کیک بساز.",
+      "lines": [
+        "<div class=\"card\">",
+        "  <h3>کیک</h3>",
+        "  <p>۱۲۰ هزار</p>",
+        "</div>"
+      ],
+      "output": "",
+      "why": "اسم و قیمت رفتن توی یه جعبه."
+    },
+    {
+      "type": "fix",
+      "question": "قیمت چای از جعبه افتاده بیرون!",
+      "code": "<div class=\"card\">\n  <h3>چای</h3>\n</div>\n<p>۵۰ هزار</p>",
+      "solution": "<div class=\"card\">\n  <h3>چای</h3>\n  <p>۵۰ هزار</p>\n</div>",
+      "hints": [
+        "جعبه کجا بسته شده؟",
+        "</div> باید بعد از قیمت بیاد."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": ".card > p",
+          "count": 1,
+          "message": "قیمت رو بیار داخل div."
+        },
+        {
+          "type": "page",
+          "find": ".card > h3",
+          "count": 1,
+          "message": "اسم چای هم داخل جعبه بمونه."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "یه div با کلاس card بساز و داخلش عکس coffee.jpg و یه h3 با اسم قهوه بذار.",
+      "starter": "<!-- از اینجا بنویس -->\n",
+      "solution": "<div class=\"card\">\n  <img src=\"coffee.jpg\" alt=\"قهوه\">\n  <h3>قهوه</h3>\n</div>",
+      "hints": [
+        "اول جعبه: <div class=\"card\"> و آخر </div>",
+        "داخلش یه img و یه h3 بذار."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "div.card",
+          "count": 1,
+          "message": "یه div با class=\"card\" می‌خوایم."
+        },
+        {
+          "type": "page",
+          "find": ".card img",
+          "attr": {
+            "src": "^coffee\\.jpg$"
+          },
+          "message": "عکس coffee.jpg رو داخل جعبه بذار."
+        },
+        {
+          "type": "page",
+          "find": ".card h3",
+          "text": ".",
+          "message": "اسمش رو با h3 داخل جعبه بنویس."
+        }
+      ]
+    }
+  ],
+  "recap": "div یه جعبه‌ی خالیه که چند تا چیز رو با هم نگه می‌داره."
+}

@@ -1,0 +1,130 @@
+{
+  "id": "html-03-05-hover",
+  "track": "html",
+  "title": "hover: دکمه‌ای که جواب می‌ده",
+  "minutes": 4,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "دکمه‌ی خوب جواب می‌ده! hover یعنی «وقتی موس روشه». با : می‌چسبه به اسم و یه لباس دوم می‌سازه. روی گوشی، وقتی دکمه رو می‌زنی دیده می‌شه.",
+      "code": "button {\n  background: tomato;\n  color: white;\n}\nbutton:hover {\n  background: green;\n}",
+      "output": "",
+      "try": "دکمه‌ی توی صفحه رو لمس کن یا موس رو ببر روش.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "لباس معمولی دکمه."
+        },
+        {
+          "line": 4,
+          "say": "قرمز با نوشته‌ی سفید."
+        },
+        {
+          "line": 5,
+          "say": "حالا لباس دومش: وقتی موس روشه."
+        },
+        {
+          "line": 7,
+          "say": "سبز می‌شه. برو امتحانش کن!"
+        }
+      ],
+      "page": "<button>سفارش می‌دم</button>"
+    },
+    {
+      "type": "choose",
+      "question": "کدوم یعنی «لینک، وقتی موس روشه»؟",
+      "options": [
+        {
+          "text": "a.hover",
+          "why": "نقطه یعنی class. این دنبال کلاسی به اسم hover می‌گرده."
+        },
+        {
+          "text": "a:hover",
+          "why": "دو نقطه یعنی یه حالت از همون لینک.",
+          "correct": true
+        },
+        {
+          "text": "hover a",
+          "why": "این دنبال برچسبی به اسم hover می‌گرده."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "لینک منو وقتی موس روشه نارنجی بشه.",
+      "code": "a:___ {\n  color: orange;\n}",
+      "choices": [
+        "hover",
+        "color",
+        "mouse"
+      ],
+      "answer": [
+        "hover"
+      ],
+      "output": "",
+      "why": "بقیه‌ی وقت‌ها همون رنگ قبلی می‌مونه.",
+      "page": "<a href=\"menu.html\">منو</a>"
+    },
+    {
+      "type": "fix",
+      "question": "موس رو می‌برم روی دکمه، ولی هیچی نمی‌شه.",
+      "code": "button {\n  background: gold;\n}\nbutton hover {\n  background: orange;\n}",
+      "solution": "button {\n  background: gold;\n}\nbutton:hover {\n  background: orange;\n}",
+      "hints": [
+        "بین button و hover چی باید باشه؟",
+        "به‌جای فاصله یه : بذار و بچسبونشون."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "button",
+          "hover": true,
+          "style": {
+            "background": "^orange$"
+          },
+          "message": "وقتی موس روشه باید orange بشه."
+        },
+        {
+          "type": "page",
+          "find": "button",
+          "style": {
+            "background": "^gold$"
+          },
+          "message": "رنگ معمولیش gold بمونه."
+        }
+      ],
+      "page": "<button>سفارش می‌دم</button>"
+    },
+    {
+      "type": "write",
+      "question": "لینک رو chocolate کن. وقتی موس روشه، red بشه.",
+      "starter": "/* از اینجا بنویس */\n",
+      "solution": "a {\n  color: chocolate;\n}\na:hover {\n  color: red;\n}",
+      "hints": [
+        "دو تا دستور جدا می‌خوای: یکی a و یکی a:hover",
+        "هر کدوم یه color داره."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "a",
+          "style": {
+            "color": "^chocolate$"
+          },
+          "message": "رنگ معمولی لینک chocolate باشه."
+        },
+        {
+          "type": "page",
+          "find": "a",
+          "hover": true,
+          "style": {
+            "color": "^red$"
+          },
+          "message": "با a:hover رنگش رو red کن."
+        }
+      ],
+      "page": "<a href=\"menu.html\">دیدن منو</a>"
+    }
+  ],
+  "recap": "button:hover یعنی «دکمه، وقتی موس روشه»."
+}

@@ -1,0 +1,136 @@
+{
+  "id": "html-05-02-justify",
+  "track": "html",
+  "title": "justify-content: جای خالی کجا بره؟",
+  "minutes": 4,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "یه ردیف flex معمولاً جای خالی داره. justify-content می‌گه این جای خالی کجا بره. space-between یعنی همه‌ش بره وسط. align-items هم بالا و پایین رو میزون می‌کنه.",
+      "code": ".bar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}",
+      "output": "",
+      "try": "space-between رو بکن center یا end.",
+      "scene": [
+        {
+          "line": 2,
+          "say": "هر دو یه گوشه جمع شدن."
+        },
+        {
+          "line": 3,
+          "say": "جای خالی رفت وسط، پس هر کدوم رفت یه سر."
+        },
+        {
+          "line": 5,
+          "say": "حالا هم‌قد هم وایسادن. نوار بالای سایت آماده‌ست!"
+        }
+      ],
+      "page": "<div class=\"bar\">\n  <h2>فنجان</h2>\n  <a href=\"cart.html\">سبد خرید</a>\n</div>"
+    },
+    {
+      "type": "predict",
+      "question": "این کد چه شکلی می‌شه؟",
+      "code": ".bar {\n  display: flex;\n  justify-content: center;\n}",
+      "options": [
+        {
+          "text": "یکی این سر، یکی اون سر",
+          "why": "این space-between بود.",
+          "view": ".bar {\n  display: flex;\n  justify-content: space-between;\n}"
+        },
+        {
+          "text": "هر دو وسط",
+          "why": "جای خالی نصف شد، نصفش این‌ور، نصفش اون‌ور.",
+          "correct": true
+        },
+        {
+          "text": "هر دو گوشه‌ی اول",
+          "why": "بدون justify-content این شکلی می‌شد.",
+          "view": ".bar {\n  display: flex;\n}"
+        }
+      ],
+      "page": "<div class=\"bar\">\n  <h2>فنجان</h2>\n  <a href=\"cart.html\">سبد خرید</a>\n</div>"
+    },
+    {
+      "type": "fill",
+      "question": "اسم کافه یه سر، سبد خرید سر دیگه.",
+      "code": ".bar {\n  display: flex;\n  justify-content: ___;\n}",
+      "choices": [
+        "center",
+        "space-between",
+        "end"
+      ],
+      "answer": [
+        "space-between"
+      ],
+      "output": "",
+      "why": "space-between یعنی جای خالی، بینشون.",
+      "page": "<div class=\"bar\">\n  <h2>فنجان</h2>\n  <a href=\"cart.html\">سبد خرید</a>\n</div>"
+    },
+    {
+      "type": "fix",
+      "question": "center نوشتیم ولی هیچی وسط نیومد!",
+      "code": ".bar {\n  justify-content: center;\n}",
+      "solution": ".bar {\n  display: flex;\n  justify-content: center;\n}",
+      "hints": [
+        "justify-content فقط توی ردیف flex کار می‌کنه.",
+        "اول display: flex; رو اضافه کن."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": ".bar",
+          "style": {
+            "display": "^flex$"
+          },
+          "message": "اول باید display: flex باشه."
+        },
+        {
+          "type": "page",
+          "find": ".bar",
+          "style": {
+            "justify-content": "^center$"
+          },
+          "message": "justify-content: center رو نگه دار."
+        }
+      ],
+      "page": "<div class=\"bar\">\n  <h2>فنجان</h2>\n  <a href=\"cart.html\">سبد خرید</a>\n</div>"
+    },
+    {
+      "type": "write",
+      "question": "پایین سایت: لینک‌ها رو با flex بیار وسط و gap رو 20px بذار.",
+      "starter": "/* از اینجا بنویس */\n",
+      "solution": ".links {\n  display: flex;\n  justify-content: center;\n  gap: 20px;\n}",
+      "hints": [
+        "سه تا خط داخل .links { }",
+        "display: flex; و justify-content: center; و gap: 20px;"
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": ".links",
+          "style": {
+            "display": "^flex$"
+          },
+          "message": ".links باید display: flex باشه."
+        },
+        {
+          "type": "page",
+          "find": ".links",
+          "style": {
+            "justify-content": "^center$"
+          },
+          "message": "با justify-content بیارشون وسط."
+        },
+        {
+          "type": "page",
+          "find": ".links",
+          "style": {
+            "gap": "^20px$"
+          },
+          "message": "gap رو 20px بذار."
+        }
+      ],
+      "page": "<div class=\"links\">\n  <a href=\"a.html\">منو</a>\n  <a href=\"b.html\">آدرس</a>\n  <a href=\"c.html\">تماس</a>\n</div>"
+    }
+  ],
+  "recap": "justify-content جای خالی ردیف رو پخش می‌کنه: center وسط، space-between دو سر."
+}

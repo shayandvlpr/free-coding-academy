@@ -1,0 +1,141 @@
+{
+  "id": "html-04-04-margin",
+  "track": "html",
+  "title": "margin: یه کم اون‌ورتر لطفاً",
+  "minutes": 4,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "دو تا کارت به هم چسبیدن. margin فاصله‌ی بیرون جعبه‌ست؛ یعنی از بقیه چقدر دور باشه. margin-bottom فقط پایینش رو می‌گه.",
+      "code": ".card {\n  background: bisque;\n  padding: 16px;\n  margin-bottom: 20px;\n}",
+      "output": "",
+      "try": "20px رو بکن 60px. بعد margin-bottom رو بکن margin تا همه طرف فاصله بگیره.",
+      "scene": [
+        {
+          "line": 3,
+          "say": "کارت‌ها جادارن، ولی چسبیده به هم.",
+          "show": {
+            "kind": "box",
+            "text": "کیک",
+            "at": 1,
+            "layers": [
+              "padding",
+              "margin"
+            ]
+          }
+        },
+        {
+          "line": 5,
+          "say": "حالا هر کارت از بعدیش فاصله گرفت.",
+          "show": {
+            "kind": "box",
+            "text": "کیک",
+            "at": 2,
+            "layers": [
+              "padding",
+              "margin"
+            ]
+          }
+        }
+      ],
+      "page": "<div class=\"card\">قهوه</div>\n<div class=\"card\">کیک</div>"
+    },
+    {
+      "type": "sort",
+      "question": "مشکل چیه؟ داخل یا بیرون؟",
+      "buckets": [
+        "padding (داخل)",
+        "margin (بیرون)"
+      ],
+      "items": [
+        {
+          "text": "نوشته چسبیده به لبه‌ی کارتش",
+          "to": 0,
+          "why": "داخل کارت جا کمه."
+        },
+        {
+          "text": "دو تا دکمه چسبیدن به هم",
+          "to": 1,
+          "why": "بین دو تا جعبه فاصله می‌خوایم."
+        },
+        {
+          "text": "عکس چسبیده به بند زیرش",
+          "to": 1,
+          "why": "فاصله با بغلی، یعنی بیرون."
+        },
+        {
+          "text": "دکمه لاغره و سخت می‌شه زدش",
+          "to": 0,
+          "why": "داخل دکمه باید جادارتر بشه."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این کد چه شکلی می‌شه؟",
+      "code": ".card {\n  background: gold;\n  margin: 24px;\n}",
+      "options": [
+        {
+          "text": "کارت‌ها چسبیده، نوشته جادار",
+          "why": "این padding بود.",
+          "view": ".card {\n  background: gold;\n  padding: 24px;\n}"
+        },
+        {
+          "text": "کارت‌ها دور از هم، نوشته تنگ",
+          "why": "margin فقط بیرون رو باز می‌کنه.",
+          "correct": true
+        },
+        {
+          "text": "کارت‌ها دور از هم، نوشته جادار",
+          "why": "برای این، هر دو رو لازم داشتیم.",
+          "view": ".card {\n  background: gold;\n  margin: 24px;\n  padding: 24px;\n}"
+        }
+      ],
+      "page": "<div class=\"card\">قهوه</div>\n<div class=\"card\">کیک</div>"
+    },
+    {
+      "type": "fix",
+      "question": "فاصله نیومد. بین اسم و مقدار یه چیزی کمه.",
+      "code": ".card {\n  background: bisque;\n  margin-bottom 20px;\n}",
+      "solution": ".card {\n  background: bisque;\n  margin-bottom: 20px;\n}",
+      "hints": [
+        "خط background رو با خط بعدش مقایسه کن.",
+        "بعد از margin-bottom یه : بذار."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": ".card",
+          "count": 2,
+          "style": {
+            "margin-bottom": "^20px$"
+          },
+          "message": "هر کارت باید margin-bottom برابر 20px داشته باشه."
+        }
+      ],
+      "page": "<div class=\"card\">قهوه</div>\n<div class=\"card\">کیک</div>"
+    },
+    {
+      "type": "write",
+      "question": "تیتر خیلی نزدیک بنده. با margin-bottom به تیتر 40px فاصله بده.",
+      "starter": "/* از اینجا بنویس */\n",
+      "solution": "h1 {\n  margin-bottom: 40px;\n}",
+      "hints": [
+        "کی باید فاصله بده؟ h1",
+        "margin-bottom: 40px;"
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "h1",
+          "style": {
+            "margin-bottom": "^40px$"
+          },
+          "message": "به h1 یه margin-bottom برابر 40px بده."
+        }
+      ],
+      "page": "<h1>کافه فنجان</h1>\n<p>از ۸ صبح بازیم</p>"
+    }
+  ],
+  "recap": "padding داخل جعبه‌ست، margin بیرونش."
+}

@@ -140,6 +140,75 @@
     ]
   },
   {
+    "id": "html",
+    "course": "web",
+    "short": "HTML و CSS",
+    "name": "HTML و CSS",
+    "about": "چیزی که توی هر سایتی می‌بینی",
+    "chapters": [
+      {
+        "title": "اولین صفحه",
+        "project": "صفحه‌ی معرفی کافه",
+        "lessons": [
+          "html-01-01-tag",
+          "html-01-02-heading",
+          "html-01-03-list",
+          "html-01-04-link",
+          "html-01-05-image"
+        ],
+        "goal": "یه صفحه‌ی واقعی با تیتر، لیست، لینک و عکس می‌سازی"
+      },
+      {
+        "title": "فرم سفارش",
+        "project": "فرم رزرو میز",
+        "lessons": [
+          "html-02-01-input",
+          "html-02-02-label",
+          "html-02-03-select",
+          "html-02-04-check",
+          "html-02-05-form"
+        ],
+        "goal": "کاری می‌کنی مشتری بتونه بهت چیزی بگه"
+      },
+      {
+        "title": "رنگ و لباس",
+        "project": "دکمه‌ای که جواب می‌ده",
+        "lessons": [
+          "html-03-01-css",
+          "html-03-02-background",
+          "html-03-03-text",
+          "html-03-04-class",
+          "html-03-05-hover"
+        ],
+        "goal": "با CSS صفحه‌ی ساده رو خوشگل می‌کنی"
+      },
+      {
+        "title": "جعبه و فاصله",
+        "project": "کارت محصول",
+        "lessons": [
+          "html-04-01-div",
+          "html-04-02-padding",
+          "html-04-03-border",
+          "html-04-04-margin",
+          "html-04-05-width"
+        ],
+        "goal": "صفحه‌ت نفس می‌کشه و مرتب می‌شه"
+      },
+      {
+        "title": "چیدمان و موبایل",
+        "project": "منوی کافه، روی گوشی و کامپیوتر",
+        "lessons": [
+          "html-05-01-flex",
+          "html-05-02-justify",
+          "html-05-03-grid",
+          "html-05-04-media",
+          "html-05-05-page"
+        ],
+        "goal": "چیزها رو کنار هم می‌چینی، روی هر صفحه‌ای"
+      }
+    ]
+  },
+  {
     "id": "php",
     "course": "web",
     "short": "PHP و وردپرس",

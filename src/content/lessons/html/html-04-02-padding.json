@@ -1,0 +1,132 @@
+{
+  "id": "html-04-02-padding",
+  "track": "html",
+  "title": "padding: جای نفس کشیدن",
+  "minutes": 4,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "نوشته چسبیده به لبه‌ی جعبه؟ padding جای خالی داخل جعبه‌ست. مثل پوشالی که دور کیک توی جعبه می‌ذاری.",
+      "code": ".card {\n  background: bisque;\n  padding: 20px;\n}",
+      "output": "",
+      "try": "20px رو بکن 50px. بعد 0px.",
+      "scene": [
+        {
+          "line": 2,
+          "say": "رنگ دادم. ببین نوشته چقدر تنگه!",
+          "show": {
+            "kind": "box",
+            "text": "کیک",
+            "at": 0,
+            "layers": [
+              "padding"
+            ]
+          }
+        },
+        {
+          "line": 4,
+          "say": "پوشال اضافه شد. حالا نوشته نفس می‌کشه.",
+          "show": {
+            "kind": "box",
+            "text": "کیک",
+            "at": 1,
+            "layers": [
+              "padding"
+            ]
+          }
+        }
+      ],
+      "page": "<div class=\"card\">قهوه‌ی ویژه</div>"
+    },
+    {
+      "type": "predict",
+      "question": "padding دو تا عدد هم می‌گیره: اول بالا و پایین، بعد کنارها.",
+      "code": ".card {\n  background: gold;\n  padding: 4px 60px;\n}",
+      "options": [
+        {
+          "text": "جعبه‌ی بلند، نوشته کنار لبه",
+          "why": "این می‌شد 60px 4px",
+          "view": ".card {\n  background: gold;\n  padding: 60px 4px;\n}"
+        },
+        {
+          "text": "جعبه‌ی کوتاه، نوشته دور از لبه",
+          "why": "بالا و پایین 4px، کنارها 60px",
+          "correct": true
+        },
+        {
+          "text": "هم بلند، هم دور از لبه",
+          "why": "این می‌شد یه 60px تنها، برای همه طرف.",
+          "view": ".card {\n  background: gold;\n  padding: 60px;\n}"
+        }
+      ],
+      "page": "<div class=\"card\">قهوه‌ی ویژه</div>"
+    },
+    {
+      "type": "fill",
+      "question": "داخل کارت جا باز کن.",
+      "code": ".card {\n  background: bisque;\n  ___: 16px;\n}",
+      "choices": [
+        "padding",
+        "space",
+        "color"
+      ],
+      "answer": [
+        "padding"
+      ],
+      "output": "",
+      "why": "چهار طرف نوشته 16px جا باز شد.",
+      "page": "<div class=\"card\">قهوه‌ی ویژه</div>"
+    },
+    {
+      "type": "fix",
+      "question": "جعبه جا باز نکرد. مرورگر عدد رو نفهمید.",
+      "code": ".card {\n  background: bisque;\n  padding: 20 px;\n}",
+      "solution": ".card {\n  background: bisque;\n  padding: 20px;\n}",
+      "hints": [
+        "بین عدد و واحدش چی هست؟",
+        "فاصله رو بردار: 20px"
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": ".card",
+          "style": {
+            "padding": "^20px$"
+          },
+          "message": "padding باید 20px باشه."
+        }
+      ],
+      "page": "<div class=\"card\">قهوه‌ی ویژه</div>"
+    },
+    {
+      "type": "write",
+      "question": "زدن این دکمه با انگشت سخته! پس‌زمینه‌ی gold و padding با 12px بالا و پایین و 24px کنارها بهش بده.",
+      "starter": "/* از اینجا بنویس */\n",
+      "solution": "button {\n  background: gold;\n  padding: 12px 24px;\n}",
+      "hints": [
+        "کی؟ button",
+        "padding: 12px 24px;"
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "button",
+          "style": {
+            "background": "^gold$"
+          },
+          "message": "پس‌زمینه‌ی دکمه gold باشه."
+        },
+        {
+          "type": "page",
+          "find": "button",
+          "style": {
+            "padding": "^12px 24px$"
+          },
+          "message": "اول 12px، بعد 24px: دو تا عدد با یه فاصله."
+        }
+      ],
+      "page": "<button>سفارش</button>"
+    }
+  ],
+  "recap": "padding فاصله‌ی داخل جعبه‌ست، بین نوشته و لبه."
+}

@@ -1,0 +1,120 @@
+{
+  "id": "html-05-01-flex",
+  "track": "html",
+  "title": "flex: کنار هم روی سینی",
+  "minutes": 4,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "بندها خودشون زیر هم می‌رن. display: flex رو به جعبه‌ی بیرونی بده تا بچه‌هاش کنار هم بشینن، مثل فنجون‌ها روی سینی. gap فاصله‌ی بینشونه.",
+      "code": ".row {\n  display: flex;\n  gap: 24px;\n}",
+      "output": "",
+      "try": "gap رو بکن 60px. بعد خط display رو پاک کن.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "جعبه‌ی بیرونی رو صدا زدم."
+        },
+        {
+          "line": 2,
+          "say": "همه اومدن کنار هم!"
+        },
+        {
+          "line": 4,
+          "say": "یه کم هم از هم فاصله گرفتن."
+        }
+      ],
+      "page": "<div class=\"row\">\n  <p>قهوه</p>\n  <p>چای</p>\n  <p>کیک</p>\n</div>"
+    },
+    {
+      "type": "predict",
+      "question": "این کد چه شکلی می‌شه؟",
+      "code": ".row {\n  display: flex;\n}",
+      "options": [
+        {
+          "text": "کنار هم و چسبیده",
+          "why": "gap نذاشتیم، پس چسبیدن به هم.",
+          "correct": true
+        },
+        {
+          "text": "زیر هم",
+          "why": "flex یعنی کنار هم.",
+          "view": ".row {\n  display: block;\n}"
+        },
+        {
+          "text": "کنار هم با فاصله",
+          "why": "فاصله رو gap می‌ساخت که اینجا نیست.",
+          "view": ".row {\n  display: flex;\n  gap: 40px;\n}"
+        }
+      ],
+      "page": "<div class=\"row\">\n  <p>قهوه</p>\n  <p>چای</p>\n  <p>کیک</p>\n</div>"
+    },
+    {
+      "type": "fill",
+      "question": "بندها رو کنار هم بیار.",
+      "code": ".row {\n  ___: flex;\n}",
+      "choices": [
+        "flex",
+        "row",
+        "display"
+      ],
+      "answer": [
+        "display"
+      ],
+      "output": "",
+      "why": "display می‌گه بچه‌های این جعبه چه‌جوری چیده بشن.",
+      "page": "<div class=\"row\">\n  <p>قهوه</p>\n  <p>چای</p>\n  <p>کیک</p>\n</div>"
+    },
+    {
+      "type": "fix",
+      "question": "هنوز زیر همن! flex رو به کی دادیم؟",
+      "code": "p {\n  display: flex;\n}",
+      "solution": ".row {\n  display: flex;\n}",
+      "hints": [
+        "flex رو باید به جعبه‌ی بیرونی بدی، نه به بچه‌ها.",
+        "به‌جای p بنویس .row"
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": ".row",
+          "style": {
+            "display": "^flex$"
+          },
+          "message": "display: flex رو بده به .row"
+        }
+      ],
+      "page": "<div class=\"row\">\n  <p>قهوه</p>\n  <p>چای</p>\n  <p>کیک</p>\n</div>"
+    },
+    {
+      "type": "write",
+      "question": "دکمه‌ها رو با flex کنار هم بیار و 16px بینشون فاصله بذار. کلاس جعبه buttons هست.",
+      "starter": "/* از اینجا بنویس */\n",
+      "solution": ".buttons {\n  display: flex;\n  gap: 16px;\n}",
+      "hints": [
+        "کی؟ .buttons",
+        "display: flex; و gap: 16px;"
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": ".buttons",
+          "style": {
+            "display": "^flex$"
+          },
+          "message": "به .buttons بگو display: flex"
+        },
+        {
+          "type": "page",
+          "find": ".buttons",
+          "style": {
+            "gap": "^16px$"
+          },
+          "message": "gap باید 16px باشه."
+        }
+      ],
+      "page": "<div class=\"buttons\">\n  <button>سفارش</button>\n  <button>رزرو</button>\n</div>"
+    }
+  ],
+  "recap": "display: flex رو به جعبه‌ی بیرونی می‌دی تا چیزهای داخلش کنار هم بشینن."
+}

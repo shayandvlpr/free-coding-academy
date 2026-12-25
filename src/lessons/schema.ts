@@ -7,7 +7,15 @@ const shortText = text.refine((t) => t.split(/[.؟!:]\s/).length <= 6, 'توضی
 const check = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('output'), equals: z.string(), stdin: z.string().optional() }),
   z.strictObject({ type: z.literal('source'), matches: text, message: text }),
+  /** HTML و CSS: باید عنصری با انتخابگر find باشد. الگوها regex هستند. count یعنی دقیقاً چند تا */
+  z.strictObject({
+    type: z.literal('page'), find: text, count: z.number().int().optional(), text: text.optional(), attr: z.record(z.string(), z.string()).optional(),
+    style: z.record(z.string(), z.string()).optional(), width: z.number().optional(), hover: z.literal(true).optional(), message: text,
+  }),
 ]);
+
+/** page: صفحه‌ی HTML آماده؛ کاربر فقط CSS می‌نویسد. wide: پیش‌نمایش دکمه‌ی گوشی/کامپیوتر دارد */
+const web = { page: text.optional(), wide: z.literal(true).optional() };
 
 /** صحنه‌ی متحرک قدم learn: هر فریم یک خط از کد را اجرا می‌کند. */
 const icon = z.enum(['coffee', 'tea', 'cake', 'cookie', 'money', 'person', 'text', 'count', 'bill']);
@@ -56,6 +64,12 @@ const show = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('album'), shots: z.array(text).min(1).max(3), at: z.number().int(), bad: z.number().int().optional(), draft: text.optional(), side: text.optional(), cloud: z.boolean().optional() }),
   /** MCP: ربات، دوشاخه و ابزارها. odd یعنی هر ابزار دوشاخه‌ی خودش را دارد */
   z.strictObject({ kind: z.literal('plug'), tools: z.array(z.strictObject({ icon: place, label: text, state: z.enum(['on', 'busy', 'no']).optional() })).min(2).max(3), odd: z.boolean().optional(), ask: text.optional() }),
+  /** HTML: برچسب باز، متن، برچسب بسته. at تکه‌ای که روشن است */
+  z.strictObject({ kind: z.literal('tag'), tag: text, text, at: z.number().int(), attr: z.tuple([text, text]).optional() }),
+  /** CSS: کی؟ چی؟ چطور؟ */
+  z.strictObject({ kind: z.literal('rule'), who: text, what: text, how: text, at: z.number().int() }),
+  /** لایه‌های دور یک جعبه: متن، padding، border، margin. at تا کدام لایه ساخته شده */
+  z.strictObject({ kind: z.literal('box'), text, at: z.number().int(), layers: z.array(z.enum(['padding', 'border', 'margin'])).optional() }),
   /** هوک‌های وردپرس: ایستگاه‌های ساخته شدن صفحه */
   z.strictObject({ kind: z.literal('hooks'), stations: z.array(text).min(1).max(4), hung: z.record(text, text), at: z.number().int().optional() }),
 ]);
@@ -70,7 +84,8 @@ const frame = z.strictObject({
   show: show.optional(),
 });
 
-const options = z.array(z.strictObject({ text, why: text, correct: z.literal(true).optional() })).min(2).max(4)
+/** view: در HTML، هر گزینه تصویر همین کد است. گزینه‌ی درست view ندارد، چون خود کد سؤال است */
+const options = z.array(z.strictObject({ text, why: text, correct: z.literal(true).optional(), view: text.optional() })).min(2).max(4)
   .refine((o) => o.filter((x) => x.correct).length === 1, 'دقیقاً یک گزینه‌ی درست لازم است');
 
 const step = z.discriminatedUnion('type', [
@@ -90,38 +105,38 @@ const step = z.discriminatedUnion('type', [
   }),
   /* ---------- قدم‌های کد ---------- */
   z.strictObject({
-    type: z.literal('learn'), text: shortText, code: text, output: z.string(), try: text,
+    type: z.literal('learn'), ...web, text: shortText, code: text, output: z.string(), try: text,
     scene: z.array(frame).min(1), stdin: z.string().optional(),
     /** کد عمداً خراب است. output همان پیام خطاست، یا خالی اگر حلقه‌ی بی‌پایان است */
     broken: z.boolean().optional(),
   }),
   z.strictObject({
-    type: z.literal('predict'), question: text, code: text, stdin: z.string().optional(),
+    type: z.literal('predict'), ...web, question: text, code: text, stdin: z.string().optional(),
     options,
     broken: z.boolean().optional(),
   }),
   z.strictObject({
-    type: z.literal('fill'), question: text, code: text.includes('___'), choices: z.array(text).min(2).max(6),
+    type: z.literal('fill'), ...web, question: text, code: text.includes('___'), choices: z.array(text).min(2).max(6),
     answer: z.array(text).min(1), output: z.string(), stdin: z.string().optional(), why: text.optional(),
   }),
   z.strictObject({
-    type: z.literal('order'), question: text, lines: z.array(text).min(3).max(6), output: z.string(),
+    type: z.literal('order'), ...web, question: text, lines: z.array(text).min(3).max(6), output: z.string(),
     /** خط‌هایی که جابه‌جا شدنشان با هم اشکالی ندارد؛ شماره از صفر */
     free: z.array(z.array(z.number().int())).optional(), stdin: z.string().optional(), why: text.optional(),
   }),
   z.strictObject({
-    type: z.literal('fix'), question: text, code: text, solution: text, hints: z.array(text).min(1).max(3),
+    type: z.literal('fix'), ...web, question: text, code: text, solution: text, hints: z.array(text).min(1).max(3),
     checks: z.array(check).min(1), stdin: z.string().optional(),
   }),
   z.strictObject({
-    type: z.literal('write'), question: text, starter: text, solution: text, hints: z.array(text).min(1).max(3),
+    type: z.literal('write'), ...web, question: text, starter: text, solution: text, hints: z.array(text).min(1).max(3),
     checks: z.array(check).min(1), stdin: z.string().optional(),
   }),
 ]);
 
 export const lessonSchema = z.strictObject({
-  id: z.string().regex(/^(cpp|php|js|ai)-\d\d-\d\d-[a-z-]+$/),
-  track: z.enum(['cpp', 'php', 'js', 'ai']),
+  id: z.string().regex(/^(cpp|html|php|js|ai)-\d\d-\d\d-[a-z-]+$/),
+  track: z.enum(['cpp', 'html', 'php', 'js', 'ai']),
   title: text,
   minutes: z.number().min(2).max(5),
   /** وسیله‌ای که بعد از این درس به کافه اضافه می‌شود. مُهر کارت را همه‌ی درس‌ها دارند. */

@@ -7,7 +7,8 @@ import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { z } from 'zod';
 import { fitSchema, lessonSchema, roadSchema, type Lesson } from '../src/lessons/schema.ts';
-import { fillBlanks, fits, grade, hasError, isRightOrder, normalize, wrap } from '../src/lessons/grade.ts';
+import { fillBlanks, fits, frameOf, grade, hasError, isRightOrder, normalize, wrap } from '../src/lessons/grade.ts';
+import { createHtmlEngine } from '../src/engines/html/page.ts';
 import type { Engine } from '../src/engines/types.ts';
 import { createNodeEngine } from './node-engine.ts';
 
@@ -66,10 +67,56 @@ async function checkRoad() {
   for (const s of stops) if (!existsSync(`${DIR}/ai/${s.lesson}.json`)) problems.push(`road.json: درس ${s.lesson} پیدا نشد`);
 }
 
-async function checkLesson(lesson: Lesson, engine: Engine) {
-  const { frame } = lesson;
+/** HTML و CSS چیزی چاپ نمی‌کنند؛ به‌جای خروجی، خود صفحه‌ها را با هم مقایسه می‌کنیم. */
+async function checkPage(lesson: Lesson, engine: Engine) {
   await Promise.all(lesson.steps.map(async (step, i) => {
     const expect = (ok: boolean, message: string) => { checked++; if (!ok) problems.push(`${lesson.id} قدم ${i + 1} (${step.type}): ${message}`); };
+    const frame = frameOf(lesson, step);
+    const run = (code: string) => engine.run(wrap(frame, code));
+    if (step.type === 'learn') {
+      const result = await run(step.code);
+      expect(!hasError(result), result.errors);
+      expect(step.scene.every((f) => f.line <= step.code.split('\n').length), 'صحنه به خطی اشاره می‌کند که وجود ندارد');
+      expect(step.scene.at(-1)!.line === step.code.split('\n').length, 'صحنه باید تا آخر کد برود');
+    }
+    if (step.type === 'predict') {
+      const result = await run(step.code);
+      expect(!hasError(result), result.errors);
+      const views = await Promise.all(step.options.filter((o) => !o.correct).map((o) => (o.view ? run(o.view) : result)));
+      expect(new Set([result, ...views].map((r) => r.output)).size === step.options.length, 'دو گزینه یک شکل دیده می‌شوند');
+      expect(!step.options.find((o) => o.correct)!.view, 'گزینه‌ی درست نباید view داشته باشد');
+    }
+    if (step.type === 'fill') {
+      const blanks = step.code.split('___').length - 1;
+      expect(blanks === step.answer.length && step.answer.every((a) => step.choices.includes(a)), 'تعداد جای خالی و جواب جور نیست');
+      const result = await run(fillBlanks(step.code, step.answer));
+      expect(!hasError(result), result.errors);
+      if (blanks === 1) for (const choice of step.choices.filter((c) => c !== step.answer[0])) {
+        const other = await run(fillBlanks(step.code, [choice]));
+        expect(hasError(other) || other.output !== result.output, `کارت «${choice}» هم درست درمی‌آید`);
+      }
+    }
+    if (step.type === 'order') {
+      const result = await run(step.lines.join('\n'));
+      expect(!hasError(result), result.errors);
+      for (const order of permutations(step.lines.map((_, n) => n))) {
+        const other = await run(order.map((n) => step.lines[n]).join('\n'));
+        const works = !hasError(other) && other.output === result.output;
+        expect(works === isRightOrder(step, order), `ترتیب ${order.map((n) => n + 1)} ${works ? 'هم درست است ولی قبول نمی‌شود' : 'قبول می‌شود ولی غلط است'}`);
+      }
+    }
+    if (step.type === 'fix' || step.type === 'write') {
+      const right = await grade(engine, frame, step.solution, step.checks);
+      expect(right.ok, `جواب خودمان رد شد: ${JSON.stringify(right)}`);
+      expect(!(await grade(engine, frame, step.type === 'fix' ? step.code : step.starter, step.checks)).ok, 'کد اولیه بدون هیچ تغییری قبول شد');
+    }
+  }));
+}
+
+async function checkLesson(lesson: Lesson, engine: Engine) {
+  await Promise.all(lesson.steps.map(async (step, i) => {
+    const expect = (ok: boolean, message: string) => { checked++; if (!ok) problems.push(`${lesson.id} قدم ${i + 1} (${step.type}): ${message}`); };
+    const frame = frameOf(lesson, step);
     const run = (code: string) => engine.run(wrap(frame, code), { stdin: 'stdin' in step ? step.stdin : undefined });
     const same = (r: { output: string }, text: string) => normalize(r.output) === normalize(text);
 
@@ -135,8 +182,12 @@ for (const track of tracks) for (const chapter of track.chapters) for (const id 
 const start = Date.now();
 lessons.forEach(checkCodeless);
 // جواب درست نباید همیشه یک جا باشد، وگرنه کاربر بدون خواندن می‌زند
-const places = lessons.filter((l) => l.track === 'ai').flatMap((l) => l.steps.flatMap((s) => (s.type === 'choose' ? [s.options.findIndex((o) => o.correct)] : [])));
-for (const place of new Set(places)) if (places.length > 9 && places.filter((p) => p === place).length > places.length / 2) problems.push(`دوره‌ی ai: بیشتر جواب‌های درست گزینه‌ی ${place + 1} هستند`);
+for (const track of ['ai', 'html']) {
+  const places = lessons.filter((l) => l.track === track).flatMap((l) => l.steps.flatMap((s) => (s.type === 'choose' || s.type === 'predict' ? [s.options.findIndex((o) => o.correct)] : [])));
+  for (const place of new Set(places)) if (places.length > 9 && places.filter((p) => p === place).length > places.length / 2) problems.push(`دوره‌ی ${track}: بیشتر جواب‌های درست گزینه‌ی ${place + 1} هستند`);
+}
+const html = createHtmlEngine();
+await Promise.all(lessons.filter((l) => l.track === 'html').map((lesson) => checkPage(lesson, html)));
 if (!filter || filter === 'ai') await Promise.all([checkFit(), checkRoad()]);
 await Promise.all((['cpp', 'php'] as const).map(async (language) => {
   const mine = lessons.filter((l) => l.track === language);

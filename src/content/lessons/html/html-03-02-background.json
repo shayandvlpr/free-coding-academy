@@ -1,0 +1,123 @@
+{
+  "id": "html-03-02-background",
+  "track": "html",
+  "title": "پس‌زمینه: رنگ پشت",
+  "minutes": 4,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "background رنگ پشت رو عوض می‌کنه. body یعنی کل صفحه. به‌جای اسم رنگ می‌تونی کدش رو بدی که با # شروع می‌شه. کدها رو حفظ نکن، از هر ابزار رنگی کپی کن.",
+      "code": "body {\n  background: #2b1500;\n  color: #ffe9c9;\n}",
+      "output": "",
+      "try": "#2b1500 رو بکن #0b3d2e تا سبز تیره بشه.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "کی؟ کل صفحه."
+        },
+        {
+          "line": 2,
+          "say": "پشت صفحه شد رنگ قهوه."
+        },
+        {
+          "line": 4,
+          "say": "نوشته‌ها رو روشن کردم تا خونده بشن."
+        }
+      ],
+      "page": "<h1>منو</h1>\n<p>قهوه ۸۰ هزار</p>"
+    },
+    {
+      "type": "predict",
+      "question": "این کد چه شکلی می‌شه؟",
+      "code": "h1 {\n  background: gold;\n}",
+      "options": [
+        {
+          "text": "پشت تیتر طلایی",
+          "why": "background یعنی پشت، و فقط h1 رو گفتیم.",
+          "correct": true
+        },
+        {
+          "text": "نوشته‌ی تیتر طلایی",
+          "why": "رنگ خود نوشته color بود.",
+          "view": "h1 {\n  color: gold;\n}"
+        },
+        {
+          "text": "کل صفحه طلایی",
+          "why": "برای کل صفحه باید body می‌نوشتیم.",
+          "view": "body {\n  background: gold;\n}"
+        }
+      ],
+      "page": "<h1>منو</h1>\n<p>قهوه ۸۰ هزار</p>"
+    },
+    {
+      "type": "choose",
+      "question": "منو رو توی نور آفتاب، کدوم رو راحت‌تر می‌شه خوند؟",
+      "options": [
+        {
+          "text": "زرد روشن روی سفید",
+          "why": "هر دو روشنن، نوشته گم می‌شه."
+        },
+        {
+          "text": "خاکستری کم‌رنگ روی سفید",
+          "why": "شیکه، ولی کسی نمی‌تونه بخونه."
+        },
+        {
+          "text": "قهوه‌ای تیره روی کرم",
+          "why": "یکی تیره، یکی روشن. چشم راحته.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "question": "رنگ پشت تیتر نمیاد. کدش یه رقم کم داره!",
+      "code": "h1 {\n  background: #ffa24;\n}",
+      "solution": "h1 {\n  background: #ffa24a;\n}",
+      "hints": [
+        "بعد از # رقم‌ها رو بشمر.",
+        "باید ۶ تا باشن. آخرش یه a بذار."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "h1",
+          "style": {
+            "background": "^#ffa24a$"
+          },
+          "message": "پشت تیتر باید #ffa24a باشه."
+        }
+      ],
+      "page": "<h1>منو</h1>\n<p>قهوه ۸۰ هزار</p>"
+    },
+    {
+      "type": "write",
+      "question": "به دکمه پس‌زمینه‌ی tomato و نوشته‌ی سفید (white) بده.",
+      "starter": "/* از اینجا بنویس */\n",
+      "solution": "button {\n  background: tomato;\n  color: white;\n}",
+      "hints": [
+        "کی؟ button",
+        "دو تا خط لازم داری: background و color"
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "button",
+          "style": {
+            "background": "^tomato$"
+          },
+          "message": "پس‌زمینه‌ی دکمه tomato باشه."
+        },
+        {
+          "type": "page",
+          "find": "button",
+          "style": {
+            "color": "^(white|#fff|#ffffff)$"
+          },
+          "message": "نوشته‌ی دکمه white باشه."
+        }
+      ],
+      "page": "<button>سفارش می‌دم</button>"
+    }
+  ],
+  "recap": "color رنگ نوشته‌ست و background رنگ پشتش. رنگ رو با اسم یا کد # می‌دی."
+}

@@ -1,0 +1,133 @@
+{
+  "id": "html-02-02-label",
+  "track": "html",
+  "title": "label: اسم هر خونه",
+  "minutes": 4,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "راهنمای کم‌رنگ با اولین حرف غیب می‌شه و مشتری یادش می‌ره چی بنویسه. label اسم ثابت خونه‌ست. for رو با id خونه یکی کن تا به هم وصل بشن.",
+      "code": "<label for=\"name\">اسمت</label>\n<input id=\"name\">\n<label for=\"tel\">موبایل</label>\n<input id=\"tel\" type=\"tel\">",
+      "output": "",
+      "try": "توی صفحه روی کلمه‌ی «موبایل» بزن. خونه‌ش خودش فعال می‌شه!",
+      "scene": [
+        {
+          "line": 1,
+          "say": "این اسم، مال خونه‌ایه که id اون name باشه."
+        },
+        {
+          "line": 2,
+          "say": "این همون خونه‌ست. به هم وصل شدن."
+        },
+        {
+          "line": 3,
+          "say": "یه اسم دیگه، برای خونه‌ی tel."
+        },
+        {
+          "line": 4,
+          "say": "type می‌گه چه‌جور چیزی قراره بنویسه."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "question": "type=\"tel\" روی گوشی چیکار می‌کنه؟",
+      "options": [
+        {
+          "text": "خودش زنگ می‌زنه",
+          "why": "نه، فقط جای نوشتنه. زنگ زدن کار لینک tel: بود."
+        },
+        {
+          "text": "کیبورد عددی باز می‌کنه",
+          "why": "مشتری راحت‌تر شماره می‌نویسه.",
+          "correct": true
+        },
+        {
+          "text": "چک می‌کنه شماره واقعی باشه",
+          "why": "نه، همچین چیزی رو نمی‌دونه."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "اسم و خونه رو به هم وصل کن.",
+      "code": "<label for=\"table\">شماره‌ی میز</label>\n<input id=\"___\" type=\"number\">",
+      "choices": [
+        "label",
+        "number",
+        "table"
+      ],
+      "answer": [
+        "table"
+      ],
+      "output": "",
+      "why": "for و id یکی شدن، پس به هم وصلن."
+    },
+    {
+      "type": "fix",
+      "question": "روی «آدرس» می‌زنم ولی خونه فعال نمی‌شه!",
+      "code": "<label for=\"address\">آدرس</label>\n<input id=\"adress\">",
+      "solution": "<label for=\"address\">آدرس</label>\n<input id=\"address\">",
+      "hints": [
+        "for و id رو حرف به حرف مقایسه کن.",
+        "توی id یه d کم نوشتیم."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "label",
+          "attr": {
+            "for": "^address$"
+          },
+          "message": "for همون address بمونه."
+        },
+        {
+          "type": "page",
+          "find": "input",
+          "attr": {
+            "id": "^address$"
+          },
+          "message": "id باید دقیقاً مثل for باشه: address"
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "یه خونه برای ایمیل بساز: type و id هر دو email باشن. یه label هم بهش وصل کن.",
+      "starter": "<h2>خبرهای کافه</h2>\n",
+      "solution": "<h2>خبرهای کافه</h2>\n<label for=\"email\">ایمیلت</label>\n<input id=\"email\" type=\"email\">",
+      "hints": [
+        "label یه for می‌خواد و input یه id.",
+        "<input id=\"email\" type=\"email\">"
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "input",
+          "attr": {
+            "type": "^email$"
+          },
+          "message": "یه input با type=\"email\" می‌خوایم."
+        },
+        {
+          "type": "page",
+          "find": "input",
+          "attr": {
+            "id": "^email$"
+          },
+          "message": "id خونه رو بذار email."
+        },
+        {
+          "type": "page",
+          "find": "label",
+          "attr": {
+            "for": "^email$"
+          },
+          "text": ".",
+          "message": "یه label با for=\"email\" و یه متن بذار."
+        }
+      ]
+    }
+  ],
+  "recap": "label اسم خونه‌ست. for توی label با id خونه باید یکی باشه."
+}

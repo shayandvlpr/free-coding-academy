@@ -1,6 +1,7 @@
 import type { Engine, RunResult } from '../engines/types.ts';
 import { MINI_WORDPRESS } from '../engines/php/miniWordpress.ts';
-import type { Check, Lesson, StepOf } from './schema.ts';
+import { matchesPage, parsePage } from '../engines/html/page.ts';
+import type { Check, Lesson, Step, StepOf } from './schema.ts';
 
 /** فاصله‌ی آخر خط، رقم فارسی و ی/ک عربی نباید جواب درست را غلط کنند. */
 export function normalize(text: string): string {
@@ -16,6 +17,8 @@ export function wrap(frame: Lesson['frame'], code: string): string {
   const before = frame.with === 'wordpress' ? frame.before.replace('<?php', () => `<?php ${MINI_WORDPRESS}`) : frame.before;
   return [before, code, frame.after].filter(Boolean).join('\n');
 }
+/** در درس‌های CSS، صفحه‌ی HTML آماده و قفل است و کاربر فقط داخل style می‌نویسد. */
+export const frameOf = (lesson: Lesson, step: Step): Lesson['frame'] => ('page' in step && step.page ? { before: `${step.page}\n<style>`, after: '</style>' } : lesson.frame);
 export const frameLines = (frame: Lesson['frame']) => (frame.before ? frame.before.split('\n').length : 0);
 
 export function withoutComments(code: string): string {
@@ -49,6 +52,10 @@ export async function grade(
   for (const check of checks) {
     if (check.type === 'source') {
       if (!new RegExp(check.matches).test(withoutComments(code))) return { ok: false, result, message: check.message };
+      continue;
+    }
+    if (check.type === 'page') {
+      if (!matchesPage(parsePage(program), check)) return { ok: false, result, message: check.message };
       continue;
     }
     const hidden = check.stdin !== undefined && check.stdin !== stdin;

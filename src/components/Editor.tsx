@@ -3,7 +3,7 @@ import { bracketMatching, indentUnit } from '@codemirror/language';
 import { Compartment, EditorState, Prec, StateEffect, StateField } from '@codemirror/state';
 import { Decoration, EditorView, keymap, lineNumbers, type DecorationSet } from '@codemirror/view';
 import { useEffect, useImperativeHandle, useRef, type Ref } from 'react';
-import type { Language } from '../engines/index.ts';
+import type { CodeKind } from '../engines/index.ts';
 import { editorColors, languageOf } from './highlight.ts';
 
 export type EditorHandle = { insert(text: string): void; set(code: string): void };
@@ -27,7 +27,7 @@ const markField = StateField.define<DecorationSet>({
 });
 
 type Props = {
-  language: Language; initial: string; mark?: Mark; readOnly?: boolean; label: string;
+  language: CodeKind; initial: string; mark?: Mark; readOnly?: boolean; label: string;
   onChange: (code: string) => void; onRun: () => void; onFocus?: (focused: boolean) => void; ref?: Ref<EditorHandle>;
 };
 
@@ -45,7 +45,7 @@ export function Editor({ language, initial, mark = null, readOnly = false, label
         doc: initial,
         extensions: [
           Prec.highest(keymap.of([{ key: 'Mod-Enter', run: () => { latest.current.onRun(); return true; } }])),
-          lineNumbers(), history(), bracketMatching(), indentUnit.of('    '),
+          lineNumbers(), history(), bracketMatching(), indentUnit.of(language === 'html' || language === 'css' ? '  ' : '    '),
           keymap.of([{ key: 'Enter', run: insertNewlineAndIndent }, ...defaultKeymap, ...historyKeymap]),
           languageOf(language), editorColors, markField,
           lock.current.of(EditorState.readOnly.of(readOnly)),

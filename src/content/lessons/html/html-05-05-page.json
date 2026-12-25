@@ -1,0 +1,151 @@
+{
+  "id": "html-05-05-page",
+  "track": "html",
+  "title": "صفحه‌ی کامل: همه‌چی سر جاش",
+  "minutes": 5,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "تا حالا مرورگر خودش قاب صفحه رو می‌ساخت. یه فایل واقعی دو بخش داره: head پشت صحنه‌ست، مثل اسم تب. body چیزیه که دیده می‌شه. dir=\"rtl\" یعنی راست به چپ.",
+      "code": "<!doctype html>\n<html lang=\"fa\" dir=\"rtl\">\n<head>\n  <title>کافه فنجان</title>\n</head>\n<body>\n  <h1>خوش اومدی</h1>\n</body>\n</html>",
+      "output": "",
+      "try": "متن title رو عوض کن. توی صفحه چیزی عوض نمی‌شه، چون مال تب مرورگره.",
+      "scene": [
+        {
+          "line": 2,
+          "say": "به مرورگر گفتم فارسیه و از راست شروع کنه."
+        },
+        {
+          "line": 5,
+          "say": "پشت صحنه: اسم تب. توی صفحه دیده نمی‌شه."
+        },
+        {
+          "line": 7,
+          "say": "اینجا روی صحنه‌ست. دیده شد!"
+        },
+        {
+          "line": 9,
+          "say": "در رو بستم. این یه فایل کامل بود."
+        }
+      ]
+    },
+    {
+      "type": "sort",
+      "question": "پشت صحنه یا روی صحنه؟",
+      "buckets": [
+        "پشت صحنه (head)",
+        "روی صحنه (body)"
+      ],
+      "items": [
+        {
+          "text": "اسم روی تب مرورگر",
+          "to": 0,
+          "why": "title توی head میاد."
+        },
+        {
+          "text": "عکس کافه",
+          "to": 1,
+          "why": "مشتری می‌بیندش، پس body."
+        },
+        {
+          "text": "دستورهای CSS",
+          "to": 0,
+          "why": "CSS رو توی head می‌ذاریم."
+        },
+        {
+          "text": "دکمه‌ی سفارش",
+          "to": 1,
+          "why": "دیده می‌شه و زده می‌شه."
+        },
+        {
+          "text": "منوی امروز",
+          "to": 1,
+          "why": "مشتری می‌خوندش."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "اسم تب مرورگر رو بذار.",
+      "code": "<head>\n  <___>کافه فنجان</title>\n</head>",
+      "choices": [
+        "h1",
+        "body",
+        "title"
+      ],
+      "answer": [
+        "title"
+      ],
+      "output": "",
+      "why": "همین اسم توی نتیجه‌های گوگل هم میاد."
+    },
+    {
+      "type": "order",
+      "question": "header بالای صفحه‌ست، main وسط و footer پایین.",
+      "lines": [
+        "<header>کافه فنجان</header>",
+        "<main>منوی امروز</main>",
+        "<footer>خیابون بهار</footer>"
+      ],
+      "output": "",
+      "why": "این‌ها مثل div هستن، ولی اسمشون می‌گه چی توشونه."
+    },
+    {
+      "type": "write",
+      "question": "کار آخر! منو رو دو ستونه کن (1fr 1fr) با gap برابر 12px. به هر p هم پس‌زمینه‌ی bisque و padding برابر 16px بده.",
+      "starter": "header {\n  background: #2b1500;\n  color: white;\n  padding: 20px;\n}\n",
+      "solution": "header {\n  background: #2b1500;\n  color: white;\n  padding: 20px;\n}\n.menu {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 12px;\n}\np {\n  background: bisque;\n  padding: 16px;\n}",
+      "hints": [
+        "دو تا دستور جدا: یکی .menu و یکی p",
+        ".menu سه تا خط داره: display: grid; بعد ستون‌ها، بعد gap",
+        "p هم دو تا خط: background: bisque; و padding: 16px;"
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": ".menu",
+          "style": {
+            "display": "^grid$"
+          },
+          "message": ".menu باید display: grid باشه."
+        },
+        {
+          "type": "page",
+          "find": ".menu",
+          "style": {
+            "grid-template-columns": "^(1fr 1fr|repeat\\(2, ?1fr\\))$"
+          },
+          "message": "دو تا ستون 1fr 1fr می‌خوایم."
+        },
+        {
+          "type": "page",
+          "find": ".menu",
+          "style": {
+            "gap": "^12px$"
+          },
+          "message": "gap رو 12px بذار."
+        },
+        {
+          "type": "page",
+          "find": "p",
+          "count": 4,
+          "style": {
+            "background": "^bisque$"
+          },
+          "message": "پس‌زمینه‌ی همه‌ی p ها bisque باشه."
+        },
+        {
+          "type": "page",
+          "find": "p",
+          "count": 4,
+          "style": {
+            "padding": "^16px$"
+          },
+          "message": "padding همه‌ی p ها 16px باشه."
+        }
+      ],
+      "page": "<header>کافه فنجان</header>\n<main class=\"menu\">\n  <p>قهوه ۸۰</p>\n  <p>چای ۵۰</p>\n  <p>کیک ۱۲۰</p>\n  <p>کوکی ۴۰</p>\n</main>"
+    }
+  ],
+  "recap": "head پشت صحنه‌ست و body چیزیه که دیده می‌شه. header بالا، main وسط، footer پایین."
+}

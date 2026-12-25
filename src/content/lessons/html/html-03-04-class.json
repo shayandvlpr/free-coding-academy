@@ -1,0 +1,126 @@
+{
+  "id": "html-03-04-class",
+  "track": "html",
+  "title": "class: فقط همین یکی",
+  "minutes": 4,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "اگه بنویسی p، همه‌ی بندها عوض می‌شن. برای یکی، بهش class می‌دی؛ مثل برچسب «ویژه» روی کیک. توی CSS قبل از اسمش یه نقطه می‌ذاری.",
+      "code": ".special {\n  background: gold;\n}",
+      "output": "",
+      "try": "نقطه رو پاک کن و ببین چی می‌شه. بعد برش گردون.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "نقطه یعنی دنبال class بگرد."
+        },
+        {
+          "line": 2,
+          "say": "فقط کیک امروز طلایی شد!"
+        },
+        {
+          "line": 3,
+          "say": "به قهوه و چای کاری نداشتیم."
+        }
+      ],
+      "page": "<p>قهوه</p>\n<p class=\"special\">کیک امروز</p>\n<p>چای</p>"
+    },
+    {
+      "type": "predict",
+      "question": "این بار اسم خود برچسب رو نوشتیم. کی رنگی می‌شه؟",
+      "code": "p {\n  color: tomato;\n}",
+      "options": [
+        {
+          "text": "هر سه تا",
+          "why": "همه‌شون p هستن، کیک هم همین‌طور.",
+          "correct": true
+        },
+        {
+          "text": "فقط کیک",
+          "why": "برای کیک باید .special می‌نوشتیم.",
+          "view": ".special {\n  color: tomato;\n}"
+        },
+        {
+          "text": "همه به‌جز کیک",
+          "why": "کیک هم یه p هست، فقط یه class اضافه داره.",
+          "view": "p {\n  color: tomato;\n}\n.special {\n  color: black;\n}"
+        }
+      ],
+      "page": "<p>قهوه</p>\n<p class=\"special\">کیک امروز</p>\n<p>چای</p>"
+    },
+    {
+      "type": "fill",
+      "question": "به قیمت یه اسم بده تا توی CSS صداش بزنیم.",
+      "code": "<b ___=\"price\">۸۰ هزار</b>",
+      "choices": [
+        "id",
+        "name",
+        "class"
+      ],
+      "answer": [
+        "class"
+      ],
+      "output": "",
+      "why": "حالا می‌شه نوشت .price و همه‌ی قیمت‌ها رو یه‌جا رنگ کرد."
+    },
+    {
+      "type": "fix",
+      "question": "کیک ویژه رنگ نمی‌گیره. یه نقطه‌ی کوچیک گم شده!",
+      "code": "special {\n  background: tomato;\n}",
+      "solution": ".special {\n  background: tomato;\n}",
+      "hints": [
+        "CSS دنبال برچسبی به اسم special می‌گرده، ولی نداریم.",
+        "اول خط، قبل از special یه نقطه بذار."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": ".special",
+          "style": {
+            "background": "^tomato$"
+          },
+          "message": "پس‌زمینه‌ی کیک ویژه باید tomato بشه."
+        },
+        {
+          "type": "page",
+          "find": "p",
+          "count": 1,
+          "style": {
+            "background": "^tomato$"
+          },
+          "message": "فقط کیک ویژه رنگ بگیره."
+        }
+      ],
+      "page": "<p>قهوه</p>\n<p class=\"special\">کیک امروز</p>\n<p>چای</p>"
+    },
+    {
+      "type": "write",
+      "question": "همه‌ی قیمت‌ها رو با کلاس price سبز (green) کن.",
+      "starter": "/* از اینجا بنویس */\n",
+      "solution": ".price {\n  color: green;\n}",
+      "hints": [
+        "اسم کلاس price هست، پس توی CSS می‌شه .price",
+        ".price { و بعد color: green;"
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": ".price",
+          "count": 2,
+          "style": {
+            "color": "^(green|#008000)$"
+          },
+          "message": "هر دو تا قیمت باید green بشن."
+        },
+        {
+          "type": "source",
+          "matches": "\\.price",
+          "message": "رنگ درسته، ولی این بار با کلاس صداش بزن: .price"
+        }
+      ],
+      "page": "<p>قهوه <b class=\"price\">۸۰</b></p>\n<p>کیک <b class=\"price\">۱۲۰</b></p>"
+    }
+  ],
+  "recap": "توی HTML می‌نویسی class=\"special\" و توی CSS با نقطه صداش می‌زنی: .special"
+}

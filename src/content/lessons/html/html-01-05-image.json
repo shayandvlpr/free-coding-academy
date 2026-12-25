@@ -1,0 +1,125 @@
+{
+  "id": "html-01-05-image",
+  "track": "html",
+  "title": "عکس: بذار ببینن",
+  "minutes": 4,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "عکس هم برچسب داره: img. اسم فایل رو توی src می‌نویسی. توی alt می‌گی عکسِ چیه. img متن وسط نداره، پس بسته هم نمی‌شه.",
+      "code": "<h2>قهوه‌ی امروز</h2>\n<img src=\"coffee.jpg\" alt=\"فنجون قهوه\">",
+      "output": "",
+      "try": "coffee رو بکن cake یا tea. بعد یه اسم الکی بنویس تا alt رو ببینی!",
+      "scene": [
+        {
+          "line": 1,
+          "say": "اول یه تیتر."
+        },
+        {
+          "line": 2,
+          "say": "src می‌گه کدوم عکس رو بیارم."
+        },
+        {
+          "line": 2,
+          "say": "alt برای وقتیه که عکس نیاد، یا کسی که صفحه رو گوش می‌ده."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "عکسی به این اسم نداریم! مشتری چی می‌بینه؟",
+      "code": "<img src=\"nadarim.jpg\" alt=\"کیک شکلاتی\">",
+      "options": [
+        {
+          "text": "عکس کیک",
+          "why": "مرورگر عکس رو از روی اسم فایل میاره، نه از روی alt.",
+          "view": "<img src=\"cake.jpg\" alt=\"کیک شکلاتی\">"
+        },
+        {
+          "text": "هیچی",
+          "why": "اگه alt نبود، همین می‌شد.",
+          "view": "<p></p>"
+        },
+        {
+          "text": "متن «کیک شکلاتی»",
+          "why": "عکس نیومد، پس alt جاش رو گرفت.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "هر مشخصه رو بذار سر جاش.",
+      "code": "<img ___=\"tea.jpg\"\n     ___=\"لیوان چای\">",
+      "choices": [
+        "alt",
+        "href",
+        "src"
+      ],
+      "answer": [
+        "src",
+        "alt"
+      ],
+      "output": "",
+      "why": "src فایل عکسه و alt توضیحش."
+    },
+    {
+      "type": "fix",
+      "question": "عکس کیک نمیاد! یه مشخصه اسمش اشتباهه.",
+      "code": "<img href=\"cake.jpg\" alt=\"کیک\">",
+      "solution": "<img src=\"cake.jpg\" alt=\"کیک\">",
+      "hints": [
+        "href مال لینک بود.",
+        "عکس با src میاد."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "img",
+          "attr": {
+            "src": "^cake\\.jpg$"
+          },
+          "message": "اسم فایل عکس رو توی src بنویس."
+        }
+      ]
+    },
+    {
+      "type": "write",
+      "question": "صفحه‌ی معرفی کافه رو کامل کن: عکس cafe.jpg با یه alt، و زیرش یه لینک به menu.html.",
+      "starter": "<h1>کافه فنجان</h1>\n",
+      "solution": "<h1>کافه فنجان</h1>\n<img src=\"cafe.jpg\" alt=\"ورودی کافه\">\n<a href=\"menu.html\">دیدن منو</a>",
+      "hints": [
+        "عکس: <img src=\"cafe.jpg\" alt=\"ورودی کافه\">",
+        "لینک: <a href=\"menu.html\">دیدن منو</a>"
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "img",
+          "attr": {
+            "src": "^cafe\\.jpg$"
+          },
+          "message": "عکس cafe.jpg رو با src بیار."
+        },
+        {
+          "type": "page",
+          "find": "img",
+          "attr": {
+            "alt": "."
+          },
+          "message": "توی alt بنویس عکسِ چیه."
+        },
+        {
+          "type": "page",
+          "find": "a",
+          "attr": {
+            "href": "^menu\\.html$"
+          },
+          "text": ".",
+          "message": "یه لینک به menu.html هم می‌خوایم."
+        }
+      ]
+    }
+  ],
+  "recap": "<img> عکس میاره: src اسم فایله و alt می‌گه عکسِ چیه."
+}

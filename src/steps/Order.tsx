@@ -2,6 +2,7 @@ import { useRef, useState, type PointerEvent } from 'react';
 import { CodeText } from '../components/Code.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { Key } from '../components/Key.tsx';
+import { Preview } from '../components/Preview.tsx';
 import { Receipt } from '../components/Stage.tsx';
 import { isRightOrder } from '../lessons/grade.ts';
 import type { StepOf } from '../lessons/schema.ts';
@@ -9,7 +10,7 @@ import { play } from '../lib/sound.ts';
 import { fa } from '../lib/text.tsx';
 import type { StepProps } from './index.tsx';
 import { praise, Question, StepLayout, type Feedback } from './StepLayout.tsx';
-import { languageOfLesson } from './useRunner.ts';
+import { kindOf } from './useRunner.ts';
 
 const move = (list: number[], from: number, to: number) => {
   const next = [...list];
@@ -79,12 +80,12 @@ export function Order({ step, lesson, index, onNext }: StepProps<StepOf<'order' 
                 const to = at + (e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0);
                 if (to !== at && to >= 0 && to < count && !done) { e.preventDefault(); change(move(order, at, to)); }
               }}>
-              {plain ? step.lines[line] : <CodeText language={languageOfLesson(lesson)} code={step.lines[line]} />}
+              {plain ? step.lines[line] : <CodeText language={kindOf(lesson, step)} code={step.lines[line]} />}
             </button>
           </div>
         ))}
       </div>
-      {done && step.type === 'order' && <Receipt text={step.output} />}
+      {done && step.type === 'order' && (lesson.track === 'html' ? <Preview html={step.page ?? step.lines.join('\n')} css={step.page && step.lines.join('\n')} /> : <Receipt text={step.output} />)}
     </StepLayout>
   );
 }

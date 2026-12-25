@@ -1,0 +1,110 @@
+{
+  "id": "html-02-04-check",
+  "track": "html",
+  "title": "تیک و دایره: آره یا نه؟",
+  "minutes": 4,
+  "steps": [
+    {
+      "type": "learn",
+      "text": "یه وقت‌هایی جواب فقط آره یا نه‌ست. input با type=\"checkbox\" یه خونه‌ی تیکه. اگه input رو بذاری داخل label، دیگه for و id لازم نیست.",
+      "code": "<label>\n  <input type=\"checkbox\">\n  با شکر\n</label>",
+      "output": "",
+      "try": "توی صفحه روی «با شکر» بزن. بعد یکی دیگه برای «با خامه» بساز.",
+      "scene": [
+        {
+          "line": 1,
+          "say": "label رو باز کردم."
+        },
+        {
+          "line": 2,
+          "say": "یه خونه‌ی تیک داخلش."
+        },
+        {
+          "line": 3,
+          "say": "متنش هم کنارشه."
+        },
+        {
+          "line": 4,
+          "say": "چون همه داخل label هستن، زدن روی متن هم تیک می‌زنه."
+        }
+      ]
+    },
+    {
+      "type": "predict",
+      "question": "این کد چه شکلی می‌شه؟",
+      "code": "<input type=\"checkbox\"> یخ\n<input type=\"radio\"> داغ",
+      "options": [
+        {
+          "text": "دو تا مربع",
+          "why": "radio گرده، مثل دکمه‌ی رادیوهای قدیمی.",
+          "view": "<input type=\"checkbox\"> یخ\n<input type=\"checkbox\"> داغ"
+        },
+        {
+          "text": "یه مربع و یه دایره",
+          "why": "checkbox مربعه و radio گرد.",
+          "correct": true
+        },
+        {
+          "text": "دو تا دایره",
+          "why": "checkbox مربعه و تیک می‌خوره.",
+          "view": "<input type=\"radio\"> یخ\n<input type=\"radio\"> داغ"
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "question": "مشتری باید فقط یکی رو بزنه: «داخل کافه» یا «بیرون‌بر». کدوم بهتره؟",
+      "options": [
+        {
+          "text": "radio",
+          "why": "از چند تا، فقط یکی روشن می‌مونه.",
+          "correct": true
+        },
+        {
+          "text": "checkbox",
+          "why": "اون‌وقت می‌تونه هر دو رو با هم تیک بزنه!"
+        },
+        {
+          "text": "placeholder",
+          "why": "اون فقط راهنمای کم‌رنگ بود."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "question": "فقط یکی روشن بمونه. پس اسم گروهشون باید یکی باشه.",
+      "code": "<input type=\"radio\" name=\"ja\"> داخل\n<input type=\"radio\" name=\"___\"> بیرون‌بر",
+      "choices": [
+        "radio",
+        "biroon",
+        "ja"
+      ],
+      "answer": [
+        "ja"
+      ],
+      "output": "",
+      "why": "name یکی باشه، مرورگر می‌فهمه این دو تا یه گروهن."
+    },
+    {
+      "type": "fix",
+      "question": "به‌جای خونه‌ی تیک، یه خونه‌ی نوشتن اومده!",
+      "code": "<label>\n  <input type=\"chekbox\">\n  با خامه\n</label>",
+      "solution": "<label>\n  <input type=\"checkbox\">\n  با خامه\n</label>",
+      "hints": [
+        "مرورگر type رو نشناخته. املاش رو نگاه کن.",
+        "درستش checkbox هست."
+      ],
+      "checks": [
+        {
+          "type": "page",
+          "find": "label input",
+          "attr": {
+            "type": "^checkbox$"
+          },
+          "message": "type باید دقیقاً checkbox باشه."
+        }
+      ]
+    }
+  ],
+  "recap": "checkbox برای تیک زدن چند تا چیزه، radio برای انتخاب فقط یکی."
+}

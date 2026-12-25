@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Fenjan Core (فنجان - پل اتصال)
  * Description: پنل آموزش فنجان را به وردپرس وصل می‌کند: تنظیمات، عضویت با ایمیل و ذخیره‌ی پیشرفت.
- * Version: 2.1.0
+ * Version: 2.2.0
  * Requires PHP: 7.4
  * Author: Fenjan
  * License: GPL-2.0-or-later
@@ -26,6 +26,7 @@ register_activation_hook( __FILE__, 'fenjan_install' );
 const FENJAN_OPTION = 'fenjan_settings';
 const FENJAN_TRACKS = array(
 	'cpp' => array( 'مبانی برنامه‌نویسی', 'با ++C، از صفر' ),
+	'html' => array( 'HTML و CSS', 'ظاهر سایت، از اولین برچسب' ),
 	'php' => array( 'PHP و وردپرس', 'بک‌اند، هوک‌ها و افزونه' ),
 	'js'  => array( 'React', 'فرانت (درس‌هاش به‌زودی)' ),
 	'ai'  => array( 'ساختن با هوش مصنوعی', 'بدون کد، از ایده تا انتشار' ),
