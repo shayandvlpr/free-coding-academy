@@ -53,7 +53,7 @@ export function Learn({ step, lesson, onNext }: StepProps<StepOf<'learn'>>) {
   async function run() {
     if (runner.busy) return;
     (document.activeElement as HTMLElement | null)?.blur(); // کیبورد بسته شود تا نتیجه دیده شود
-    if (web) document.querySelector('main')?.scrollTo({ top: 0, behavior: 'smooth' });
+    if (web) [...document.querySelectorAll('main')].find((m) => m.offsetParent)?.scrollTo({ top: 0, behavior: 'smooth' });
     if (untouched) { // خروجی آماده را فوری نشان بده، بدون موتور
       runner.clear();
       setOwn(false); setAt(0); setPlaying(true);

@@ -58,7 +58,11 @@ export function finishStep(lesson: string, step: number, isLast: boolean) {
   update({
     last: lesson,
     beans: state.beans + (isNew ? BEANS_PER_STEP + (isLast ? BEANS_PER_LESSON : 0) : 0),
-    lessons: { ...state.lessons, [lesson]: { step: isLast ? 0 : step + 1, done: before.done || isLast } },
+    lessons: { ...state.lessons, [lesson]: {
+      // مرور یک قدم قبلی، جای کاربر را عقب نمی‌برد.
+      step: isLast ? 0 : before.done ? step + 1 : Math.max(before.step, step + 1),
+      done: before.done || isLast,
+    } },
   });
 }
 

@@ -34,6 +34,8 @@ type Props = {
 export function Editor({ language, initial, mark = null, readOnly = false, label, onChange, onRun, onFocus, ref }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView>(null);
+  /** متن فعلی؛ وقتی کاربر به قدم قبلی می‌رود و برمی‌گردد، ویرایشگر با همین دوباره ساخته می‌شود */
+  const text = useRef(initial);
   const lock = useRef(new Compartment());
   const latest = useRef({ onChange, onRun, onFocus });
   latest.current = { onChange, onRun, onFocus };
@@ -42,7 +44,7 @@ export function Editor({ language, initial, mark = null, readOnly = false, label
     const editor = new EditorView({
       parent: host.current!,
       state: EditorState.create({
-        doc: initial,
+        doc: text.current,
         extensions: [
           Prec.highest(keymap.of([{ key: 'Mod-Enter', run: () => { latest.current.onRun(); return true; } }])),
           lineNumbers(), history(), bracketMatching(), indentUnit.of(language === 'html' || language === 'css' ? '  ' : '    '),
@@ -51,15 +53,14 @@ export function Editor({ language, initial, mark = null, readOnly = false, label
           lock.current.of(EditorState.readOnly.of(readOnly)),
           EditorView.contentAttributes.of({ 'aria-label': label, dir: 'ltr', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false' }),
           EditorView.updateListener.of((update) => {
-            if (update.docChanged) latest.current.onChange(update.state.doc.toString());
+            if (update.docChanged) latest.current.onChange(text.current = update.state.doc.toString());
             if (update.focusChanged) latest.current.onFocus?.(update.view.hasFocus);
           }),
         ],
       }),
     });
     view.current = editor;
-    return () => editor.destroy();
-    // ویرایشگر برای هر قدم یک بار ساخته می‌شود (با key)
+    return () => { editor.destroy(); latest.current.onFocus?.(false); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
